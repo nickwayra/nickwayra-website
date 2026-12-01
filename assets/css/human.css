@@ -1,0 +1,349 @@
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: #F4F5EF;
+  overflow-x: hidden;
+}
+a {
+  color: #167451;
+}
+a:hover {
+  color: #239B72;
+}
+.fj * {
+  box-sizing: border-box;
+}
+.fj {
+  -webkit-font-smoothing: antialiased;
+}
+.wave {
+  background-image: linear-gradient(90deg, #0E8F61 0%, #D98A16 28%, #C83246 52%, #D98A16 74%, #0E8F61 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: waveFlow 7s linear infinite;
+  padding-right: 0.08em;
+}
+@keyframes waveFlow {
+  0% { background-position: 200% center; }
+  100% { background-position: 0% center; }
+}
+.pc {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+.pc:hover {
+  box-shadow: 0 40px 70px -28px rgba(16, 40, 32, 0.55) !important;
+  z-index: 5;
+}
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marq 38s linear infinite;
+}
+@keyframes marq {
+  to { transform: translateX(-50%); }
+}
+.marq-star {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  color: #E8B45B;
+  vertical-align: middle;
+  flex: none;
+}
+.lens-tab {
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lens-tab:hover {
+  background: rgba(255, 255, 255, 0.55) !important;
+}
+.stage {
+  transition: background 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.art {
+  animation: slowspin 60s linear infinite;
+  transform-origin: 50% 50%;
+}
+@keyframes slowspin {
+  to { transform: rotate(360deg); }
+}
+.shelf {
+  transition: flex-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1), background 0.5s ease;
+}
+.shelf-detail {
+  animation: fadeUp 0.6s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.mapLayer {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.atlas-sphere {
+  fill: rgba(235, 243, 236, 0.45);
+  stroke: rgba(22, 61, 48, 0.18);
+  stroke-width: calc(0.95px * var(--map-inv, 1));
+  transition: stroke-width 0.4s ease;
+}
+.atlas-grat {
+  fill: none;
+  stroke: rgba(22, 61, 48, 0.11);
+  stroke-width: calc(0.65px * var(--map-inv, 1));
+  stroke-dasharray: calc(2.5px * var(--map-inv, 1)) calc(3.5px * var(--map-inv, 1));
+}
+.atlas-land {
+  fill: #E1DDD0;
+  stroke: rgba(22, 61, 48, 0.25);
+  stroke-width: calc(0.65px * var(--map-inv, 1));
+  stroke-linejoin: round;
+  transition: stroke-width 0.4s ease;
+}
+.atlas-ctry {
+  cursor: pointer;
+  stroke: #163D30;
+  stroke-width: calc(0.9px * var(--map-inv, 1));
+  stroke-linejoin: round;
+  transition: fill 0.3s ease, fill-opacity 0.3s ease, opacity 0.3s ease, stroke-opacity 0.3s ease, stroke-width 0.4s ease;
+}
+.monaco-pin {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+.monaco-pin .pin-dot {
+  transition: background-color 0.3s ease, width 0.25s ease, height 0.25s ease;
+}
+.halo {
+  animation: halo 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes halo {
+  0% { transform: scale(0.6); opacity: 0.55; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+.ticket {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+}
+.ticket:hover {
+  transform: translateY(-4px) rotate(-0.3deg);
+  box-shadow: 0 50px 90px -46px rgba(16, 40, 32, 0.6) !important;
+}
+.btn-em {
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+.btn-em:hover {
+  background: #239B72 !important;
+}
+.btn-em:active {
+  transform: scale(0.98);
+}
+.btn-out:hover {
+  border-color: #239B72 !important;
+  background: #F0FAF4 !important;
+}
+.navlink:hover {
+  color: #163D30 !important;
+}
+.chip:hover {
+  border-color: #239B72 !important;
+}
+.social:hover {
+  background: #163D30 !important;
+  color: #F4F5EF !important;
+}
+.node {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.node:hover {
+  transform: translateY(-3px);
+}
+input:focus {
+  outline: 2px solid #239B72;
+  outline-offset: 2px;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #239B72;
+  outline-offset: 3px;
+}
+@media (max-width: 1100px) {
+  .float-only {
+    display: none !important;
+  }
+  .strip-only {
+    display: flex !important;
+  }
+}
+@media (max-width: 820px) {
+  .shelf-wrap {
+    flex-direction: column !important;
+    height: auto !important;
+  }
+  .shelf {
+    min-height: 76px;
+    flex: none !important;
+    width: 100%;
+  }
+  .shelf[data-open="true"] {
+    min-height: 440px;
+  }
+  .shelf-closed-btn {
+    flex-direction: row !important;
+    padding: 0 24px !important;
+  }
+  .shelf-closed-label {
+    writing-mode: horizontal-tb !important;
+    transform: none !important;
+    font-size: 26px !important;
+  }
+  .shelf-detail {
+    position: relative !important;
+    padding: 28px 24px !important;
+    min-height: 440px;
+  }
+  .shelf-headline {
+    font-size: 38px !important;
+  }
+  .atlas-stage {
+    display: flex;
+    flex-direction: column;
+    min-height: 0 !important;
+  }
+  .atlas-map-viewport {
+    position: relative !important;
+    height: 360px !important;
+  }
+  .atlas-stats {
+    position: relative !important;
+    left: auto !important;
+    bottom: auto !important;
+    padding: 12px 20px 0;
+  }
+  .atlas-aside {
+    position: relative !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    width: calc(100% - 24px) !important;
+    max-width: calc(100% - 24px) !important;
+    margin: 12px;
+  }
+  .ticket-perf {
+    display: none !important;
+  }
+  .ticket-stub {
+    border-radius: 0 0 30px 30px !important;
+  }
+  .lens-title {
+    font-size: 46px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wave, .halo, .art, .marquee {
+    animation: none;
+  }
+  .mapLayer, .shelf, .pc {
+    transition: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  .rv {
+    animation: rvIn linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+}
+@keyframes rvIn {
+  from { opacity: 0; transform: translateY(48px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+.island {
+  transition: width 0.55s cubic-bezier(0.32, 0.72, 0, 1), border-radius 0.55s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.island-panel {
+  animation: islandIn 0.45s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+@keyframes islandIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+.island-row {
+  transition: background-color 0.2s ease;
+}
+.island-row:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+.sheet-in {
+  animation: sheetIn 0.5s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+@keyframes sheetIn {
+  from { opacity: 0; transform: translateY(36px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.fade-in {
+  animation: fadeIn 0.35s ease both;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.toast-in {
+  animation: toastIn 0.45s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translate(-50%, 16px) scale(0.96); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.nav-bar {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 28px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+.nav-left {
+  justify-self: start;
+}
+.nav-center {
+  justify-self: center;
+}
+.nav-right {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mode-switch {
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  background: linear-gradient(#EEEEE6, #EEEEE6) padding-box, linear-gradient(90deg, #0E8F61 0%, #D98A16 52%, #C83246 100%) border-box;
+  box-shadow: 0 6px 18px -8px rgba(217, 138, 22, 0.35);
+}
+@media (max-width: 1020px) {
+  .nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 14px;
+  }
+  .nav-right {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+.ring {
+  transition: stroke-dashoffset 0.25s linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv, .island-panel, .sheet-in, .fade-in, .toast-in {
+    animation: none;
+  }
+  .island, .ring {
+    transition: none;
+  }
+}

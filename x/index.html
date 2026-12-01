@@ -1,58 +1,371 @@
 <!doctype html>
-<html lang="en" data-mode="lab">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nick Wayra X — Independent Experimental Division</title>
-  <meta name="description" content="An independent experimental lab exploring artificial intelligence, human behavior, and the future of software. Building ideas, testing hypotheses, and turning ambitious concepts into real products.">
-  <meta name="theme-color" content="#191b1e">
-
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/avatar.png">
-
-  <!-- OpenGraph / Social Preview Metadata for Nick Wayra X -->
-  <meta property="og:title" content="Nick Wayra X — Independent Experimental Division">
-  <meta property="og:description" content="Intelligence / Software / Human Potential. Exploring AI systems, human-computer interaction, and products in motion.">
-  <meta property="og:image" content="https://www.nickwayra.com/avatar.png">
-  <meta property="og:url" content="https://www.nickwayra.com/x">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Nick Wayra X — Independent Experimental Division">
-  <meta name="twitter:description" content="Intelligence / Software / Human Potential. Exploring AI systems, human-computer interaction, and products in motion.">
-
-  <script>
-    (function() {
-      try {
-        localStorage.setItem('nick-wayra-mode', 'lab');
-      } catch (e) {}
-      var hash = window.location.hash || '';
-      window.location.replace('/?mode=lab' + hash);
-    })();
-  </script>
-  <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      background-color: #191B1E;
-      color: #F4F5EF;
-      font-family: system-ui, -apple-system, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    a {
-      color: #66E3AE;
-      text-decoration: none;
-      font-size: 13px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nick Wayra X — Independent experimental lab</title>
+<meta name="description" content="An independent experimental lab exploring artificial intelligence, human behavior, and the future of software.">
+<meta name="theme-color" content="#101314">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23163D30%27/%3E%3Cpath d=%27M16 6v20M6 16h20M9 9l14 14M9 23 23 9%27 stroke=%27%2366E3AE%27 stroke-width=%272.6%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/avatar.png">
+<meta property="og:title" content="Nick Wayra X — Independent Experimental Division">
+<meta property="og:description" content="Intelligence / Software / Human Potential. Exploring AI systems, human-computer interaction, and products in motion.">
+<meta property="og:image" content="https://www.nickwayra.com/avatar.png">
+<meta property="og:url" content="https://www.nickwayra.com/x">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nick Wayra X — Independent Experimental Division">
+<meta name="twitter:description" content="Intelligence / Software / Human Potential. Exploring AI systems, human-computer interaction, and products in motion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/lab.css?v=20261201a">
 </head>
 <body>
-  <noscript>
-    <a href="/?mode=lab">Enter Nick Wayra X / Lab &rarr;</a>
-  </noscript>
+<div class="in" style="width: 100%; min-height: 100vh; background: #101314; color: #E5FFF1; font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif">
+
+<header style="position: sticky; top: 0; z-index: 40; background: rgba(16, 19, 20, 0.78); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(229, 255, 241, 0.07)">
+<div class="nav-bar">
+<a href="#top" class="nav-left" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #E5FFF1">
+<span style="width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(140deg, #66E3AE, #239B72); color: #0B1512; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; box-shadow: 0 0 20px -4px rgba(102, 227, 174, 0.6)">X</span>
+<span style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-size: 15px; font-weight: 700">Nick Wayra X</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #8BA99A">independent lab</span></span>
+</a>
+
+<nav aria-label="Switch side" class="nav-center mode-switch">
+<a href="/" style="height: 30px; padding: 0 15px; border-radius: 999px; display: flex; align-items: center; font-size: 12px; font-weight: 600; color: #ABB8B2; text-decoration: none; white-space: nowrap">Human</a>
+<a href="#top" aria-current="page" style="height: 30px; padding: 0 15px; border-radius: 999px; background: #1F3A30; box-shadow: inset 0 1px 0 rgba(229, 255, 241, 0.12); display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: #E5FFF1; text-decoration: none; white-space: nowrap">X <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #66E3AE">lab</span></a>
+</nav>
+
+<div class="nav-right">
+<button type="button" data-open-sheet class="mint" style="height: 36px; padding: 0 15px; border: 0; border-radius: 999px; background: #66E3AE; color: #0B1512; font: 700 13px Inter, system-ui, sans-serif; cursor: pointer; white-space: nowrap">Book a session</button>
+<a href="/research/?view=lab" class="navlink" style="color: #ABB8B2; text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap">Research ↗</a>
+<div id="islandRoot" style="position: relative">
+<button type="button" id="islandToggle" aria-expanded="false" aria-label="Open section menu" style="height: 36px; padding: 0 12px 0 8px; border: 1px solid rgba(229, 255, 241, 0.14); border-radius: 999px; background: rgba(30, 35, 38, 0.92); color: #F4F5EF; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font: 600 12.5px Inter, system-ui, sans-serif; box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.5)">
+<svg width="20" height="20" viewBox="0 0 36 36" aria-hidden="true" style="flex: none; transform: rotate(-90deg)"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(244,245,239,0.16)" stroke-width="3.5"/><circle id="islandRing" class="ring" cx="18" cy="18" r="15" fill="none" stroke="#66E3AE" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="94.25" stroke-dashoffset="94.25"/></svg>
+<span id="islandActiveNum" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #66E3AE">00</span>
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="opacity: 0.85; flex: none"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
+<div id="islandPanel" class="island-panel" style="display: none; position: absolute; right: 0; top: calc(100% + 8px); width: 270px; max-width: calc(100vw - 24px); padding: 8px; border-radius: 20px; background: rgba(24, 29, 31, 0.96); border: 1px solid rgba(102, 227, 174, 0.2); color: #F4F5EF; backdrop-filter: saturate(180%) blur(24px); -webkit-backdrop-filter: saturate(180%) blur(24px); box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.7); z-index: 60"></div>
+</div>
+</div>
+</div>
+</header>
+
+<section id="top" style="position: relative; overflow: hidden; background-image: radial-gradient(520px circle at var(--mx, 72%) var(--my, 38%), rgba(102, 227, 174, 0.14), rgba(16, 19, 20, 0) 70%), radial-gradient(rgba(229, 255, 241, 0.07) 1px, transparent 1.4px); background-size: 100% 100%, 26px 26px">
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 110px 28px 110px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 999 1 560px; min-width: 0">
+<div style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 8px; border-radius: 999px; background: rgba(229, 255, 241, 0.05); border: 1px solid rgba(229, 255, 241, 0.1)"><span style="width: 8px; height: 8px; border-radius: 50%; background: #66E3AE; box-shadow: 0 0 10px #66E3AE"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: #C9D5CF">INDEPENDENT EXPERIMENTAL DIVISION</span></div>
+<div style="margin-top: 26px; font-size: 22px; font-weight: 700; letter-spacing: 0.24em; color: #8BA99A">NICK WAYRA</div>
+<h1 aria-label="X perience, X perimentation, X ploration" style="margin: 4px 0 0; display: flex; align-items: baseline; white-space: nowrap; line-height: 1">
+<span class="wave lab-hero-x" aria-hidden="true" style="font-size: clamp(110px, 12vw, 176px); font-weight: 800; letter-spacing: -0.05em">X</span><span id="xTypewriterText" class="wave lab-hero-word" aria-hidden="true" style="font-family: 'JetBrains Mono', monospace; font-size: clamp(44px, 4.8vw, 70px); font-weight: 500; letter-spacing: -0.03em">perience</span><span class="cursor lab-hero-word" aria-hidden="true" style="font-family: 'JetBrains Mono', monospace; font-size: clamp(44px, 4.8vw, 70px); font-weight: 300; color: #66E3AE">▍</span>
+</h1>
+<div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px">
+<span style="padding: 6px 12px; border-radius: 8px; background: rgba(232, 180, 91, 0.1); border: 1px solid rgba(232, 180, 91, 0.3); font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: #E8B45B">Intelligence</span>
+<span style="padding: 6px 12px; border-radius: 8px; background: rgba(102, 227, 174, 0.08); border: 1px solid rgba(102, 227, 174, 0.28); font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: #66E3AE">Software</span>
+<span style="padding: 6px 12px; border-radius: 8px; background: rgba(217, 79, 92, 0.1); border: 1px solid rgba(217, 79, 92, 0.32); font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: #F08A94">Human potential</span>
+</div>
+<p style="margin: 26px 0 0; max-width: 560px; font-size: 19px; line-height: 1.6; color: #A9BDB3">An independent experimental lab exploring artificial intelligence, human behavior, and the future of software. Building ideas, testing hypotheses, and turning ambitious concepts into real products.</p>
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<a href="#projects" class="mint" style="height: 52px; padding: 0 26px; border-radius: 14px; background: #66E3AE; color: #0B1512; display: inline-flex; align-items: center; font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 0 40px -10px rgba(102, 227, 174, 0.7)">Explore experiments</a>
+<a href="#work-together" class="ghost" style="height: 52px; padding: 0 22px; border-radius: 14px; background: rgba(229, 255, 241, 0.05); border: 1px solid rgba(229, 255, 241, 0.14); color: #E5FFF1; display: inline-flex; align-items: center; font-size: 15px; font-weight: 600; text-decoration: none">Work together</a>
+</div>
+</div>
+
+<div style="flex: 1 1 380px; min-width: 0; position: relative; height: 480px; display: flex; align-items: center; justify-content: center">
+<div class="orbit" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 470px; height: 470px; margin: -235px 0 0 -235px; border-radius: 50%; border: 1px dashed rgba(102, 227, 174, 0.2)"><span style="position: absolute; left: 50%; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #66E3AE; box-shadow: 0 0 16px #66E3AE"></span></div>
+<div class="orbit2" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 400px; height: 400px; margin: -200px 0 0 -200px; border-radius: 50%; border: 1px solid rgba(232, 180, 91, 0.16)"><span style="position: absolute; right: -5px; top: 50%; width: 9px; height: 9px; border-radius: 50%; background: #E8B45B; box-shadow: 0 0 14px #E8B45B"></span><span style="position: absolute; left: 30px; bottom: 50px; width: 7px; height: 7px; border-radius: 50%; background: #D94F5C; box-shadow: 0 0 12px #D94F5C"></span></div>
+<div class="tilt" aria-hidden="true" style="position: relative; width: 320px; height: 320px; border-radius: 64px; background: linear-gradient(145deg, rgba(229, 255, 241, 0.12), rgba(229, 255, 241, 0.02) 55%, rgba(102, 227, 174, 0.06)); border: 1px solid rgba(229, 255, 241, 0.18); backdrop-filter: blur(20px) saturate(160%); box-shadow: 0 60px 120px -40px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -40px 80px -40px rgba(102, 227, 174, 0.25); display: flex; align-items: center; justify-content: center; overflow: hidden">
+<span style="position: absolute; font-size: 270px; font-weight: 800; line-height: 1; letter-spacing: -0.05em; color: #66E3AE; filter: blur(42px); opacity: 0.45">X</span>
+<span class="wave" style="position: relative; font-size: 250px; font-weight: 800; line-height: 1; letter-spacing: -0.05em">X</span>
+<span class="sheen" style="position: absolute; inset: 0; border-radius: 64px; pointer-events: none"></span>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 4%; top: 18%; padding: 8px 12px; border-radius: 12px; background: rgba(30, 35, 38, 0.85); border: 1px solid rgba(229, 255, 241, 0.12); backdrop-filter: blur(12px); font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #66E3AE">SYS // ACTIVE</div>
+<div aria-hidden="true" style="position: absolute; right: 2%; bottom: 16%; padding: 10px 14px; border-radius: 14px; background: rgba(30, 35, 38, 0.85); border: 1px solid rgba(229, 255, 241, 0.12); backdrop-filter: blur(12px); font-family: 'Instrument Serif', Georgia, serif; font-size: 20px; line-height: 1.1; color: #E5FFF1">Think beyond.<br><span style="color: #8BA99A">Build what's next.</span></div>
+</div>
+</div>
+</section>
+
+<div aria-hidden="true" style="overflow: hidden; border-top: 1px solid rgba(229, 255, 241, 0.08); border-bottom: 1px solid rgba(229, 255, 241, 0.08); background: #0B0E0F">
+<div class="marquee" style="padding: 16px 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; white-space: nowrap; color: #8BA99A">
+<span style="display: inline-flex; gap: 36px; padding-right: 36px"><span><span style="color: #E8B45B">●</span> AERIAD — IN DEVELOPMENT</span><span><span style="color: #66E3AE">●</span> IRIS — CONCEPT</span><span>91 COLLISIONS MAPPED</span><span>14 THREADS</span><span style="color: #E5FFF1">[ OBSERVE → PROTOTYPE → LEARN ]</span><span>IDEAS IN MOTION</span><span><span style="color: #D94F5C">●</span> OUTCOMES TO BE EARNED</span></span>
+<span style="display: inline-flex; gap: 36px; padding-right: 36px"><span><span style="color: #E8B45B">●</span> AERIAD — IN DEVELOPMENT</span><span><span style="color: #66E3AE">●</span> IRIS — CONCEPT</span><span>91 COLLISIONS MAPPED</span><span>14 THREADS</span><span style="color: #E5FFF1">[ OBSERVE → PROTOTYPE → LEARN ]</span><span>IDEAS IN MOTION</span><span><span style="color: #D94F5C">●</span> OUTCOMES TO BE EARNED</span></span>
+</div>
+</div>
+
+<section id="projects" style="max-width: 1240px; margin: 0 auto; padding: 80px 28px 48px">
+<div class="rv" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: #66E3AE">01 / The lab</div>
+<h2 class="rv" style="margin: 14px 0 0; max-width: 760px; font-size: clamp(46px, 5vw, 72px); font-weight: 700; letter-spacing: -0.04em; line-height: 1">Ideas move through stages.</h2>
+<p class="rv" style="margin: 16px 0 0; max-width: 560px; font-size: 18px; line-height: 1.55; color: #A9BDB3">A portfolio of experiments, with each status shown plainly.</p>
+
+<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 326px)); gap: 22px; align-items: stretch">
+<article class="spot rv pcard" style="background: radial-gradient(360px circle at 100% 0%, rgba(232, 180, 91, 0.14), rgba(0, 0, 0, 0) 65%), #191D1F; padding: 20px 20px 18px">
+<span class="pcard-frame" aria-hidden="true"></span>
+<div style="position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 10px">
+<div style="display: flex; align-items: center; gap: 9px">
+<span style="width: 34px; height: 34px; border-radius: 10px; background: rgba(232, 180, 91, 0.14); border: 1px solid rgba(232, 180, 91, 0.45); color: #E8B45B; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 800">A/</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #8BA99A">01 // DECK</span>
+</div>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: rgba(232, 180, 91, 0.12); border: 1px solid rgba(232, 180, 91, 0.28); font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: #E8B45B"><span style="width: 6px; height: 6px; border-radius: 50%; background: #E8B45B; box-shadow: 0 0 8px #E8B45B"></span>IN DEVELOPMENT</span>
+</div>
+
+<div aria-hidden="true" style="position: relative; z-index: 2; margin-top: 14px; height: 158px; border-radius: 16px; background: radial-gradient(140px circle at 50% 42%, rgba(232, 180, 91, 0.18), rgba(14, 17, 18, 0) 75%), #0E1112; border: 1px solid #2B3236; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<svg viewBox="0 0 260 140" width="100%" height="100%" style="display: block">
+<defs>
+<linearGradient id="aeriadWaveGrad" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0%" stop-color="#E8B45B"/>
+<stop offset="55%" stop-color="#66E3AE"/>
+<stop offset="100%" stop-color="#D94F5C"/>
+</linearGradient>
+<linearGradient id="aeriadAreaGrad" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#E8B45B" stop-opacity="0.26"/>
+<stop offset="100%" stop-color="#66E3AE" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<line x1="20" y1="44" x2="240" y2="44" stroke="rgba(229,255,241,0.06)" stroke-dasharray="2 5"/>
+<line x1="20" y1="78" x2="240" y2="78" stroke="rgba(229,255,241,0.06)" stroke-dasharray="2 5"/>
+<line x1="20" y1="112" x2="240" y2="112" stroke="rgba(229,255,241,0.06)" stroke-dasharray="2 5"/>
+<circle cx="96" cy="48" r="24" fill="rgba(232,180,91,0.12)" stroke="rgba(232,180,91,0.32)" stroke-width="1" stroke-dasharray="2 4"/>
+<path d="M 18 106 C 48 102, 68 38, 96 38 C 126 38, 142 84, 168 82 C 192 80, 206 58, 222 64 C 232 68, 238 88, 244 102 L 244 126 L 18 126 Z" fill="url(#aeriadAreaGrad)"/>
+<path d="M 18 106 C 48 102, 68 38, 96 38 C 126 38, 142 84, 168 82 C 192 80, 206 58, 222 64 C 232 68, 238 88, 244 102" fill="none" stroke="url(#aeriadWaveGrad)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="96" cy="38" r="9" fill="#E8B45B" fill-opacity="0.24"/>
+<circle cx="96" cy="38" r="4.5" fill="#E8B45B" stroke="#0E1112" stroke-width="2"/>
+<circle cx="168" cy="82" r="3.5" fill="#66E3AE" stroke="#0E1112" stroke-width="1.5"/>
+<circle cx="222" cy="64" r="3.5" fill="#D94F5C" stroke="#0E1112" stroke-width="1.5"/>
+</svg>
+<span style="position: absolute; left: 12px; bottom: 9px; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; color: #6F8479">CIRCADIAN RHYTHM</span>
+<span style="position: absolute; right: 12px; bottom: 9px; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; color: #E8B45B">PEAK · 10:00</span>
+</div>
+
+<div style="position: relative; z-index: 2; margin-top: 16px; flex: 1; display: flex; flex-direction: column">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #E8B45B">PRODUCTIVITY / HUMAN PERFORMANCE</div>
+<h3 style="margin: 6px 0 0; font-size: 30px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05">AERIAD</h3>
+<p style="margin: 10px 0 0; font-size: 14px; line-height: 1.55; color: #A9BDB3">Energy management and productivity software shaped around how human energy naturally changes through the day.</p>
+</div>
+
+<div style="position: relative; z-index: 2; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(229, 255, 241, 0.08); display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<a href="https://aeriad.com/" class="mint" style="height: 36px; padding: 0 14px; border-radius: 10px; background: #66E3AE; color: #0B1512; display: inline-flex; align-items: center; font-size: 13px; font-weight: 700; text-decoration: none">Try Aeriad ↗</a>
+<span aria-hidden="true" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: rgba(232, 180, 91, 0.55); transform: rotate(180deg)">A/</span>
+</div>
+</article>
+
+<article class="spot rv pcard" style="background: radial-gradient(360px circle at 100% 0%, rgba(102, 227, 174, 0.14), rgba(0, 0, 0, 0) 65%), #191D1F; padding: 20px 20px 18px">
+<span class="pcard-frame" aria-hidden="true"></span>
+<div style="position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 10px">
+<div style="display: flex; align-items: center; gap: 9px">
+<span style="width: 34px; height: 34px; border-radius: 10px; background: rgba(102, 227, 174, 0.12); border: 1px solid rgba(102, 227, 174, 0.45); color: #66E3AE; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 800">I/</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #8BA99A">02 // DECK</span>
+</div>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: rgba(102, 227, 174, 0.12); border: 1px solid rgba(102, 227, 174, 0.28); font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: #66E3AE"><span style="width: 6px; height: 6px; border-radius: 50%; background: #66E3AE; box-shadow: 0 0 8px #66E3AE"></span>CONCEPT</span>
+</div>
+
+<div aria-hidden="true" style="position: relative; z-index: 2; margin-top: 14px; height: 158px; border-radius: 16px; background: radial-gradient(140px circle at 50% 50%, rgba(102, 227, 174, 0.16), rgba(14, 17, 18, 0) 75%), #0E1112; border: 1px solid #2B3236; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<div style="position: relative; width: 112px; height: 112px">
+<div style="position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(229, 255, 241, 0.12)"></div>
+<div style="position: absolute; inset: 18px; border-radius: 50%; border: 1px solid rgba(229, 255, 241, 0.14)"></div>
+<div style="position: absolute; inset: 36px; border-radius: 50%; border: 1px solid rgba(229, 255, 241, 0.18)"></div>
+<div style="position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(229, 255, 241, 0.08)"></div>
+<div style="position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: rgba(229, 255, 241, 0.08)"></div>
+<div class="sweep" style="position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgba(102, 227, 174, 0.42) 0deg, rgba(102, 227, 174, 0) 80deg)"></div>
+<span style="position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #66E3AE; box-shadow: 0 0 14px #66E3AE"></span>
+<span style="position: absolute; left: 78px; top: 24px; width: 6px; height: 6px; border-radius: 50%; background: #E8B45B; box-shadow: 0 0 8px #E8B45B"></span>
+<span style="position: absolute; left: 24px; top: 74px; width: 6px; height: 6px; border-radius: 50%; background: #D94F5C; box-shadow: 0 0 8px #D94F5C"></span>
+<span style="position: absolute; left: 82px; top: 80px; width: 5px; height: 5px; border-radius: 50%; background: #66E3AE"></span>
+</div>
+<span style="position: absolute; left: 12px; bottom: 9px; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; color: #6F8479">SIGNAL RADAR</span>
+<span style="position: absolute; right: 12px; bottom: 9px; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; color: #66E3AE">LIVE SCAN</span>
+</div>
+
+<div style="position: relative; z-index: 2; margin-top: 16px; flex: 1; display: flex; flex-direction: column">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #66E3AE">INTELLIGENCE / ENTERPRISE SAAS</div>
+<h3 style="margin: 6px 0 0; font-size: 30px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05">IRIS</h3>
+<p style="margin: 10px 0 0; font-size: 14px; line-height: 1.55; color: #A9BDB3">An exploration of AI-powered competitive intelligence and continuous strategic market monitoring.</p>
+<div id="irisBriefPanel" class="island-panel" style="display: none; margin-top: 12px; padding: 11px 13px; border-radius: 12px; background: #0E1112; border: 1px solid #2B3236; font-size: 12.5px; line-height: 1.55; color: #C9D5CF"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #66E3AE">CURRENT BRIEF · </span>The problem, audience, and product approach are currently being investigated.</div>
+</div>
+
+<div style="position: relative; z-index: 2; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(229, 255, 241, 0.08); display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<button type="button" id="irisToggleBtn" aria-expanded="false" class="ghost" style="height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid #2B3236; background: rgba(229, 255, 241, 0.04); color: #E5FFF1; font: 600 13px Inter, system-ui, sans-serif; cursor: pointer">Read brief</button>
+<span aria-hidden="true" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: rgba(102, 227, 174, 0.55); transform: rotate(180deg)">I/</span>
+</div>
+</article>
+</div>
+</section>
+
+<section id="build-log" style="max-width: 1240px; margin: 0 auto; padding: 48px 28px 80px">
+<div class="rv" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: #66E3AE">02 / Lab notes</div>
+<h2 class="rv" style="margin: 14px 0 0; font-size: clamp(46px, 5vw, 72px); font-weight: 700; letter-spacing: -0.04em; line-height: 1">Behind the build.</h2>
+<p class="rv" style="margin: 16px 0 0; max-width: 560px; font-size: 18px; line-height: 1.55; color: #A9BDB3">Ideas don't exist in isolation. Here's how I explore, connect, and experiment with them.</p>
+<div style="position: relative; margin-top: 60px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+<svg aria-hidden="true" width="100%" height="4" style="position: absolute; left: 0; top: 22px; overflow: visible"><line x1="6%" y1="2" x2="94%" y2="2" stroke="#66E3AE" stroke-opacity="0.5" stroke-width="1.5" class="flow"/></svg>
+<article class="spot rv" style="border-radius: 30px; background: #191D1F; border: 1px solid #2B3236; padding: 0 30px 30px">
+<div style="width: 46px; height: 46px; margin-top: 0; border-radius: 50%; background: #101314; border: 1.5px solid #66E3AE; color: #66E3AE; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; box-shadow: 0 0 20px -4px rgba(102, 227, 174, 0.6)">01</div>
+<div style="margin-top: 24px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; color: #66E3AE">The lens</div>
+<h3 style="margin: 10px 0 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em">Thinking across disciplines.</h3>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #A9BDB3">Communication, cognitive science, philosophy, and AI inform how I approach technology. I'm particularly interested in the space between how systems work and how humans experience them.</p>
+<div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700"><span style="padding: 5px 9px; border-radius: 6px; background: rgba(229, 255, 241, 0.06); color: #C9D5CF">COGNITION</span><span style="padding: 5px 9px; border-radius: 6px; background: rgba(102, 227, 174, 0.12); color: #66E3AE">AI SYSTEMS</span><span style="padding: 5px 9px; border-radius: 6px; background: rgba(229, 255, 241, 0.06); color: #C9D5CF">HUMAN BEHAVIOR</span></div>
+</article>
+<article class="spot rv" style="border-radius: 30px; background: #191D1F; border: 1px solid #2B3236; padding: 0 30px 30px">
+<div style="width: 46px; height: 46px; border-radius: 50%; background: #101314; border: 1.5px solid #E8B45B; color: #E8B45B; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; box-shadow: 0 0 20px -4px rgba(232, 180, 91, 0.6)">02</div>
+<div style="margin-top: 24px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; color: #E8B45B">In public</div>
+<h3 style="margin: 10px 0 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em">Building &amp; thinking out loud.</h3>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #A9BDB3">Live builds, technical experiments, spontaneous discussions, and explorations of emerging ideas. The process is often as interesting as the result.</p>
+<div style="margin-top: 18px; display: flex; gap: 10px"><a href="https://www.youtube.com/@nickwayra" class="ghost" style="height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid #2B3236; color: #E5FFF1; display: inline-flex; align-items: center; font-size: 13px; font-weight: 600; text-decoration: none">YouTube ↗</a><a href="https://www.tiktok.com/@nickwayra" class="ghost" style="height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid #2B3236; color: #E5FFF1; display: inline-flex; align-items: center; font-size: 13px; font-weight: 600; text-decoration: none">TikTok ↗</a></div>
+</article>
+<article class="spot rv" style="border-radius: 30px; background: #191D1F; border: 1px solid #2B3236; padding: 0 30px 30px">
+<div style="width: 46px; height: 46px; border-radius: 50%; background: #101314; border: 1.5px solid #D94F5C; color: #F08A94; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; box-shadow: 0 0 20px -4px rgba(217, 79, 92, 0.6)">03</div>
+<div style="margin-top: 24px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; color: #F08A94">Field notes</div>
+<h3 style="margin: 10px 0 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em">Questions worth exploring.</h3>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #A9BDB3">What makes information persuasive? How should humans interact with increasingly capable AI? Which technologies could fundamentally change how we live?</p>
+<div style="margin-top: 18px"><a href="/research/?view=lab" style="font-size: 14px; font-weight: 700; color: #66E3AE; text-decoration: none">Explore research &amp; notes ↗</a></div>
+</article>
+</div>
+</section>
+
+<section id="process" style="position: relative; overflow: hidden; border-top: 1px solid rgba(229, 255, 241, 0.08); padding: 80px 28px">
+<div style="position: relative; max-width: 1240px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
+<div>
+<div class="rv" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: #66E3AE">03 / The intersections</div>
+<h2 class="rv" style="margin: 14px 0 0; font-size: clamp(46px, 5vw, 72px); font-weight: 700; letter-spacing: -0.04em; line-height: 1">Where ideas <span class="wave" style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.12em; letter-spacing: -0.01em">collide.</span></h2>
+<p class="rv" style="margin: 16px 0 0; max-width: 560px; font-size: 18px; line-height: 1.55; color: #A9BDB3">The most interesting questions often emerge between disciplines. Tap two threads on the ring.</p>
+</div>
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<span id="collisionStatusText" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: #66E3AE">2 / 2 THREADS</span>
+<button type="button" data-collision-surprise style="height: 40px; padding: 0 16px; border-radius: 12px; border: 1px solid rgba(102, 227, 174, 0.45); background: rgba(22, 116, 81, 0.3); color: #66E3AE; font: 700 13px Inter, system-ui, sans-serif; cursor: pointer">Surprise me ↻</button>
+<button type="button" data-collision-clear class="ghost" style="height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid #2B3236; background: rgba(229, 255, 241, 0.04); color: #ABB8B2; font: 600 13px Inter, system-ui, sans-serif; cursor: pointer">Clear</button>
+</div>
+</div>
+
+<div class="rv" style="margin-top: 32px; border-radius: 40px; background: radial-gradient(560px circle at 50% 50%, rgba(102, 227, 174, 0.12), rgba(16, 19, 20, 0) 70%), radial-gradient(rgba(229, 255, 241, 0.06) 1px, transparent 1.4px), #141819; background-size: 100% 100%, 24px 24px, auto; border: 1px solid #2B3236; overflow-x: auto">
+<div role="group" aria-label="Choose two topics" style="position: relative; width: 1000px; height: 480px; margin: 0 auto">
+<svg aria-hidden="true" width="1000" height="480" viewBox="0 0 1000 480" style="position: absolute; inset: 0">
+<defs>
+<radialGradient id="i4Lens" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#66E3AE" stop-opacity="0.92"/><stop offset="55%" stop-color="#239B72" stop-opacity="0.72"/><stop offset="100%" stop-color="#167451" stop-opacity="0.52"/></radialGradient>
+<radialGradient id="i4A" cx="38%" cy="45%" r="70%"><stop offset="0%" stop-color="#E8B45B" stop-opacity="0.24"/><stop offset="100%" stop-color="#E8B45B" stop-opacity="0.04"/></radialGradient>
+<radialGradient id="i4B" cx="62%" cy="45%" r="70%"><stop offset="0%" stop-color="#D94F5C" stop-opacity="0.24"/><stop offset="100%" stop-color="#D94F5C" stop-opacity="0.04"/></radialGradient>
+<filter id="i4Glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="i4LensGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<clipPath id="i4ClipA"><circle id="vennClipCircleA" class="vc" cx="434" cy="240" r="132"/></clipPath>
+</defs>
+<circle cx="500" cy="240" r="205" fill="none" stroke="rgba(229,255,241,0.06)" stroke-dasharray="2 7"/>
+<circle id="vennCircleA" class="vc" cx="434" cy="240" r="132" fill="url(#i4A)" stroke="#E8B45B" stroke-width="2.5" stroke-opacity="1" stroke-dasharray="none" filter="url(#i4Glow)"/>
+<circle id="vennCircleB" class="vc" cx="566" cy="240" r="132" fill="url(#i4B)" stroke="#D94F5C" stroke-width="2.5" stroke-opacity="1" stroke-dasharray="none" filter="url(#i4Glow)"/>
+<g id="vennLensGroup" class="fade" style="opacity: 1">
+<circle id="vennLensCircle" class="vc" cx="566" cy="240" r="132" fill="url(#i4Lens)" stroke="#66E3AE" stroke-width="2.5" clip-path="url(#i4ClipA)" filter="url(#i4LensGlow)"/>
+<circle id="vennLensBorderA" class="vc" cx="434" cy="240" r="132" fill="none" stroke="#66E3AE" stroke-width="2.5" clip-path="url(#i4ClipB)"/>
+<circle cx="500" cy="240" r="30" fill="rgba(102,227,174,0.18)"/>
+<circle cx="500" cy="240" r="21" fill="#101314" stroke="#66E3AE" stroke-width="2.2"/>
+<path d="M494 234l12 12M506 234l-12 12" stroke="#66E3AE" stroke-width="2.2" stroke-linecap="round"/>
+</g>
+<clipPath id="i4ClipB"><circle id="vennClipCircleB" class="vc" cx="566" cy="240" r="132"/></clipPath>
+</svg>
+<div id="topicNodesWrap"></div>
+</div>
+</div>
+
+<div aria-live="polite" class="rv lab-card-pad" style="margin-top: 20px; border-radius: 32px; padding: 36px 40px; background: radial-gradient(600px circle at 100% 0%, rgba(35, 155, 114, 0.16), rgba(35, 155, 114, 0) 65%), #191D1F; border: 1px solid rgba(35, 155, 114, 0.45); display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 999 1 560px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700"><span id="collisionEyebrow" style="color: #66E3AE">CONSCIOUSNESS × SOCIAL SYSTEMS</span><span id="collisionNumLabel" style="color: #E8B45B">INTERSECTION 046 / 091</span></div>
+<p id="collisionQuestion" class="fade lab-q-text" style="margin: 18px 0 0; font-size: 32px; font-weight: 700; line-height: 1.2; letter-spacing: -0.025em; color: #E5FFF1"></p>
+<p style="margin: 14px 0 0; font-size: 12px; color: #8BA99A">Questions for exploration across 91 unique interdisciplinary pairings—not claims of established fact.</p>
+</div>
+<div style="flex: 1 1 260px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end">
+<button type="button" id="copyQuestionBtn" class="ghost" style="height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid #2B3236; background: rgba(229, 255, 241, 0.04); color: #E5FFF1; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer">Copy</button>
+<button type="button" data-collision-surprise class="ghost" style="height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid #2B3236; background: rgba(229, 255, 241, 0.04); color: #E5FFF1; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer">Another ↻</button>
+<a href="mailto:nickwayra@gmail.com?subject=Lab%20conversation" class="mint" style="height: 46px; padding: 0 18px; border-radius: 12px; background: #66E3AE; color: #0B1512; display: inline-flex; align-items: center; font-size: 14px; font-weight: 700; text-decoration: none">Talk this through ↗</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="work-together" style="max-width: 1240px; margin: 0 auto; padding: 80px 28px 72px">
+<div class="rv" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: #66E3AE">04 / Work together</div>
+<h2 class="rv" style="margin: 14px 0 0; max-width: 860px; font-size: clamp(46px, 5vw, 72px); font-weight: 700; letter-spacing: -0.04em; line-height: 1">Good experiments get better with people.</h2>
+<p class="rv" style="margin: 16px 0 0; max-width: 600px; font-size: 18px; line-height: 1.55; color: #A9BDB3">Bring an idea, question, experiment, or unconventional perspective. Some collaborations need structure; others just need a conversation.</p>
+<div class="rv lab-card-pad" style="margin-top: 52px; border-radius: 40px; background: radial-gradient(800px circle at 20% 50%, rgba(22, 116, 81, 0.28), rgba(0, 0, 0, 0) 65%), #161A1C; border: 1px solid #2B3236; padding: 48px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; justify-content: center">
+<div id="pressureTestCard" class="tilt" style="position: relative; width: 420px; max-width: 100%; aspect-ratio: 1.586; border-radius: 24px; background: linear-gradient(135deg, #22805C 0%, #163D30 45%, #0B1512 100%); border: 1px solid rgba(102, 227, 174, 0.35); box-shadow: 0 50px 90px -30px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.2); padding: 26px 28px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; color: #E5FFF1">
+<span aria-hidden="true" style="position: absolute; right: -60px; top: -80px; font-size: 300px; font-weight: 800; line-height: 1; color: rgba(102, 227, 174, 0.08)">X</span>
+<div style="position: relative; display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.16em">NICK WAYRA X</span><span style="padding: 4px 9px; border-radius: 6px; background: rgba(232, 180, 91, 0.2); color: #F2C77A; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700">FOUNDING RATE</span></div>
+<div aria-hidden="true" style="position: relative; width: 46px; height: 34px; border-radius: 7px; background: linear-gradient(135deg, #F2C77A, #C9963E); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15)"><span style="position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0, 0, 0, 0.25)"></span><span style="position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: rgba(0, 0, 0, 0.25)"></span></div>
+<div style="position: relative; display: flex; justify-content: space-between; align-items: flex-end"><div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: rgba(229, 255, 241, 0.7)">60 MIN · ONE-ON-ONE</div><div style="margin-top: 4px; font-size: 19px; font-weight: 700; letter-spacing: 0.04em">IDEA PRESSURE TEST</div></div><div style="font-size: 52px; font-weight: 800; letter-spacing: -0.04em; line-height: 0.9">$49</div></div>
+<span class="sheen" aria-hidden="true" style="position: absolute; inset: 0; border-radius: 24px; pointer-events: none"></span>
+</div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0">
+<h3 style="margin: 0; font-size: 38px; font-weight: 700; letter-spacing: -0.03em">Idea Pressure Test</h3>
+<p style="margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: #C9D5CF">Bring the unfinished idea. We'll challenge assumptions, explore possibilities, and turn the strongest thinking into actionable next steps.</p>
+<div style="margin-top: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: #E5FFF1">
+<span style="display: flex; align-items: center; gap: 10px"><span style="color: #66E3AE">✓</span>Focused discussion</span>
+<span style="display: flex; align-items: center; gap: 10px"><span style="color: #66E3AE">✓</span>Constructive critique</span>
+<span style="display: flex; align-items: center; gap: 10px"><span style="color: #66E3AE">✓</span>Follow-up summary</span>
+</div>
+<a href="mailto:nickwayra@gmail.com?subject=Idea%20Pressure%20Test" class="mint" style="margin-top: 28px; height: 56px; padding: 0 22px; border-radius: 16px; background: #66E3AE; color: #0B1512; display: inline-flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 700; text-decoration: none; box-shadow: 0 0 40px -10px rgba(102, 227, 174, 0.6)">Request a session · $49 <span>↗</span></a>
+</div>
+</div>
+<div class="spot rv lab-card-pad" style="margin-top: 20px; border-radius: 32px; background: #191D1F; border: 1px solid #2B3236; padding: 34px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+<div style="max-width: 720px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: #66E3AE">OPEN EXCHANGE</div><h3 style="margin: 10px 0 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em">Have something interesting in mind?</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #A9BDB3">Research conversations, conceptual experiments, technical collaboration, beta testing, speculative futures, or just an interesting idea worth discussing.</p></div>
+<a href="mailto:nickwayra@gmail.com?subject=Lab%20conversation" class="ghost" style="height: 52px; padding: 0 20px; border-radius: 14px; border: 1px solid #2B3236; background: rgba(229, 255, 241, 0.04); color: #E5FFF1; display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; text-decoration: none">Start a lab conversation <span style="color: #66E3AE">↗</span></a>
+</div>
+</section>
+
+<section id="lab-about" style="position: relative; background: linear-gradient(90deg, #F4F5EF 50%, #101314 50%); padding: 80px 28px; border-top: 1px solid rgba(229, 255, 241, 0.08)">
+<div style="max-width: 1000px; margin: 0 auto; text-align: center">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: #FFFFFF; mix-blend-mode: difference">05 / The other side</div>
+<h2 style="margin: 16px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(64px, 8vw, 120px); line-height: 0.95; letter-spacing: -0.03em; color: #FFFFFF; mix-blend-mode: difference">One mind.<br>Two mediums.</h2>
+<p style="margin: 24px auto 0; max-width: 640px; font-size: 18px; line-height: 1.6; color: #FFFFFF; mix-blend-mode: difference">Every experiment in this lab starts with a human question—how we think, how we spend our attention, and how we make sense of a changing world.</p>
+<a href="/" style="margin-top: 30px; height: 52px; padding: 0 24px; border-radius: 999px; background: #66E3AE; color: #0B1512; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.6)">Return to the human side ↗</a>
+</div>
+</section>
+
+<section id="lab-connect" style="max-width: 1240px; margin: 0 auto; padding: 80px 28px 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+<div class="spot rv lab-card-pad" style="flex: 1 1 420px; border-radius: 34px; background: #191D1F; border: 1px solid #2B3236; padding: 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 26px">
+<div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: #66E3AE">06 / Connect</div><h2 style="margin: 14px 0 0; font-size: 48px; font-weight: 700; letter-spacing: -0.035em">Follow a thread.</h2><p style="margin: 10px 0 0; font-size: 16px; color: #A9BDB3">Videos, everyday moments, and longer conversations.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="https://www.tiktok.com/@nickwayra" class="social" style="height: 46px; padding: 0 16px 0 8px; border-radius: 14px; border: 1px solid #2B3236; background: #101314; color: #C9D5CF; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 14px; font-weight: 600"><span style="width: 30px; height: 30px; border-radius: 9px; background: rgba(229, 255, 241, 0.06); color: #66E3AE; display: inline-flex; align-items: center; justify-content: center; font-size: 13px">♪</span>TikTok <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; color: #6F8479">@nickwayra</span></a>
+<a href="https://www.instagram.com/wayranick" class="social" style="height: 46px; padding: 0 16px 0 8px; border-radius: 14px; border: 1px solid #2B3236; background: #101314; color: #C9D5CF; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 14px; font-weight: 600"><span style="width: 30px; height: 30px; border-radius: 9px; background: rgba(229, 255, 241, 0.06); color: #E8B45B; display: inline-flex; align-items: center; justify-content: center; font-size: 13px">◎</span>Instagram <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; color: #6F8479">@wayranick</span></a>
+<a href="https://www.youtube.com/@nickwayra" class="social" style="height: 46px; padding: 0 16px 0 8px; border-radius: 14px; border: 1px solid #2B3236; background: #101314; color: #C9D5CF; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 14px; font-weight: 600"><span style="width: 30px; height: 30px; border-radius: 9px; background: rgba(229, 255, 241, 0.06); color: #F08A94; display: inline-flex; align-items: center; justify-content: center; font-size: 13px">▶</span>YouTube <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; color: #6F8479">@nickwayra</span></a>
+<a href="https://www.facebook.com" class="social" style="height: 46px; padding: 0 16px 0 8px; border-radius: 14px; border: 1px solid #2B3236; background: #101314; color: #C9D5CF; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 14px; font-weight: 600"><span style="width: 30px; height: 30px; border-radius: 9px; background: rgba(229, 255, 241, 0.06); color: #66E3AE; display: inline-flex; align-items: center; justify-content: center; font-size: 13px">f</span>Facebook <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; color: #6F8479">Nick Wayra</span></a>
+</div>
+</div>
+<div class="spot rv lab-card-pad" style="flex: 1 1 420px; border-radius: 34px; background: #191D1F; border: 1px solid #2B3236; padding: 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px">
+<div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: #66E3AE">Lab dispatches</div><h3 style="margin: 14px 0 0; font-size: 36px; font-weight: 700; letter-spacing: -0.03em">Follow the experiments.</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #A9BDB3">Occasional field notes on AI systems, human-computer interaction, and products in motion.</p></div>
+<form id="labNewsletterForm" style="display: flex; flex-wrap: wrap; gap: 10px">
+<label for="l4Email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Email address</label>
+<input id="l4Email" type="email" required placeholder="you@email.com" style="flex: 1 1 220px; height: 52px; padding: 0 18px; border-radius: 14px; border: 1px solid #2B3236; background: #101314; font: 400 15px Inter, system-ui, sans-serif; color: #E5FFF1">
+<button type="submit" class="mint" style="height: 52px; padding: 0 22px; border: 0; border-radius: 14px; background: #66E3AE; color: #0B1512; font: 700 14px Inter, system-ui, sans-serif; cursor: pointer">Subscribe</button>
+</form>
+<div id="labNewsletterConfirm" role="status" style="display: none; min-height: 52px; padding: 14px 18px; border-radius: 14px; background: rgba(102, 227, 174, 0.1); border: 1px solid rgba(102, 227, 174, 0.4); color: #66E3AE; align-items: center; gap: 10px; font-size: 15px; font-weight: 600">✓ You're on the list. Check your inbox to confirm.</div>
+</div>
+</div>
+</section>
+
+<footer style="position: relative; overflow: hidden; padding: 40px 28px 0">
+<div style="max-width: 1240px; margin: 0 auto; padding-top: 28px; border-top: 1px solid #2B3236; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 13px; color: #8BA99A">
+<span><strong style="color: #E5FFF1">Nick Wayra X</strong> — Independent experiments.</span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px"><a href="/research/?view=lab" style="color: #ABB8B2; text-decoration: none">Research Library</a><span style="display: inline-flex; align-items: center; gap: 8px"><a href="mailto:nickwayra@gmail.com" style="color: #ABB8B2; text-decoration: none">nickwayra@gmail.com</a><button type="button" id="copyEmailBtn" aria-label="Copy email address" class="ghost" style="height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid #2B3236; background: #191D1F; color: #66E3AE; font: 600 11px Inter, system-ui, sans-serif; cursor: pointer">Copy</button></span><a href="#top" style="color: #ABB8B2; text-decoration: none">Back to top ↑</a></span>
+</div>
+<div aria-hidden="true" style="max-width: 1240px; margin: 24px auto 0; font-size: clamp(90px, 16vw, 230px); font-weight: 800; line-height: 0.8; letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1.5px rgba(102, 227, 174, 0.3); white-space: nowrap; transform: translateY(14%)">NICK WAYRA X</div>
+</footer>
+
+<div id="spotModal" style="display: none; position: fixed; inset: 0; z-index: 60; justify-content: center; align-items: flex-start; padding: 14vh 20px 20px">
+<button type="button" aria-label="Close search" data-close-spot class="fade-in" style="position: absolute; inset: 0; border: 0; background: rgba(5, 8, 8, 0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); cursor: default"></button>
+<div role="dialog" aria-modal="true" aria-label="Search the lab" class="sheet-in" style="position: relative; width: min(660px, 100%); max-height: 70vh; display: flex; flex-direction: column; border-radius: 26px; background: rgba(30, 35, 38, 0.9); border: 1px solid rgba(229, 255, 241, 0.14); backdrop-filter: blur(30px) saturate(160%); -webkit-backdrop-filter: blur(30px) saturate(160%); box-shadow: 0 50px 120px -30px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(229, 255, 241, 0.08); overflow: hidden">
+<div style="display: flex; align-items: center; gap: 12px; padding: 16px 18px 16px 22px; border-bottom: 1px solid rgba(229, 255, 241, 0.08)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#66E3AE" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="spotInput" class="sr-input" type="text" value="" placeholder="Search sections, experiments, and topics" aria-label="Search the lab" style="flex: 1; min-width: 0; height: 36px; border: 0; background: transparent; color: #E5FFF1; font: 400 19px Inter, system-ui, sans-serif">
+<button type="button" data-close-spot style="height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid rgba(229, 255, 241, 0.14); background: rgba(229, 255, 241, 0.05); color: #ABB8B2; font: 600 11px Inter, system-ui, sans-serif; cursor: pointer">Close</button>
+</div>
+<div id="spotResultsList" style="overflow: auto; padding: 8px 10px 12px"></div>
+<div style="padding: 10px 18px; border-top: 1px solid rgba(229, 255, 241, 0.08); display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #6F8479"><span>NICK WAYRA X · LAB SEARCH</span><span id="spotResultCount">0 RESULTS</span></div>
+</div>
+</div>
+
+<div id="bookingModal" style="display: none; position: fixed; inset: 0; z-index: 60; align-items: center; justify-content: center; padding: 24px"></div>
+
+<div id="toastRoot" role="status" class="toast-in" style="display: none; position: fixed; left: 50%; bottom: 28px; z-index: 70; padding: 12px 18px 12px 14px; border-radius: 999px; background: rgba(30, 35, 38, 0.92); color: #E5FFF1; backdrop-filter: blur(20px); box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.5); align-items: center; gap: 10px; font: 600 14px Inter, system-ui, sans-serif; white-space: nowrap"><span style="width: 22px; height: 22px; border-radius: 50%; background: #66E3AE; color: #102820; display: inline-flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span id="toastText"></span></div>
+
+</div>
+<script src="../assets/js/lab.js?v=20261201b" defer></script>
 </body>
 </html>

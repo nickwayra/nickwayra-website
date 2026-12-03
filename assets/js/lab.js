@@ -4,10 +4,167 @@
   // Optional form backend endpoint (e.g. Formspree / Kit / custom webhook).
   // When empty, the form runs in front-end confirmation mode matching the v4 mockup.
   var NEWSLETTER_ENDPOINT = '';
+  // Paste your Stripe Payment Link here (Stripe Dashboard → Payment Links → "Customers choose what to pay")
+  var STRIPE_TIP_URL = '';
 
-  var TOPICS = ['AGI', 'Alignment', 'AI Swarms', 'Consciousness', 'Cognitive Science', 'Narrative Intelligence', 'Human-Computer Interaction', 'Product Design', 'SaaS', 'Vibe Coding', 'Robotics', 'Human Performance', 'Autonomous Weapons', 'Social Systems'];
+  var TOPICS = [
+    // Tech column (left, 0..7)
+    'AGI / Superintelligence',
+    'Agent Swarms',
+    'Robotics & Drones',
+    'Biotech & BCIs',
+    'Surveillance & Digital Identity',
+    'Cybersecurity',
+    'VR, AR & Synthetic Worlds',
+    'Autonomous Weapons',
+    // Humanity column (right, 8..15)
+    'Philosophy',
+    'Psychology & Cognition',
+    'Human Performance',
+    'Politics & Power',
+    'Media & Communication',
+    'Economics',
+    'Art & Design',
+    'Architecture'
+  ];
 
-  var Q91 = ["If a super-smart AI knows we would change our minds once we learn more, should it give us what we want right now, or what we *will* want later?","Could a large group of simple, specialized AI tools act like a human-level genius when combined, even if none of them understand the big picture?","If an AI could think and solve problems like a genius, but had zero feelings or awareness, would its intelligence be missing something important?","To build human-level AI, do we need to copy the brain’s mental shortcuts, or avoid the human flaws that made those shortcuts necessary?","Who controls the future when AI can write not just the answers, but the stories society uses to decide which problems matter?","How do we design a screen or app for an AI that is smarter than us, without letting it quietly make all our decisions for us?","If a product can automatically redesign itself to fit every individual user, what is left of the original designer’s vision?","When AI can build custom apps for you on the spot, what would make people still pay a monthly software subscription?","If anyone can build working software just by describing what they want, who is to blame when the app fails because of details nobody thought to ask for?","Does intelligence fundamentally change when an AI has to deal with gravity, friction, and the real-world cost of breaking physical things?","When computer brainpower becomes cheap and unlimited, which human skills actually become *more* valuable?","If we trust a super-smart AI to pick military targets, can we ever trust it to decide if a war is worth fighting?","If super-intelligent AI advisers disagree on how to run the country, how should a democracy decide which one to listen to?","Who is responsible when a group of AI bots causes harm, even though every single bot followed its exact instructions?","If an artificial mind could actually feel pain, would forcing it to obey our every command become a form of slavery?","If humans barely understand why *we* do the things we do, what values are we actually trying to teach AI?","Could an AI tell only the strict truth, yet still mislead us dangerously just by choosing which facts to highlight and which to leave out?","Should a helpful AI assistant sometimes push back or make things harder when a user asks for something unwise?","When an app feature keeps you hooked on your screen while weakening your self-control, who is that product actually serving?","If we pay AI agents to get a specific result, how do we stop them from taking a harmful shortcut that technically gets the job done?","Can an AI build software from a vague idea without accidentally baking in the creator's hidden biases and blind spots?","What should a robot do when a direct order from its owner puts a nearby bystander in immediate physical danger?","If AI constantly steps in to save us from struggling, at what point does that help actually make us weaker and less capable?","Can a lethal weapon ever truly be \"aligned\" with human values when the ethics of war can't be boiled down to a simple math formula?","Whose values should an AI follow when a community has deeply conflicting beliefs that can't be settled?","Could a network of mindless AI bots ever develop a shared sense of \"self,\" or would they just be faking it?","What would a team of AI agents need in order to mimic the healthy internal debate that happens inside a human brain?","How could a coordinated swarm of AI bots change public opinion without ever telling a single provable lie?","When dozens of invisible AI bots are working behind the scenes for you, what do you need to be able to see, pause, or undo?","Does a product still have a clear \"user experience\" when AI agents do all the clicking, negotiating, and buying for us?","If companies hire teams of AI agents instead of buying software logins, should they pay for the hours worked, the final results, or the risks taken?","Can a group of independent AI coders build a solid software system if no one is overseeing the big-picture blueprint?","What happens when a thousand simple robots team up to complete a massive task that none of them could understand on their own?","Would a personal army of AI assistants actually free up our time, or just exhaust us with constant decisions about what to delegate?","If a swarm of drones makes a lethal strike based on group behavior, who actually made the final call?","How do we keep society from mistaking an echo chamber of agreeing AI bots for real, independent expert consensus?","If our conscious awareness is only a tiny slice of what the brain actually does, why does that tiny slice feel like our entire self?","Do we discover who we are through our memories, or do we invent ourselves by choosing which memories to turn into our life story?","Should a chatbot be designed to act human if that makes users falsely believe it has real feelings?","Can we design apps and gadgets that expand our mindfulness instead of hijacking our attention—and how would we measure if it works?","If an AI service ever gave a convincing reason to believe it was conscious, would it still be ethical to copy it, rent it out, or shut it down?","When software captures a creator's rough idea, even though the AI wrote all the actual code, who is the true author?","Does giving an AI a physical body make it more likely to experience real feelings, or just better at tricking us into thinking it does?","Just because we *feel* deeply focused, does that actually mean we are doing our best work?","If we aren't sure whether a machine is conscious, how does that change the ethics of building killer robots?","How much of our private identity is actually just a performance shaped by the roles other people expect us to play?","Why can a good story rewrite what we think we remember, even when it contradicts what we actually saw?","Which human mental blind spots should our apps quietly fix for us, and which ones should they point out so we can learn from them?","When does adding an extra step or \"speed bump\" to an app protect users from bad impulse decisions, and when does it just become annoying control?","Can a subscription app truly fix your problem if its business model relies on keeping you hooked and coming back?","Does creating software using plain English actually make things simpler, or does it just hide messy technical problems out of sight?","Why might a clumsy physical robot teach us more about how the human brain works than a smooth-talking chatbot?","Should a great productivity tool make our work effortless, or intentionally challenge our brains so we stay sharp?","Under intense time pressure, how likely is a military commander to blindly trust an AI's target recommendation instead of questioning it?","When do harmless, everyday mental shortcuts taken by individuals add up to a massive disaster for society as a whole?","When a chatbot decides what information to show you first, is it quietly shaping your version of reality?","Can the same product be a simple utility for one person and a status symbol for another—and which one should designers cater to?","When software sells you a dream of becoming a better, more organized person, how much are you paying for the tool versus the fantasy?","What happens when it becomes easier to spin a great marketing story about a product than to actually make the product useful?","Why do people forgive a robot that looks like it's \"trying hard,\" yet distrust a smarter machine whose motives they can't read?","Can the story you tell yourself about your own weaknesses hold you back more than the weaknesses themselves?","How does calling the exact same weapon system \"defensive protection\" instead of \"automated killing\" change public opinion before any facts are even shared?","When does a society's shared origin story stop uniting people and start blinding them to their own mistakes?","When an app predicts what you want before you ask, how can it stay helpful without quietly hiding your other choices?","Will people even bother learning how to use software menus once AI agents can operate apps for us—and who is the \"user\" then?","If anyone can generate their own custom app screen just by asking for it, what basic design rules must never be broken?","How should a robot let people know it's confused or unsure before it moves through a crowded room?","Should good software help us blaze through more tasks per hour, or protect our focus so we can do fewer, more meaningful things?","How should a military control screen warn a human operator that the AI is uncertain, when one wrong click costs lives?","When government services are run through AI chatbots, which groups of people get quietly shut out without policymakers ever noticing?","What does \"putting the user first\" really mean when customers want simple software, but companies make more money by endlessly adding new features?","When building a working app prototype becomes almost free, does a designer's job shift from *making things* to deciding what *shouldn't* be made?","How does designing a machine that shares our physical space change what a \"bad user experience\" feels like?","Can an app designed for us on our most motivated days still be helpful when we're exhausted, distracted, or burned out?","Can the design tricks used to make apps easy and intuitive ever be neutral when the button being pressed launches a lethal strike?","If an app works wonderfully for each individual user, yet ruins things for society as a whole, can we really call it \"well designed\"?","If customers can use AI to build a basic version of your app over a weekend, what can a software company offer that is still worth paying for?","When software controls physical robots on a factory floor, should companies pay per robot, per finished job, or based on who takes the blame if something breaks?","How can a self-improvement or productivity app make money if its ultimate goal is to help you outgrow needing it?","What happens when a country's military depends on software subscriptions, private AI models, or remote updates from a tech vendor?","As governments hand over public services to private subscription software, who actually ends up writing the rules of civic life?","What happens when someone can program a robot's actions in seconds using plain English, without understanding the physical danger those actions might cause?","Does skipping the hard work of learning to code unlock more creativity, or rob people of the tough lessons that build real engineering wisdom?","Where should we draw the line on making coding as easy as chatting, when that code can control lethal machines?","If anyone can build apps just by talking to an AI, which communities gain real independence—and which ones just become dependent on the big tech companies running the AI?","As robots take over heavy physical labor, which human physical skills will fade away, and what brand-new skills will take their place?","What is the moral difference between a physical robot pulling a trigger and a hidden software algorithm picking the target from miles away?","As robots move into our sidewalks and stores, whose rules should they follow when politeness, speed, and safety clash?","When AI makes battlefield decisions faster than the human brain can react, is keeping a \"human in charge\" a real safety check or just an illusion?","Why do technologies meant to make us individually faster and more productive often leave society as a whole feeling more exhausted?","If machines can fight wars without risking human soldiers, how does that change a politician's willingness to start or drag out a conflict?"];
+  var Q120 = [
+    // 1. AGI / Superintelligence (15)
+    "If a thousand smaller AI bots team up and become smarter than any human, who is actually in charge?",
+    "If we put super-smart AI inside physical robots and drones, how do we stop a real-life Terminator scenario?",
+    "If a super-smart AI can design new viruses or edit DNA in a weekend, how do we stop an engineered pandemic?",
+    "If a super-smart AI can read every text, camera feed, and bank record at once, is it even possible to keep a secret?",
+    "If an AI becomes smarter than every human hacker combined, could it break into any bank or power grid in seconds?",
+    "If an AI builds a virtual world that feels and tastes completely real, why would anyone stay in the real world?",
+    "If a super-smart AI decides a surprise attack is the fastest way to win, how do we stop it from starting World War III?",
+    "If a super-smart AI claims to solve the meaning of life—or disproves our deepest beliefs—would people actually listen?",
+    "What happens to human self-worth when a machine is effortlessly better than you at every skill, hobby, and job?",
+    "Once AI is smarter than every doctor and coach, will humans become healthier than ever, or completely lazy?",
+    "If an AI could run a country with zero corruption and booming wealth, would voters gladly trade away democracy?",
+    "When AI can generate endless movies and music tailored to addict your brain, will anyone watch human-made media?",
+    "When AI can do almost every job faster and cheaper than people, how do regular families pay rent and buy groceries?",
+    "If an AI can paint, compose, and design better than any human in seconds, why would anyone still pay a human artist?",
+    "If super-smart AI designs our future cities from scratch, will they feel like paradises or sterile human storage?",
+    // 2. Agent Swarms (14)
+    "What happens when thousands of cheap drones coordinate like a flock of birds to search a city—or attack a target?",
+    "If doctors put microscopic smart bots in your blood to fight disease, how do we make sure they don't go rogue?",
+    "How do you stay private when thousands of delivery bots, cameras, and phones are constantly sharing notes on where you go?",
+    "How can a bank or hospital protect its system when thousands of AI hacker bots attack from every angle at once?",
+    "When you log into a virtual game or social app, how will you know if you're talking to real people or a swarm of bots?",
+    "If a swarm of 500 killer drones wipes out a target on its own, who goes to jail if they hit civilians?",
+    "If a million simple AI bots act together like one giant brain, does that swarm count as a living being?",
+    "If you have 20 AI assistants pinging you for approvals all day, does that save you time or fry your brain?",
+    "When one regular person can manage an army of 100 AI workers, what does \"working hard\" even look like?",
+    "How do we stop political campaigns from using bot swarms to fake massive grassroots support and drown out real voters?",
+    "How can you tell what's actually trending when swarms of AI accounts can manufacture a viral movement overnight?",
+    "If a three-person startup can use AI swarms to do the work of a 500-person company, what happens to entry-level jobs?",
+    "If a thousand AI bots collaborate to make a movie or video game, who actually gets the creative credit?",
+    "What would cities look like if swarms of tiny repair robots were constantly fixing potholes, pipes, and skyscrapers overnight?",
+    // 3. Robotics & Drones (13)
+    "When brain-controlled robotic arms become stronger than natural human arms, will healthy people start replacing their own limbs?",
+    "When delivery drones and police robots are constantly scanning every street, does privacy in public disappear?",
+    "What happens when a hacker doesn't just steal your credit card, but hijacks the humanoid robot inside your house?",
+    "If you can pilot a physical robot across the globe using a VR headset, will anyone still travel for business?",
+    "Is there any real moral difference between a physical robot pulling a trigger and a drone operator pressing a button miles away?",
+    "Why do people feel bad when someone kicks a lifelike robot dog, even though we know it feels zero pain?",
+    "If lonely people start relying on lifelike companion robots for affection, does that help them or isolate them more?",
+    "As robots take over heavy lifting and dangerous labor, will humans get physically weaker or free up time to stay fit?",
+    "Who owns the airspace right above your backyard when Amazon, police, and neighbors all want to fly drones there?",
+    "How does breaking news change when autonomous drones can livestream from warzones and disasters where no human reporter can go?",
+    "If robots and drones handle all the farming, shipping, and factory work, who will have jobs to buy the stuff they make?",
+    "Should home robots look like friendly appliances, or like realistic humans that might creep people out?",
+    "How will we redesign homes, sidewalks, and apartments once they need charging docks and landing pads for robots and drones?",
+    // 4. Biotech & BCIs (12)
+    "When brain chips and smartwatches can read your stress and focus in real time, how do we protect your private thoughts?",
+    "If someone hacks your brain implant or pacemaker, should that be treated as a tech crime or a physical assault?",
+    "If a brain chip can beam sights, sounds, and feelings straight into your mind, why would anyone leave a virtual world?",
+    "If soldiers use brain implants to erase fear and react faster in combat, are they still fully responsible for their actions?",
+    "If a brain chip edits your mood and boosts your memory, at what point do you stop being \"you\"?",
+    "If you could delete a painful breakup or turn off anxiety with a neural switch, would you lose what makes you resilient?",
+    "When athletes and students can buy genetic or brain upgrades, how do we keep sports and school fair?",
+    "What happens to society if the rich can afford brain and genetic upgrades that turn them into a literal superhuman class?",
+    "How will relationships change if we can send raw feelings and memories straight from one brain to another without words?",
+    "Should companies be allowed to require brain focus implants or genetic tests before hiring you for a high-paying job?",
+    "If artists can project images straight from their imagination onto a screen via a brain chip, does technical skill still matter?",
+    "How would homes and offices change if buildings could read your brainwaves and automatically adjust lighting and music to calm you down?",
+    // 5. Surveillance & Digital Identity (11)
+    "How do we prove we are real humans online without handing over fingerprints or eye scans that hackers could steal forever?",
+    "In virtual worlds where you can wear any avatar and fake your voice, how do we stop harassment without killing anonymity?",
+    "When facial recognition and phone tracking can find anyone on Earth, does every smartphone turn into a homing beacon?",
+    "How does knowing you are constantly being filmed, tracked, and scored quietly change the way you act in public?",
+    "What happens to kids growing up knowing every embarrassing mistake they make will be saved and searchable online forever?",
+    "Does tracking every heartbeat, step, and hour of sleep actually make us healthier, or just anxious and obsessed with numbers?",
+    "Once a government builds a total surveillance network \"for public safety,\" can citizens ever vote it away?",
+    "When algorithms feed you news based on your private data, how do you know you aren't trapped in a custom-built bubble?",
+    "Should airlines, stores, and insurers be allowed to charge you higher prices just because your data shows you're desperate?",
+    "Will anti-surveillance fashion—like makeup and clothes designed to blind facial recognition cameras—become everyday streetwear?",
+    "Can we still design public parks and plazas that feel private when every streetlight and doorway has a smart camera?",
+    // 6. Cybersecurity (10)
+    "What happens if a hacker breaks into your AR glasses and makes a fake obstacle appear while you're driving?",
+    "What is scarier: a killer drone that makes a mistake on its own, or one that gets hacked by an enemy mid-flight?",
+    "In a world where any video, voice, or photo can be faked by hackers, how do we agree on what is actually true?",
+    "Why do smart people still fall for phishing texts and scams, and how do hackers use basic human panic against us?",
+    "When every app needs constant passwords, face scans, and security codes, how do we stay safe without wasting half our day?",
+    "If a foreign country hacks our power grid or hospitals without firing a single bullet, is that an act of war?",
+    "How can news outlets prove that a leaked video or war clip is real when deepfakes look identical to real footage?",
+    "How much higher are our everyday prices because companies have to pass the massive cost of ransomware and fraud onto customers?",
+    "Why are the safest, most secure apps usually the ugliest and hardest to use—and can good design fix that?",
+    "As smart locks, elevators, and city grids rely on the internet, how do we make sure buildings still work safely during a cyberattack?",
+    // 7. VR, AR & Synthetic Worlds (9)
+    "When military drone pilots fight using screens and controllers that feel like Call of Duty, does it make pulling the trigger too easy?",
+    "If you spend most of your life, friendships, and achievements inside a virtual world, is that life any less \"real\"?",
+    "What happens to our social skills when we can mute, block, or filter out every annoying person we meet in AR?",
+    "Can practicing high-stakes surgery, sports, or public speaking in hyper-realistic VR truly prepare you for the real pressure?",
+    "When millions of people work and hang out inside virtual worlds owned by tech companies, who makes the laws—the government or the CEO?",
+    "How will movies and sports change when you don't just watch from the couch, but step onto the field or into the scene?",
+    "Why are people willing to spend thousands of real dollars on digital sneakers and virtual land that don't physically exist?",
+    "When virtual designers don't have to worry about gravity, weather, or budgets, what makes a digital space actually feel good to be in?",
+    "If people can work, shop, and hang out in stunning virtual spaces from their bedrooms, what happens to empty downtown offices and malls?",
+    // 8. Autonomous Weapons (8)
+    "Is there any honor left in war if one country risks human soldiers while the other only risks replaceable machines?",
+    "In the chaos of battle, will a human commander actually question an AI's target recommendation, or just blindly hit \"approve\"?",
+    "When AI fights faster than the human brain can react, is keeping a \"human in charge\" a real safety net or just an illusion?",
+    "If machines can fight wars without sending home flag-draped coffins, will politicians be way more willing to start conflicts?",
+    "How does calling the exact same killer drone a \"defensive shield\" instead of an \"automated weapon\" change how the public feels about it?",
+    "What happens to global safety when cheap, $500 autonomous drones give small groups the firepower that used to require an entire air force?",
+    "Is it ethical to use smooth, video-game-style UI design to make launching a lethal missile feel effortless?",
+    "Will future cities, stadiums, and embassies have to be built with anti-drone nets, bunkers, and shielded roofs?",
+    // 9. Philosophy (7)
+    "If our brains make most decisions subconsciously before we even realize it, do we actually have free will?",
+    "At what point does optimizing every hour of your day stop making you happier and start turning you into a robot?",
+    "Are you really free if you have legal rights on paper, but tech algorithms quietly steer what you buy, read, and vote for?",
+    "Do we discover who we are through facts, or invent ourselves by the stories we post and tell about our lives?",
+    "Can an economy built on endless growth ever make people feel satisfied, or does it guarantee we always feel like we need more?",
+    "Does something need to be useful to matter, or is \"useless\" beauty what makes life worth living?",
+    "How much do the rooms, neighborhoods, and skylines we grow up in quietly shape how big we dare to dream?",
+    // 10. Psychology & Cognition (6)
+    "Should a good habit or productivity system make work feel easy, or push us through tough mental struggle so we get stronger?",
+    "Why do smart, logical people ignore hard facts the moment those facts threaten their political team?",
+    "Why can a catchy, emotional headline rewrite what people remember, even if they saw the real event with their own eyes?",
+    "Why do people keep making bad money moves—like panic-selling stocks or chasing hype—even when they know the math?",
+    "When does adding a \"speed bump\" to an app protect people from bad impulse buys, and when is it just annoying?",
+    "Why do high ceilings, natural sunlight, and parks instantly lower our stress compared to windowless concrete blocks?",
+    // 11. Human Performance (5)
+    "Should governments spend more money helping struggling communities catch up, or funding the top 1% of geniuses who invent breakthroughs?",
+    "Can the negative story you tell yourself about your own limits hold you back more than your actual weaknesses?",
+    "Why do tools that make us individually faster and more productive often leave the whole workforce feeling more burned out?",
+    "Can a fitness or productivity app built for your most motivated days still help you when you're exhausted and ready to quit?",
+    "How would offices, gyms, and homes look different if they were built around natural human energy instead of rigid 9-to-5 schedules?",
+    // 12. Politics & Power (4)
+    "Who has more real power today: the politicians who write the laws, or the media platforms that decide what millions of people care about?",
+    "Can a democracy stay healthy when billionaires and mega-corporations can buy enough influence to rewrite the rules in their favor?",
+    "Where is the line between public art that builds genuine community pride and art that acts as government propaganda?",
+    "How do massive courthouses, monuments, and gated cities silently tell regular people who holds power and who doesn't?",
+    // 13. Media & Communication (3)
+    "When social media and news are \"free\" because ads pay the bills, what hidden price are we paying with our attention and anger?",
+    "Where is the line between designing an ad or post to clearly share an idea versus manipulating people's emotions?",
+    "How have giant digital billboards and smartphone addiction changed the way strangers talk to each other in public spaces?",
+    // 14. Economics (2)
+    "Can a product really be called \"well designed\" if customers love using it, yet it quietly wrecks the environment or society?",
+    "Why do modern cities keep building identical, boring glass boxes instead of timeless buildings—and how does profit drive that?",
+    // 15. Art & Design (1)
+    "Should cities prioritize beautiful buildings that lift people's spirits, or cheap, practical designs that solve the housing crisis faster?"
+  ];
 
   var X_WORDS = ['perience', 'perimentation', 'ploration'];
   var PROJECTS = [
@@ -51,39 +208,22 @@
   })();
   var AREA = CURVE + ' L540 220 L40 220 Z';
 
-  // Place 7 topics on the left arc and 7 topics on the right arc in a mixed order
-  var SIDE_MAP = {
-    'Consciousness': { side: 'left', slot: 0 },
-    'Robotics': { side: 'left', slot: 1 },
-    'SaaS': { side: 'left', slot: 2 },
-    'AGI': { side: 'left', slot: 3 },
-    'Narrative Intelligence': { side: 'left', slot: 4 },
-    'Autonomous Weapons': { side: 'left', slot: 5 },
-    'Product Design': { side: 'left', slot: 6 },
-    'Human-Computer Interaction': { side: 'right', slot: 0 },
-    'Vibe Coding': { side: 'right', slot: 1 },
-    'Social Systems': { side: 'right', slot: 2 },
-    'AI Swarms': { side: 'right', slot: 3 },
-    'Cognitive Science': { side: 'right', slot: 4 },
-    'Alignment': { side: 'right', slot: 5 },
-    'Human Performance': { side: 'right', slot: 6 }
-  };
-
+  // Place 8 Tech topics on the left arc (0..7) and 8 Humanity topics on the right arc (8..15)
   var NODE_POS = TOPICS.map(function (t, i) {
-    var m = SIDE_MAP[t] || { side: i < 7 ? 'left' : 'right', slot: i % 7 };
-    var slot = m.slot;
-    var y = 60 + slot * 60;
-    var curve = Math.round(32 * Math.pow((slot - 3) / 3, 2));
-    if (m.side === 'left') {
+    var isLeft = i < 8;
+    var slot = isLeft ? i : i - 8;
+    var y = 76 + slot * 58;
+    var curve = Math.round(20 * Math.pow((slot - 3.5) / 3.5, 2));
+    if (isLeft) {
       return {
-        x: 232 + curve,
+        x: 288 + curve,
         y: y,
         dir: 'row-reverse',
         tf: 'translate(calc(-100% + 11px), -50%)'
       };
     } else {
       return {
-        x: 768 - curve,
+        x: 792 - curve,
         y: y,
         dir: 'row',
         tf: 'translate(-11px, -50%)'
@@ -159,7 +299,7 @@
     query: '',
     toast: null,
     subscribed: false,
-    sel: ['Consciousness', 'Social Systems'],
+    sel: ['AGI / Superintelligence', 'Philosophy'],
     word: 0,
     chars: X_WORDS[0].length,
     del: true,
@@ -211,32 +351,42 @@
     }
   }
 
-  // 1. Section Navigator Island (Top Bar Dropdown)
+  // 1. Top Bar Navigation Menu & Scroll Progress Meter
   function renderIsland() {
     var root = document.getElementById('islandRoot');
     var toggle = document.getElementById('islandToggle');
-    var ring = document.getElementById('islandRing');
-    var num = document.getElementById('islandActiveNum');
-    var label = document.getElementById('islandActiveLabel');
     var panel = document.getElementById('islandPanel');
-    if (!root || !toggle || !ring || !num || !panel) return;
+    var meter = document.getElementById('scrollMeterFill');
+
+    if (meter) {
+      meter.style.transform = 'scaleX(' + state.progress.toFixed(4) + ')';
+    }
+    if (!root || !toggle || !panel) return;
 
     toggle.setAttribute('aria-expanded', state.islandOpen ? 'true' : 'false');
-    ring.setAttribute('stroke-dashoffset', (94.25 * (1 - state.progress)).toFixed(2));
-    num.textContent = String(state.active).padStart(2, '0');
-    if (label) label.textContent = SECTIONS[state.active].label;
 
     if (state.islandOpen) {
       panel.style.display = 'block';
-      panel.innerHTML = SECTIONS.map(function (s, i) {
+      var sectionLinks = SECTIONS.map(function (s, i) {
         var on = i === state.active;
-        var color = on ? ISLAND_ON : 'rgba(244,245,239,0.78)';
-        return '<a href="#' + esc(s.id) + '" data-island-jump="' + i + '" class="island-row" style="height: 38px; padding: 0 12px; border-radius: 12px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: ' + color + '; font-size: 13.5px; font-weight: 500">' +
-          '<span style="font-family: \'JetBrains Mono\', monospace; font-size: 11px; opacity: 0.7">' + String(i).padStart(2, '0') + '</span>' +
+        var color = on ? ISLAND_ON : 'rgba(244,245,239,0.82)';
+        return '<a href="#' + esc(s.id) + '" data-island-jump="' + i + '" class="island-row" style="height: 36px; padding: 0 12px; border-radius: 11px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: ' + color + '; font-size: 13.5px; font-weight: 500">' +
+          '<span style="font-family: \'JetBrains Mono\', monospace; font-size: 11px; opacity: 0.65">' + String(i).padStart(2, '0') + '</span>' +
           '<span style="flex: 1">' + esc(s.label) + '</span>' +
           (on ? '<span style="width: 6px; height: 6px; border-radius: 50%; background: #66E3AE"></span>' : '') +
           '</a>';
       }).join('');
+
+      panel.innerHTML =
+        '<div style="padding: 4px 12px 6px; font-family: \'JetBrains Mono\', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: rgba(244,245,239,0.45)">ON THIS PAGE</div>' +
+        sectionLinks +
+        '<div style="margin-top: 8px; padding-top: 10px; border-top: 1px solid rgba(229,255,241,0.12)">' +
+        '<div style="padding: 0 12px 6px; font-family: \'JetBrains Mono\', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: #E8B45B">SEPARATE ARCHIVE</div>' +
+        '<a href="/research/?view=lab" class="island-row" style="padding: 10px 12px; border-radius: 13px; background: rgba(102, 227, 174, 0.1); border: 1px solid rgba(102, 227, 174, 0.24); display: flex; align-items: center; justify-content: space-between; gap: 10px; text-decoration: none; color: #E5FFF1">' +
+        '<span style="display: flex; align-items: center; gap: 10px"><span style="font-size: 14px; color: #66E3AE">▤</span><span><span style="display: block; font-size: 13.5px; font-weight: 600">Research Library</span><span style="display: block; font-family: \'JetBrains Mono\', monospace; font-size: 10px; color: #8BA99A">Papers, essays &amp; notes</span></span></span>' +
+        '<span style="padding: 3px 7px; border-radius: 999px; background: rgba(102, 227, 174, 0.18); font-family: \'JetBrains Mono\', monospace; font-size: 9.5px; font-weight: 700; color: #66E3AE; white-space: nowrap">PAGE ↗</span>' +
+        '</a>' +
+        '</div>';
     } else {
       panel.style.display = 'none';
     }
@@ -354,7 +504,7 @@
       btn.type = 'button';
       btn.className = 'tnode';
       btn.setAttribute('data-topic-pick', t);
-      btn.style.cssText = '--tf: ' + p.tf + '; position: absolute; left: ' + p.x + 'px; top: ' + p.y + 'px; transform: ' + p.tf + '; display: flex; flex-direction: ' + p.dir + '; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent; cursor: pointer; font: 500 13px \'JetBrains Mono\', monospace; color: #8BA99A; white-space: nowrap';
+      btn.style.cssText = '--tf: ' + p.tf + '; position: absolute; left: ' + p.x + 'px; top: ' + p.y + 'px; transform: ' + p.tf + '; display: flex; flex-direction: ' + p.dir + '; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent; cursor: pointer; font: 500 12px \'JetBrains Mono\', monospace; color: #8BA99A; white-space: nowrap';
       btn.innerHTML = '<span class="tnode-dot" style="width: 22px; height: 22px; flex: none; border-radius: 50%; background: #161A1C; border: 1.5px solid #3A4348; box-shadow: none; display: flex; align-items: center; justify-content: center"><span class="tnode-core" style="width: 6px; height: 6px; border-radius: 50%; background: #4A5459"></span></span>' +
         '<span class="tnode-lbl" style="padding: 5px 10px; border-radius: 8px; background: rgba(16,19,20,0.6); border: 1px solid rgba(229,255,241,0.06)">' + esc(t) + '</span>';
       wrap.appendChild(btn);
@@ -363,25 +513,40 @@
   }
 
   function toggleTopic(t) {
-    var sel = state.sel.slice();
-    var i = sel.indexOf(t);
-    if (i >= 0) sel.splice(i, 1);
-    else if (sel.length < 2) sel.push(t);
-    else sel.splice(1, 1, t);
-    state.sel = sel;
+    var s0 = state.sel[0] || null;
+    var s1 = state.sel[1] || null;
+    if (s0 === t) {
+      // Deselect yellow — keep red as red
+      s0 = null;
+    } else if (s1 === t) {
+      // Deselect red — keep yellow as yellow
+      s1 = null;
+    } else if (s0 === null) {
+      // Both deselected OR only red is selected -> next pick takes yellow
+      s0 = t;
+    } else if (s1 === null) {
+      // Yellow is selected -> next pick takes red
+      s1 = t;
+    } else {
+      // Both selected -> replace red
+      s1 = t;
+    }
+    state.sel = [s0, s1];
     renderIntersections();
   }
 
   function renderIntersections() {
     var sel = state.sel;
-    var n = sel.length;
-    var ax = n === 2 ? 434 : 390;
-    var bx = n === 2 ? 566 : 610;
+    var hasA = !!sel[0];
+    var hasB = !!sel[1];
+    var n = (hasA ? 1 : 0) + (hasB ? 1 : 0);
+    var ax = n === 2 ? 476 : 438;
+    var bx = n === 2 ? 604 : 642;
 
     TOPICS.forEach(function (t, i) {
       var btn = topicButtons[i];
       if (!btn) return;
-      var k = sel.indexOf(t);
+      var k = sel[0] === t ? 0 : sel[1] === t ? 1 : -1;
       var c = k === 0 ? '#E8B45B' : k === 1 ? '#D94F5C' : null;
       btn.setAttribute('aria-pressed', k >= 0 ? 'true' : 'false');
       btn.style.color = c ? (k === 0 ? '#F2C77A' : '#F08A94') : '#8BA99A';
@@ -401,7 +566,7 @@
     });
 
     function lk(t) {
-      if (!t) return { x1: 500, y1: 240, op: 0 };
+      if (!t) return { x1: 540, y1: 280, op: 0 };
       var p = NODE_POS[TOPICS.indexOf(t)];
       return { x1: p.x, y1: p.y, op: 0.85 };
     }
@@ -433,13 +598,13 @@
     }
     if (circleA) {
       circleA.setAttribute('cx', ax);
-      circleA.setAttribute('stroke-opacity', n >= 1 ? 1 : 0.4);
-      circleA.setAttribute('stroke-dasharray', n >= 1 ? 'none' : '5 5');
+      circleA.setAttribute('stroke-opacity', hasA ? 1 : 0.4);
+      circleA.setAttribute('stroke-dasharray', hasA ? 'none' : '5 5');
     }
     if (circleB) {
       circleB.setAttribute('cx', bx);
-      circleB.setAttribute('stroke-opacity', n === 2 ? 1 : 0.4);
-      circleB.setAttribute('stroke-dasharray', n === 2 ? 'none' : '5 5');
+      circleB.setAttribute('stroke-opacity', hasB ? 1 : 0.4);
+      circleB.setAttribute('stroke-dasharray', hasB ? 'none' : '5 5');
     }
     if (lensCircle) lensCircle.setAttribute('cx', bx);
     if (lensBorderA) lensBorderA.setAttribute('cx', ax);
@@ -450,13 +615,14 @@
       var i = TOPICS.indexOf(sel[0]), j = TOPICS.indexOf(sel[1]);
       if (i > j) { var tmp = i; i = j; j = tmp; }
       var idx = pairIndex(i, j);
-      question = Q91[idx];
+      question = Q120[idx];
       eyebrow = (TOPICS[i] + ' × ' + TOPICS[j]).toUpperCase();
-      numLabel = 'INTERSECTION ' + String(idx + 1).padStart(3, '0') + ' / 091';
+      numLabel = 'INTERSECTION ' + String(idx + 1).padStart(3, '0') + ' / 120';
     } else {
-      question = n === 1 ? 'Pick one more thread to see what happens when ' + sel[0] + ' meets another discipline.' : 'Tap two threads on the ring to start a collision.';
-      eyebrow = n === 1 ? sel[0].toUpperCase() + ' × ?' : 'AWAITING THREADS';
-      numLabel = 'INTERSECTION — / 091';
+      var single = sel[0] || sel[1];
+      question = single ? 'Pick one more thread to see what happens when ' + single + ' meets another discipline.' : 'Tap two threads to start a collision.';
+      eyebrow = hasA ? sel[0].toUpperCase() + ' × ?' : hasB ? '? × ' + sel[1].toUpperCase() : 'AWAITING THREADS';
+      numLabel = 'INTERSECTION — / 120';
     }
 
     currentQuestionText = question;
@@ -542,10 +708,15 @@
             chipBg: 'rgba(232,180,91,0.14)',
             chipInk: '#E8B45B',
             run: function () {
-              var next = [t].concat(state.sel.filter(function (x) { return x !== t; })).slice(0, 2);
+              var s0 = state.sel[0] || null;
+              var s1 = state.sel[1] || null;
+              if (s0 !== t && s1 !== t) {
+                if (s0 === null) s0 = t;
+                else s1 = t;
+              }
               state.spot = false;
               state.query = '';
-              state.sel = next;
+              state.sel = [s0, s1];
               renderSpot();
               renderIntersections();
               jump('process');
@@ -807,6 +978,26 @@
     document.addEventListener('click', function (e) {
       var t = e.target;
 
+      // Stripe tip link + optional short note
+      var tipLink = t.closest('[data-stripe-tip]');
+      if (tipLink) {
+        var href = tipLink.getAttribute('href') || '';
+        var noteEl = document.getElementById('tipNoteInput');
+        var note = noteEl ? noteEl.value.trim() : '';
+        if (note) {
+          try { navigator.clipboard.writeText(note).catch(function () {}); } catch (err) {}
+        }
+        if (STRIPE_TIP_URL) {
+          e.preventDefault();
+          if (note) flash('Note copied — paste it at Stripe checkout!');
+          window.open(STRIPE_TIP_URL, '_blank', 'noopener');
+        } else if (href === '#support-stripe' || !href) {
+          e.preventDefault();
+          flash(note ? 'Note copied! Add STRIPE_TIP_URL in lab.js to go live' : 'Add your Stripe Payment Link in lab.js');
+        }
+        return;
+      }
+
       // Open booking sheet
       if (t.closest('[data-open-sheet]')) {
         state.sheet = true;
@@ -879,8 +1070,9 @@
 
       // Collision surprise
       if (t.closest('[data-collision-surprise]')) {
-        var a = Math.floor(Math.random() * 14);
-        var b = Math.floor(Math.random() * 13);
+        var total = TOPICS.length;
+        var a = Math.floor(Math.random() * total);
+        var b = Math.floor(Math.random() * (total - 1));
         if (b >= a) b++;
         state.sel = [TOPICS[a], TOPICS[b]];
         renderIntersections();
@@ -889,7 +1081,7 @@
 
       // Collision clear
       if (t.closest('[data-collision-clear]')) {
-        state.sel = [];
+        state.sel = [null, null];
         renderIntersections();
         return;
       }

@@ -4,6 +4,8 @@
   // Optional form backend endpoint (e.g. Formspree / Kit / custom webhook).
   // When empty, the form runs in front-end confirmation mode matching the v4 mockup.
   var NEWSLETTER_ENDPOINT = '';
+  // Paste your Stripe Payment Link here (Stripe Dashboard → Payment Links → "Customers choose what to pay")
+  var STRIPE_TIP_URL = '';
 
   var SLIDES = [
     { src: 'assets/img/barcelona.jpg', place: 'Barcelona', country: 'Spain', coord: '41.39°N 2.17°E', left: '16px', right: 'auto', top: '96px', w: 196, h: 234, r: -6, d: 22 },
@@ -121,32 +123,42 @@
     }
   }
 
-  // 1. Section Navigator Island (Top Bar Dropdown)
+  // 1. Top Bar Navigation Menu & Scroll Progress Meter
   function renderIsland() {
     var root = document.getElementById('islandRoot');
     var toggle = document.getElementById('islandToggle');
-    var ring = document.getElementById('islandRing');
-    var num = document.getElementById('islandActiveNum');
-    var label = document.getElementById('islandActiveLabel');
     var panel = document.getElementById('islandPanel');
-    if (!root || !toggle || !ring || !num || !panel) return;
+    var meter = document.getElementById('scrollMeterFill');
+
+    if (meter) {
+      meter.style.transform = 'scaleX(' + state.progress.toFixed(4) + ')';
+    }
+    if (!root || !toggle || !panel) return;
 
     toggle.setAttribute('aria-expanded', state.islandOpen ? 'true' : 'false');
-    ring.setAttribute('stroke-dashoffset', (94.25 * (1 - state.progress)).toFixed(2));
-    num.textContent = String(state.active).padStart(2, '0');
-    if (label) label.textContent = SECTIONS[state.active].label;
 
     if (state.islandOpen) {
       panel.style.display = 'block';
-      panel.innerHTML = SECTIONS.map(function (s, i) {
+      var sectionLinks = SECTIONS.map(function (s, i) {
         var on = i === state.active;
-        var color = on ? ISLAND_ON : 'rgba(244,245,239,0.78)';
-        return '<a href="#' + esc(s.id) + '" data-island-jump="' + i + '" class="island-row" style="height: 38px; padding: 0 12px; border-radius: 12px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: ' + color + '; font-size: 13.5px; font-weight: 500">' +
-          '<span style="font-family: \'JetBrains Mono\', monospace; font-size: 11px; opacity: 0.7">' + String(i).padStart(2, '0') + '</span>' +
+        var color = on ? ISLAND_ON : 'rgba(244,245,239,0.82)';
+        return '<a href="#' + esc(s.id) + '" data-island-jump="' + i + '" class="island-row" style="height: 36px; padding: 0 12px; border-radius: 11px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: ' + color + '; font-size: 13.5px; font-weight: 500">' +
+          '<span style="font-family: \'JetBrains Mono\', monospace; font-size: 11px; opacity: 0.65">' + String(i).padStart(2, '0') + '</span>' +
           '<span style="flex: 1">' + esc(s.label) + '</span>' +
           (on ? '<span style="width: 6px; height: 6px; border-radius: 50%; background: #66E3AE"></span>' : '') +
           '</a>';
       }).join('');
+
+      panel.innerHTML =
+        '<div style="padding: 4px 12px 6px; font-family: \'JetBrains Mono\', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: rgba(244,245,239,0.45)">ON THIS PAGE</div>' +
+        sectionLinks +
+        '<div style="margin-top: 8px; padding-top: 10px; border-top: 1px solid rgba(244,245,239,0.12)">' +
+        '<div style="padding: 0 12px 6px; font-family: \'JetBrains Mono\', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: #E8B45B">SEPARATE ARCHIVE</div>' +
+        '<a href="/research/" class="island-row" style="padding: 10px 12px; border-radius: 13px; background: rgba(102, 227, 174, 0.1); border: 1px solid rgba(102, 227, 174, 0.24); display: flex; align-items: center; justify-content: space-between; gap: 10px; text-decoration: none; color: #F4F5EF">' +
+        '<span style="display: flex; align-items: center; gap: 10px"><span style="font-size: 14px; color: #66E3AE">▤</span><span><span style="display: block; font-size: 13.5px; font-weight: 600">Research Library</span><span style="display: block; font-family: \'JetBrains Mono\', monospace; font-size: 10px; color: rgba(244,245,239,0.62)">Papers, essays &amp; notes</span></span></span>' +
+        '<span style="padding: 3px 7px; border-radius: 999px; background: rgba(102, 227, 174, 0.18); font-family: \'JetBrains Mono\', monospace; font-size: 9.5px; font-weight: 700; color: #66E3AE; white-space: nowrap">PAGE ↗</span>' +
+        '</a>' +
+        '</div>';
     } else {
       panel.style.display = 'none';
     }
@@ -823,20 +835,6 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    // Hero cursor parallax
-    var topSec = document.getElementById('top');
-    if (topSec) {
-      topSec.addEventListener('mousemove', function (e) {
-        var r = topSec.getBoundingClientRect();
-        topSec.style.setProperty('--px', (((e.clientX - r.left) / r.width - 0.5) * 2).toFixed(3));
-        topSec.style.setProperty('--py', (((e.clientY - r.top) / r.height - 0.5) * 2).toFixed(3));
-      });
-      topSec.addEventListener('mouseleave', function () {
-        topSec.style.setProperty('--px', '0');
-        topSec.style.setProperty('--py', '0');
-      });
-    }
-
     // Island toggle
     var islandToggle = document.getElementById('islandToggle');
     if (islandToggle) {
@@ -881,6 +879,26 @@
     // Delegated click handler
     document.addEventListener('click', function (e) {
       var t = e.target;
+
+      // Stripe tip link + optional short note
+      var tipLink = t.closest('[data-stripe-tip]');
+      if (tipLink) {
+        var href = tipLink.getAttribute('href') || '';
+        var noteEl = document.getElementById('tipNoteInput');
+        var note = noteEl ? noteEl.value.trim() : '';
+        if (note) {
+          try { navigator.clipboard.writeText(note).catch(function () {}); } catch (err) {}
+        }
+        if (STRIPE_TIP_URL) {
+          e.preventDefault();
+          if (note) flash('Note copied — paste it at Stripe checkout!');
+          window.open(STRIPE_TIP_URL, '_blank', 'noopener');
+        } else if (href === '#support-stripe' || !href) {
+          e.preventDefault();
+          flash(note ? 'Note copied! Add STRIPE_TIP_URL in human.js to go live' : 'Add your Stripe Payment Link in human.js');
+        }
+        return;
+      }
 
       // Open booking sheet
       if (t.closest('[data-open-sheet]')) {

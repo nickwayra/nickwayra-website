@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/human.css?v=20261202c">
+<link rel="stylesheet" href="assets/css/human.css?v=20261206n">
 <script src="https://unpkg.com/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous" defer></script>
 <script src="https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67" crossorigin="anonymous" defer></script>
 </head>
@@ -38,8 +38,8 @@
 <header style="position: sticky; top: 0; z-index: 40; background: rgba(244, 245, 239, 0.78); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(22, 61, 48, 0.07)">
 <div class="nav-bar">
 <a href="#top" class="nav-left" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #163D30">
-<span style="width: 32px; height: 32px; border-radius: 10px; background: #163D30; color: #66E3AE; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M5.3 18.7L18.7 5.3"/></svg></span>
-<span style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-size: 15px; font-weight: 700; letter-spacing: -0.01em">Nick Wayra</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #55625A">field journal</span></span>
+<span style="width: 32px; height: 32px; flex: none; border-radius: 10px; background: #163D30; color: #66E3AE; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M5.3 18.7L18.7 5.3"/></svg></span>
+<span class="brand-text" style="display: flex; flex-direction: column; line-height: 1.1"><span class="brand-title" style="font-size: 15px; font-weight: 700; letter-spacing: -0.01em">Nick Wayra</span><span class="brand-sub" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #55625A">field journal</span></span>
 </a>
 
 <nav aria-label="Switch side" class="nav-center mode-switch">
@@ -48,7 +48,7 @@
 </nav>
 
 <div class="nav-right">
-<button type="button" data-open-sheet class="btn-em" style="height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: #167451; color: #F4F5EF; font: 600 13px Inter, system-ui, sans-serif; cursor: pointer; white-space: nowrap">Book a session</button>
+<button type="button" data-open-sheet class="btn-em nav-book-desktop" style="height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: #167451; color: #F4F5EF; font: 600 13px Inter, system-ui, sans-serif; cursor: pointer; white-space: nowrap">Book a session</button>
 <div id="islandRoot" style="position: relative">
 <button type="button" id="islandToggle" class="nav-menu-btn" aria-expanded="false" aria-label="Open navigation menu">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -62,7 +62,7 @@
 
 <section id="top" style="position: relative; overflow: hidden">
 <div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(900px 520px at 50% 38%, rgba(232, 180, 91, 0.16), rgba(244, 245, 239, 0) 70%), radial-gradient(700px 400px at 12% 90%, rgba(102, 227, 174, 0.14), rgba(244, 245, 239, 0) 70%)"></div>
-<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 0 28px; min-height: 780px">
+<div class="hero-inner" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 0 28px; min-height: 780px">
 
 <div id="heroFloatCards" class="float-only" style="position: absolute; inset: 0">
 <button type="button" data-postcard-idx="0" aria-label="Open postcard: Barcelona" class="pc" style="--r: -6deg; --rh: -2deg; position: absolute; left: 16px; right: auto; top: 96px; width: 196px; padding: 10px 10px 0; border: 0; border-radius: 18px; background: #FFFEFA; box-shadow: 0 24px 50px -30px rgba(16, 40, 32, 0.5); cursor: pointer; text-align: left">
@@ -83,25 +83,25 @@
 </button>
 </div>
 
-<div style="position: relative; z-index: 2; max-width: 680px; margin: 0 auto; padding: 128px 0 80px; text-align: center">
-<div style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px; background: #FFFEFA; border: 1px solid rgba(22, 61, 48, 0.1); box-shadow: 0 10px 24px -18px rgba(16, 40, 32, 0.5)">
+<div class="hero-copy" style="position: relative; z-index: 2; max-width: 680px; margin: 0 auto; padding: 128px 0 80px; text-align: center">
+<div class="hero-pill" style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px; background: #FFFEFA; border: 1px solid rgba(22, 61, 48, 0.1); box-shadow: 0 10px 24px -18px rgba(16, 40, 32, 0.5)">
 <span style="padding: 4px 10px; border-radius: 999px; background: #163D30; color: #66E3AE; font-size: 11px; font-weight: 700">LIVE</span>
 <span style="font-size: 13px; font-weight: 500; color: #163D30">Bookings open · 1:1 conversations from $10</span>
 </div>
-<h1 style="margin: 30px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(64px, 7vw, 104px); line-height: 0.94; letter-spacing: -0.035em; color: #163D30">Ideas worth<br><span class="wave" style="font-style: italic; font-size: 1.06em">thinking about.</span></h1>
-<p style="margin: 28px auto 0; max-width: 560px; font-size: 19px; line-height: 1.55; color: #3A443E">I'm Nick Wayra. I explore human behavior, philosophy, technology, culture, and the relationships between ideas, people, places, and experiences.</p>
-<div style="margin-top: 34px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
+<h1 class="hero-h1" style="margin: 30px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(64px, 7vw, 104px); line-height: 0.94; letter-spacing: -0.035em; color: #163D30">Ideas worth<br><span class="wave" style="font-style: italic; font-size: 1.06em">thinking about.</span></h1>
+<p class="hero-lead" style="margin: 28px auto 0; max-width: 560px; font-size: 19px; line-height: 1.55; color: #3A443E">I'm Nick Wayra. I explore human behavior, philosophy, technology, culture, and the relationships between ideas, people, places, and experiences.</p>
+<div class="hero-actions" style="margin-top: 34px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
 <button type="button" data-open-sheet class="btn-em" style="height: 54px; padding: 0 28px; border: 0; border-radius: 999px; background: #167451; color: #F4F5EF; font: 600 16px Inter, system-ui, sans-serif; cursor: pointer; box-shadow: 0 16px 30px -14px rgba(22, 116, 81, 0.75)">Pick your session</button>
 <a href="#atlas" class="btn-out" style="height: 54px; padding: 0 26px; border-radius: 999px; background: #FFFEFA; border: 1px solid #C8D6CC; color: #163D30; display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; text-decoration: none">Explore the Atlas <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
 </div>
 <div style="margin-top: 40px; display: inline-flex; align-items: center; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #55625A"><span style="width: 36px; height: 1px; background: #A9B6AD"></span>Builder · Traveler · Philosopher<span style="width: 36px; height: 1px; background: #A9B6AD"></span></div>
 </div>
 
-<div id="heroStripCards" class="strip-only" style="display: none; gap: 12px; overflow-x: auto; padding: 0 0 48px">
-<button type="button" data-postcard-idx="0" aria-label="Open postcard: Barcelona" style="flex: none; width: 150px; padding: 8px 8px 0; border: 0; border-radius: 14px; background: #FFFEFA; cursor: pointer; text-align: left"><img src="assets/img/barcelona.jpg" alt="" style="display: block; width: 100%; height: 180px; object-fit: cover; border-radius: 8px"><span style="display: block; padding: 7px 2px 8px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #163D30">Barcelona</span></button>
-<button type="button" data-postcard-idx="1" aria-label="Open postcard: San Diego" style="flex: none; width: 150px; padding: 8px 8px 0; border: 0; border-radius: 14px; background: #FFFEFA; cursor: pointer; text-align: left"><img src="assets/img/san-diego-dusk.jpg" alt="" style="display: block; width: 100%; height: 180px; object-fit: cover; border-radius: 8px"><span style="display: block; padding: 7px 2px 8px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #163D30">San Diego</span></button>
-<button type="button" data-postcard-idx="2" aria-label="Open postcard: Big Bear" style="flex: none; width: 150px; padding: 8px 8px 0; border: 0; border-radius: 14px; background: #FFFEFA; cursor: pointer; text-align: left"><img src="assets/img/big-bear.jpg" alt="" style="display: block; width: 100%; height: 180px; object-fit: cover; border-radius: 8px"><span style="display: block; padding: 7px 2px 8px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #163D30">Big Bear</span></button>
-<button type="button" data-postcard-idx="3" aria-label="Open postcard: UCSD" style="flex: none; width: 150px; padding: 8px 8px 0; border: 0; border-radius: 14px; background: #FFFEFA; cursor: pointer; text-align: left"><img src="assets/img/ucsd-night.jpg" alt="" style="display: block; width: 100%; height: 180px; object-fit: cover; border-radius: 8px"><span style="display: block; padding: 7px 2px 8px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #163D30">UCSD</span></button>
+<div id="heroStripCards" class="strip-only hero-strip" style="display: none; gap: 14px; overflow-x: auto; padding: 0 0 48px">
+<button type="button" data-postcard-idx="0" aria-label="Open postcard: Barcelona" class="hero-strip-card" style="--mr: -1.4deg; flex: none; width: 162px; padding: 8px 8px 0; border: 0; border-radius: 15px; background: #FFFEFA; cursor: pointer; text-align: left"><img src="assets/img/barcelona.jpg" alt="" style="display: block; width: 100%; height: 186px; object-fit: cover; border-radius: 9px"><span style="display: flex; justify-content: space-between; align-items: center; padding: 7px 2px 9px; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #163D30"><span style="font-weight: 700">Barcelona</span><span style="color: #55625A">41°N</span></span></button>
+<button type="button" data-postcard-idx="1" aria-label="Open postcard: San Diego" class="hero-strip-card" style="--mr: 1.3deg; flex: none; width: 162px; padding: 8px 8px 0; border: 0; border-radius: 15px; background: #FFFEFA; cursor: pointer; text-align: left"><img src="assets/img/san-diego-dusk.jpg" alt="" style="display: block; width: 100%; height: 186px; object-fit: cover; border-radius: 9px"><span style="display: flex; justify-content: space-between; align-items: center; padding: 7px 2px 9px; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #163D30"><span style="font-weight: 700">San Diego</span><span style="color: #55625A">32°N</span></span></button>
+<button type="button" data-postcard-idx="2" aria-label="Open postcard: Big Bear" class="hero-strip-card" style="--mr: -1.1deg; flex: none; width: 162px; padding: 8px 8px 0; border: 0; border-radius: 15px; background: #FFFEFA; cursor: pointer; text-align: left"><img src="assets/img/big-bear.jpg" alt="" style="display: block; width: 100%; height: 186px; object-fit: cover; border-radius: 9px"><span style="display: flex; justify-content: space-between; align-items: center; padding: 7px 2px 9px; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #163D30"><span style="font-weight: 700">Big Bear</span><span style="color: #55625A">34°N</span></span></button>
+<button type="button" data-postcard-idx="3" aria-label="Open postcard: UCSD" class="hero-strip-card" style="--mr: 1.4deg; flex: none; width: 162px; padding: 8px 8px 0; border: 0; border-radius: 15px; background: #FFFEFA; cursor: pointer; text-align: left"><img src="assets/img/ucsd-night.jpg" alt="" style="display: block; width: 100%; height: 186px; object-fit: cover; border-radius: 9px"><span style="display: flex; justify-content: space-between; align-items: center; padding: 7px 2px 9px; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #163D30"><span style="font-weight: 700">UCSD</span><span style="color: #55625A">32°N</span></span></button>
 </div>
 </div>
 </section>
@@ -113,7 +113,7 @@
 </div>
 </div>
 
-<section id="ideas" style="max-width: 1240px; margin: 0 auto; padding: 80px 28px 44px">
+<section id="ideas" class="sec-pad" style="max-width: 1240px; margin: 0 auto; padding: 80px 28px 44px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
 <div>
 <div class="rv sec-num">01</div>
@@ -122,17 +122,17 @@
 <p class="rv" style="margin: 0; max-width: 380px; font-size: 17px; line-height: 1.55; color: #4A554E">Obsessions, frameworks, and questions explored through essays, conversations, and lived experience.</p>
 </div>
 <div id="lensStage" class="stage rv" style="margin-top: 34px; position: relative; overflow: hidden; border-radius: 40px; background: linear-gradient(140deg, #E3F6EC 0%, #C9EAD8 100%); display: flex; flex-wrap: wrap; align-items: center; padding: 12px 16px; box-shadow: 0 50px 100px -60px rgba(16, 40, 32, 0.55)">
-<div id="lensTabs" role="tablist" aria-label="Lenses" style="flex: 1 1 250px; padding: 20px; display: flex; flex-direction: column; justify-content: center; gap: 10px"></div>
-<div id="lensContent" aria-live="polite" style="flex: 999 1 420px; min-width: 0; padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; color: #163D30"></div>
-<div id="lensArt" aria-hidden="true" style="flex: 1 1 280px; position: relative; padding: 20px; display: flex; align-items: center; justify-content: center"></div>
+<div id="lensTabs" class="lens-tabs" role="tablist" aria-label="Lenses" style="flex: 1 1 250px; padding: 20px; display: flex; flex-direction: column; justify-content: center; gap: 10px"></div>
+<div id="lensContent" class="lens-content" aria-live="polite" style="flex: 999 1 420px; min-width: 0; padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; color: #163D30"></div>
+<div id="lensArt" class="lens-art" aria-hidden="true" style="flex: 1 1 280px; position: relative; padding: 20px; display: flex; align-items: center; justify-content: center"></div>
 </div>
-<div class="rv" style="margin-top: 18px; border-radius: 32px; background: #102820; color: #F4F5EF; padding: 34px 44px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
-<p style="margin: 0; max-width: 760px; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 34px; line-height: 1.15">“The world is endlessly interesting, and there is always another perspective worth discovering.”</p>
+<div class="rv lens-quote" style="margin-top: 18px; border-radius: 32px; background: #102820; color: #F4F5EF; padding: 34px 44px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+<p class="lens-quote-text" style="margin: 0; max-width: 760px; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 34px; line-height: 1.15">“The world is endlessly interesting, and there is always another perspective worth discovering.”</p>
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #E8B45B">Underlying thesis</span>
 </div>
 </section>
 
-<section id="media" style="max-width: 1240px; margin: 0 auto; padding: 44px 28px 84px">
+<section id="media" class="sec-pad" style="max-width: 1240px; margin: 0 auto; padding: 44px 28px 84px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
 <div>
 <div class="rv sec-num">02</div>
@@ -143,7 +143,7 @@
 <div id="mediaShelf" class="rv shelf-wrap" role="tablist" aria-label="Media formats" style="margin-top: 34px; height: 520px; display: flex; gap: 12px"></div>
 </section>
 
-<section id="atlas" style="background: #E9EDE3; padding: 84px 28px">
+<section id="atlas" class="sec-pad" style="background: #E9EDE3; padding: 84px 28px">
 <div style="max-width: 1240px; margin: 0 auto">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
 <div>
@@ -154,6 +154,8 @@
 </div>
 
 <div class="rv atlas-stage" style="margin-top: 36px; position: relative; overflow: hidden; border-radius: 40px; background: linear-gradient(180deg, #FBFAF4 0%, #F1EEE2 100%); border: 1px solid #DCD5C6; box-shadow: 0 60px 120px -70px rgba(16, 40, 32, 0.6); min-height: 620px">
+<div id="atlasRegionTabs" class="atlas-region-tabs" style="position: absolute; left: 24px; top: 24px; z-index: 3; display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255, 254, 250, 0.78); backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%); border: 1px solid rgba(22, 61, 48, 0.1); box-shadow: 0 14px 30px -20px rgba(16, 40, 32, 0.5)" role="tablist" aria-label="Filter places by region"></div>
+
 <div class="atlas-map-viewport" style="position: absolute; inset: 0; overflow: hidden">
 <div style="position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); aspect-ratio: 1000 / 520">
 <div id="atlasMapLayer" class="mapLayer" style="position: absolute; inset: 0; transform-origin: 0 0; transform: translate(-1.8%, 13.5%) scale(0.71)">
@@ -167,11 +169,11 @@
 </div>
 </div>
 
-<div id="atlasRegionTabs" style="position: absolute; left: 24px; top: 24px; z-index: 3; display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255, 254, 250, 0.78); backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%); border: 1px solid rgba(22, 61, 48, 0.1); box-shadow: 0 14px 30px -20px rgba(16, 40, 32, 0.5)" role="tablist" aria-label="Filter places by region"></div>
+<div id="atlasMobileCountries" class="atlas-mobile-countries" aria-label="Browse explored countries"></div>
 
 <div class="atlas-stats" style="position: absolute; left: 28px; bottom: 26px; z-index: 3; display: flex; gap: 28px; font-family: 'JetBrains Mono', monospace; color: #163D30">
-<div><div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 52px; line-height: 1">17</div><div style="font-size: 10px; color: #55625A">COUNTRIES</div></div>
-<div><div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 52px; line-height: 1">4</div><div style="font-size: 10px; color: #55625A">REGIONS</div></div>
+<div class="atlas-stat-num"><div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 52px; line-height: 1">17</div><div style="font-size: 10px; color: #55625A">COUNTRIES</div></div>
+<div class="atlas-stat-num"><div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 52px; line-height: 1">4</div><div style="font-size: 10px; color: #55625A">REGIONS</div></div>
 <div id="atlasCameraStatus" style="align-self: flex-end; padding-bottom: 4px; font-size: 11px; color: #55625A">Hover a region · click to zoom in</div>
 </div>
 
@@ -180,7 +182,7 @@
 </div>
 </section>
 
-<section id="conversations" style="position: relative; overflow: hidden; background: #F6ECE0; padding: 84px 28px">
+<section id="conversations" class="sec-pad" style="position: relative; overflow: hidden; background: #F6ECE0; padding: 84px 28px">
 <span aria-hidden="true" style="position: absolute; left: -180px; bottom: -200px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(232, 180, 91, 0.4), rgba(232, 180, 91, 0) 70%)"></span>
 <div style="position: relative; max-width: 1240px; margin: 0 auto">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
@@ -198,9 +200,9 @@
 <span style="display: inline-flex; align-items: center; gap: 8px"><span style="color: #66E3AE">✦</span>CONVERSATION PASS · OPEN CONVERSATION</span>
 <span style="color: rgba(244, 245, 239, 0.72)">TICKET 01 · 30 MIN</span>
 </div>
-<div style="padding: 28px 36px 30px; display: flex; flex-direction: column; gap: 14px; flex: 1; justify-content: space-between">
+<div class="ticket-body" style="padding: 28px 36px 30px; display: flex; flex-direction: column; gap: 14px; flex: 1; justify-content: space-between">
 <div style="display: flex; flex-direction: column; gap: 13px">
-<h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 48px; line-height: 1; letter-spacing: -0.02em; color: #163D30">1-on-1 Yap Session</h3>
+<h3 class="ticket-title" style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 48px; line-height: 1; letter-spacing: -0.02em; color: #163D30">1-on-1 Yap Session</h3>
 <p style="margin: 0; max-width: 620px; font-size: 16px; line-height: 1.6; color: #2A332E">Bring a life dilemma, a relationship question, a philosophical rabbit hole, or an idea you've been sitting on. Whether you're looking for a fresh perspective, someone to bounce ideas off, or simply a good conversation, this is your space to talk freely.</p>
 <p style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 22px; color: #167451">No pressure, no judgment. Just a genuine conversation, wherever it takes us.</p>
 </div>
@@ -234,9 +236,9 @@
 <span style="display: inline-flex; align-items: center; gap: 8px"><span style="color: #E8B45B">✦</span>CONVERSATION PASS · FLUENCY &amp; CONFIDENCE</span>
 <span style="color: rgba(247, 238, 239, 0.72)">TICKET 02 · 1:1 PRACTICE</span>
 </div>
-<div style="padding: 28px 36px 30px; display: flex; flex-direction: column; gap: 14px; flex: 1; justify-content: space-between">
+<div class="ticket-body" style="padding: 28px 36px 30px; display: flex; flex-direction: column; gap: 14px; flex: 1; justify-content: space-between">
 <div style="display: flex; flex-direction: column; gap: 13px">
-<h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 48px; line-height: 1; letter-spacing: -0.02em; color: #4A1F25">Real-World English</h3>
+<h3 class="ticket-title" style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 48px; line-height: 1; letter-spacing: -0.02em; color: #4A1F25">Real-World English</h3>
 <p style="margin: 0; max-width: 620px; font-size: 16px; line-height: 1.6; color: #2A332E">Forget stiff textbook drills. Practice everyday English through natural conversations about life, travel, culture, work, or anything that interests you.</p>
 <p style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 22px; color: #773B42">Build confidence, improve fluency, and learn to express yourself more naturally.</p>
 </div>
@@ -270,36 +272,36 @@
 </div>
 </section>
 
-<section id="how" style="max-width: 1240px; margin: 0 auto; padding: 84px 28px">
+<section id="how" class="sec-pad" style="max-width: 1240px; margin: 0 auto; padding: 84px 28px">
 <div class="rv sec-num">05</div>
 <h2 class="rv" style="margin: 14px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(52px, 5.6vw, 84px); line-height: 0.96; letter-spacing: -0.03em; color: #163D30">How it works.</h2>
-<div style="position: relative; margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px">
+<div class="how-grid" style="position: relative; margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px">
 <div aria-hidden="true" class="float-only" style="position: absolute; left: 30px; right: 30px; top: 30px; height: 2px; background: linear-gradient(90deg, #167451, #E8B45B 50%, #773B42)"></div>
-<div class="node rv" style="position: relative"><div style="width: 60px; height: 60px; border-radius: 50%; background: #167451; color: #F4F5EF; display: flex; align-items: center; justify-content: center; font-family: 'Instrument Serif', Georgia, serif; font-size: 28px; box-shadow: 0 0 0 8px #F4F5EF">1</div><h3 style="margin: 26px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 34px; color: #163D30">Pick a slot</h3><p style="margin: 10px 0 0; max-width: 320px; font-size: 15px; line-height: 1.6; color: #3A443E">Select any time on my Calendly that works in your timezone. Instant Google Meet link is sent right to your inbox.</p></div>
-<div class="node rv" style="position: relative"><div style="width: 60px; height: 60px; border-radius: 50%; background: #E8B45B; color: #3B2606; display: flex; align-items: center; justify-content: center; font-family: 'Instrument Serif', Georgia, serif; font-size: 28px; box-shadow: 0 0 0 8px #F4F5EF">2</div><h3 style="margin: 26px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 34px; color: #163D30">Set the vibe</h3><p style="margin: 10px 0 0; max-width: 320px; font-size: 15px; line-height: 1.6; color: #3A443E">Fill out a short questionnaire on what you want to talk about, practice, or explore (or feel free to completely wing it).</p></div>
-<div class="node rv" style="position: relative"><div style="width: 60px; height: 60px; border-radius: 50%; background: #773B42; color: #F7EEEF; display: flex; align-items: center; justify-content: center; font-family: 'Instrument Serif', Georgia, serif; font-size: 28px; box-shadow: 0 0 0 8px #F4F5EF">3</div><h3 style="margin: 26px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 34px; color: #163D30">Show up</h3><p style="margin: 10px 0 0; max-width: 320px; font-size: 15px; line-height: 1.6; color: #3A443E">Hop on the link. Camera on or audio-only—totally up to you. An easy, pressure-free space to connect.</p></div>
+<div class="node rv how-step" style="position: relative"><div class="how-step-num" style="width: 60px; height: 60px; flex: none; border-radius: 50%; background: #167451; color: #F4F5EF; display: flex; align-items: center; justify-content: center; font-family: 'Instrument Serif', Georgia, serif; font-size: 28px; box-shadow: 0 0 0 8px #F4F5EF">1</div><div class="how-step-body"><h3 class="how-step-title" style="margin: 26px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 34px; color: #163D30">Pick a slot</h3><p style="margin: 10px 0 0; max-width: 320px; font-size: 15px; line-height: 1.6; color: #3A443E">Select any time on my Calendly that works in your timezone. Instant Google Meet link is sent right to your inbox.</p></div></div>
+<div class="node rv how-step" style="position: relative"><div class="how-step-num" style="width: 60px; height: 60px; flex: none; border-radius: 50%; background: #E8B45B; color: #3B2606; display: flex; align-items: center; justify-content: center; font-family: 'Instrument Serif', Georgia, serif; font-size: 28px; box-shadow: 0 0 0 8px #F4F5EF">2</div><div class="how-step-body"><h3 class="how-step-title" style="margin: 26px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 34px; color: #163D30">Set the vibe</h3><p style="margin: 10px 0 0; max-width: 320px; font-size: 15px; line-height: 1.6; color: #3A443E">Fill out a short questionnaire on what you want to talk about, practice, or explore (or feel free to completely wing it).</p></div></div>
+<div class="node rv how-step" style="position: relative"><div class="how-step-num" style="width: 60px; height: 60px; flex: none; border-radius: 50%; background: #773B42; color: #F7EEEF; display: flex; align-items: center; justify-content: center; font-family: 'Instrument Serif', Georgia, serif; font-size: 28px; box-shadow: 0 0 0 8px #F4F5EF">3</div><div class="how-step-body"><h3 class="how-step-title" style="margin: 26px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 34px; color: #163D30">Show up</h3><p style="margin: 10px 0 0; max-width: 320px; font-size: 15px; line-height: 1.6; color: #3A443E">Hop on the link. Camera on or audio-only—totally up to you. An easy, pressure-free space to connect.</p></div></div>
 </div>
 </section>
 
-<section id="about" style="background: linear-gradient(160deg, #E5FFF1 0%, #DDF3E7 60%, #EEF6EF 100%); padding: 84px 28px">
-<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 64px">
-<div class="rv" style="flex: 1 1 380px; position: relative; max-width: 460px">
-<div aria-hidden="true" style="position: absolute; inset: 24px -24px -24px 24px; border-radius: 40px; background: #167451"></div>
-<img src="assets/img/cambridge-lawn.jpg" alt="Nick in Cambridge" style="position: relative; display: block; width: 100%; height: 520px; object-fit: cover; border-radius: 40px; box-shadow: 0 40px 80px -40px rgba(16, 40, 32, 0.6)">
+<section id="about" class="sec-pad" style="background: linear-gradient(160deg, #E5FFF1 0%, #DDF3E7 60%, #EEF6EF 100%); padding: 84px 28px">
+<div class="about-flex" style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 64px">
+<div class="rv about-photo-wrap" style="flex: 1 1 380px; position: relative; max-width: 460px">
+<div aria-hidden="true" class="about-photo-bg" style="position: absolute; inset: 24px -24px -24px 24px; border-radius: 40px; background: #167451"></div>
+<img src="assets/img/cambridge-lawn.jpg" alt="Nick in Cambridge" class="about-photo-img" style="position: relative; display: block; width: 100%; height: 520px; object-fit: cover; border-radius: 40px; box-shadow: 0 40px 80px -40px rgba(16, 40, 32, 0.6)">
 <div style="position: absolute; left: 22px; bottom: 22px; padding: 10px 14px; border-radius: 14px; background: rgba(255, 254, 250, 0.82); backdrop-filter: blur(14px); font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #163D30">Cambridge · 52.21°N 0.12°E</div>
 </div>
-<div style="flex: 1 1 460px">
+<div class="about-copy" style="flex: 1 1 460px; min-width: 0">
 <div class="rv sec-num">06</div>
-<h2 class="rv" style="margin: 14px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(52px, 5.4vw, 80px); line-height: 0.96; letter-spacing: -0.03em; color: #163D30">Curiosity is a way of <span style="font-style: italic">paying attention.</span></h2>
-<p class="rv" style="margin: 24px 0 0; font-size: 19px; line-height: 1.6; color: #2A332E">I’m a communicator, curious traveler, and lifelong question-asker. I like exploring ideas out loud: following a thought, testing an assumption, and listening for the part I hadn’t considered yet.</p>
-<p class="rv" style="margin: 16px 0 0; font-size: 19px; line-height: 1.6; color: #2A332E">This is the human side of that practice: a place to investigate what matters, share what I’m learning, and connect with people who enjoy a genuine, thoughtful conversation.</p>
+<h2 class="rv" style="margin: 14px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(46px, 5.4vw, 80px); line-height: 0.96; letter-spacing: -0.03em; color: #163D30">Curiosity is a way of <span style="font-style: italic">paying attention.</span></h2>
+<p class="rv about-p" style="margin: 24px 0 0; font-size: 19px; line-height: 1.6; color: #2A332E">I’m a communicator, curious traveler, and lifelong question-asker. I like exploring ideas out loud: following a thought, testing an assumption, and listening for the part I hadn’t considered yet.</p>
+<p class="rv about-p" style="margin: 16px 0 0; font-size: 19px; line-height: 1.6; color: #2A332E">This is the human side of that practice: a place to investigate what matters, share what I’m learning, and connect with people who enjoy a genuine, thoughtful conversation.</p>
 <div class="rv" style="margin-top: 24px; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 34px; color: #167451">— Nick</div>
 </div>
 </div>
 </section>
 
-<section id="connect" style="max-width: 1240px; margin: 0 auto; padding: 80px 28px 36px">
-<div class="rv" style="border-radius: 36px; background: #163D30; color: #F4F5EF; padding: 44px; display: flex; flex-direction: column; gap: 30px">
+<section id="connect" class="sec-pad" style="max-width: 1240px; margin: 0 auto; padding: 80px 28px 36px">
+<div class="rv connect-shell" style="border-radius: 36px; background: #163D30; color: #F4F5EF; padding: 44px; display: flex; flex-direction: column; gap: 30px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px">
 <div>
 <div class="sec-num" style="color: #66E3AE">07</div>
@@ -373,26 +375,26 @@
 </div>
 </div>
 
-<div class="rv" style="margin-top: 20px; border-radius: 30px; background: #FFFEFA; border: 1px solid #E1E7E1; padding: 34px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+<div class="rv dispatches-card" style="margin-top: 20px; border-radius: 30px; background: #FFFEFA; border: 1px solid #E1E7E1; padding: 34px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
 <div style="max-width: 520px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; color: #167451">Dispatches · reader list</div>
-<h3 style="margin: 10px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1; letter-spacing: -0.02em; color: #163D30">New essays &amp; field notes, by email.</h3>
+<h3 style="margin: 10px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(30px, 4vw, 40px); line-height: 1; letter-spacing: -0.02em; color: #163D30">New essays &amp; field notes, by email.</h3>
 <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A554E">Occasional reflections on philosophy, psychology, and how we live. No spam, ever.</p>
 </div>
 <div style="flex: 1 1 360px; max-width: 460px">
-<form id="newsletterForm" style="display: flex; flex-wrap: wrap; gap: 10px">
+<form id="newsletterForm" class="dispatches-form" style="display: flex; flex-wrap: wrap; gap: 10px">
 <label for="h4Email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Email address</label>
-<input id="h4Email" type="email" required placeholder="you@email.com" style="flex: 1 1 200px; height: 52px; padding: 0 20px; border-radius: 999px; border: 1px solid #D5DFD9; background: #F4F5EF; font: 400 15px Inter, system-ui, sans-serif; color: #191B1E">
-<button type="submit" class="btn-em" style="height: 52px; padding: 0 24px; border: 0; border-radius: 999px; background: #167451; color: #F4F5EF; font: 700 14px Inter, system-ui, sans-serif; cursor: pointer">Subscribe</button>
+<input id="h4Email" type="email" required placeholder="you@email.com" class="mobile-input" style="flex: 1 1 200px; height: 52px; padding: 0 20px; border-radius: 999px; border: 1px solid #D5DFD9; background: #F4F5EF; font: 400 15px Inter, system-ui, sans-serif; color: #191B1E">
+<button type="submit" class="btn-em mobile-full-btn" style="height: 52px; padding: 0 24px; border: 0; border-radius: 999px; background: #167451; color: #F4F5EF; font: 700 14px Inter, system-ui, sans-serif; cursor: pointer">Subscribe</button>
 </form>
 <div id="newsletterConfirm" role="status" style="display: none; min-height: 52px; padding: 14px 22px; border-radius: 999px; background: #E5FFF1; border: 1px solid rgba(35, 155, 114, 0.35); color: #163D30; align-items: center; gap: 10px; font-size: 15px; font-weight: 600">✓ You're on the list. Check your inbox to confirm.</div>
 </div>
 </div>
 </section>
 
-<footer style="position: relative; overflow: hidden; padding: 16px 28px 0">
+<footer class="site-footer" style="position: relative; overflow: hidden; padding: 16px 28px 0">
 <div style="max-width: 1240px; margin: 0 auto">
-<div style="margin-bottom: 24px; border-radius: 24px; background: #FFFEFA; border: 1px solid #DCE3DC; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px">
+<div class="coffee-card" style="margin-bottom: 24px; border-radius: 24px; background: #FFFEFA; border: 1px solid #DCE3DC; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px">
 <div style="display: flex; align-items: center; gap: 16px; flex: 1 1 280px">
 <span aria-hidden="true" style="width: 54px; height: 54px; flex: none; border-radius: 16px; background: #F7F1E4; border: 1px solid #E8DBC1; display: flex; align-items: center; justify-content: center">
 <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -411,28 +413,28 @@
 <div style="margin-top: 2px; font-size: 13px; color: #55625A">Enjoying the essays, videos, or experiments? Leave a note and fuel the next one.</div>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex: 1 1 360px; justify-content: flex-end">
+<div class="coffee-controls" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex: 1 1 360px; justify-content: flex-end">
 <label for="tipNoteInput" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Leave a short note with your coffee</label>
-<input id="tipNoteInput" type="text" maxlength="160" placeholder="Add a short note (optional)…" style="flex: 1 1 200px; min-width: 180px; max-width: 290px; height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid #D5DFD9; background: #F4F5EF; font: 400 13px Inter, system-ui, sans-serif; color: #191B1E">
-<a href="#support-stripe" data-stripe-tip class="tip-btn" style="height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid #C8D6CC; background: #F4F5EF; color: #163D30; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap">Buy me a coffee <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; opacity: 0.7">via Stripe ↗</span></a>
+<input id="tipNoteInput" type="text" maxlength="160" placeholder="Add a short note (optional)…" class="mobile-input" style="flex: 1 1 200px; min-width: 180px; max-width: 290px; height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid #D5DFD9; background: #F4F5EF; font: 400 13px Inter, system-ui, sans-serif; color: #191B1E">
+<a href="#support-stripe" data-stripe-tip class="tip-btn mobile-full-btn" style="height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid #C8D6CC; background: #F4F5EF; color: #163D30; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap">Buy me a coffee <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; opacity: 0.7">via Stripe ↗</span></a>
 </div>
 </div>
 
 <div style="padding-top: 24px; border-top: 1px solid #D5DFD9; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 13px; color: #55625A">
 <span><strong style="color: #163D30">Nick Wayra</strong> — Built for real human connection.</span>
-<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px"><a href="/research/" style="color: #3A443E; text-decoration: none">Research Library</a><span style="display: inline-flex; align-items: center; gap: 8px"><a href="mailto:nickwayra@gmail.com" style="color: #3A443E; text-decoration: none">nickwayra@gmail.com</a><button type="button" id="copyEmailBtn" aria-label="Copy email address" style="height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid #D5DFD9; background: #FFFEFA; color: #167451; font: 600 11px Inter, system-ui, sans-serif; cursor: pointer">Copy</button></span><a href="#top" style="color: #3A443E; text-decoration: none">Back to top ↑</a></span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px"><a href="/research/" style="color: #3A443E; text-decoration: none">Research Library</a><span style="display: inline-flex; align-items: center; gap: 8px"><a href="mailto:nickwayra@gmail.com" style="color: #3A443E; text-decoration: none">nickwayra@gmail.com</a><button type="button" id="copyEmailBtn" aria-label="Copy email address" style="height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #D5DFD9; background: #FFFEFA; color: #167451; font: 600 11px Inter, system-ui, sans-serif; cursor: pointer">Copy</button></span><a href="#top" style="color: #3A443E; text-decoration: none">Back to top ↑</a></span>
 </div>
 </div>
-<div aria-hidden="true" style="max-width: 1240px; margin: 24px auto 0; font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(90px, 17.5vw, 250px); line-height: 0.8; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.5px rgba(22, 61, 48, 0.28); white-space: nowrap; transform: translateY(14%)">Nick Wayra</div>
+<div aria-hidden="true" class="footer-wordmark" style="max-width: 1240px; margin: 24px auto 0; font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(50px, 16vw, 250px); line-height: 0.8; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.5px rgba(22, 61, 48, 0.28); white-space: nowrap; transform: translateY(14%)">Nick Wayra</div>
 </footer>
 
-<div id="postcardModal" style="display: none; position: fixed; inset: 0; z-index: 60; align-items: center; justify-content: center; padding: 24px"></div>
+<div id="postcardModal" class="modal-backdrop" style="display: none; position: fixed; inset: 0; z-index: 60; align-items: center; justify-content: center; padding: 24px"></div>
 
-<div id="bookingModal" style="display: none; position: fixed; inset: 0; z-index: 60; align-items: center; justify-content: center; padding: 24px"></div>
+<div id="bookingModal" class="modal-backdrop" style="display: none; position: fixed; inset: 0; z-index: 60; align-items: center; justify-content: center; padding: 24px"></div>
 
 <div id="toastRoot" role="status" class="toast-in" style="display: none; position: fixed; left: 50%; bottom: 28px; z-index: 70; padding: 12px 18px 12px 14px; border-radius: 999px; background: rgba(16, 40, 32, 0.92); color: #F4F5EF; backdrop-filter: blur(20px); box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.5); align-items: center; gap: 10px; font: 600 14px Inter, system-ui, sans-serif; white-space: nowrap"><span style="width: 22px; height: 22px; border-radius: 50%; background: #66E3AE; color: #102820; display: inline-flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span id="toastText"></span></div>
 
 </div>
-<script src="assets/js/human.js?v=20261202d" defer></script>
+<script src="assets/js/human.js?v=20261206n" defer></script>
 </body>
 </html>

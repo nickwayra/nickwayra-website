@@ -150,6 +150,7 @@
       }).join('');
 
       panel.innerHTML =
+        '<button type="button" data-open-sheet class="mobile-menu-book" style="display: none; width: 100%; height: 42px; margin-bottom: 10px; border: 0; border-radius: 12px; background: #66E3AE; color: #102820; font: 700 13.5px Inter, system-ui, sans-serif; align-items: center; justify-content: center; gap: 6px; cursor: pointer">Book a session ↗</button>' +
         '<div style="padding: 4px 12px 6px; font-family: \'JetBrains Mono\', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: rgba(244,245,239,0.45)">ON THIS PAGE</div>' +
         sectionLinks +
         '<div style="margin-top: 8px; padding-top: 10px; border-top: 1px solid rgba(244,245,239,0.12)">' +
@@ -181,13 +182,13 @@
       var border = on ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.35)';
       var shadow = on ? '0 18px 36px -24px rgba(16,40,32,0.45)' : 'none';
       return '<button type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-lens-pick="' + esc(l.key) + '" class="lens-tab" style="text-align: left; padding: 18px 22px; border-radius: 22px; border: 1px solid ' + border + '; background: ' + bg + '; box-shadow: ' + shadow + '; cursor: pointer; font-family: Inter, system-ui, sans-serif">' +
-        '<span style="display: flex; justify-content: space-between; font-family: \'JetBrains Mono\', monospace; font-size: 11px; font-weight: 600; color: ' + lens.ink + '"><span>' + esc(l.num) + '</span><span>' + esc(l.short) + '</span></span>' +
-        '<span style="display: block; margin-top: 8px; font-family: \'Instrument Serif\', Georgia, serif; font-size: 32px; line-height: 1; color: ' + lens.ink + '">' + esc(l.name) + '</span>' +
+        '<span class="lens-tab-meta" style="display: flex; justify-content: space-between; font-family: \'JetBrains Mono\', monospace; font-size: 11px; font-weight: 600; color: ' + lens.ink + '"><span>' + esc(l.num) + '</span><span class="lens-tab-short">' + esc(l.short) + '</span></span>' +
+        '<span class="lens-tab-name" style="display: block; margin-top: 8px; font-family: \'Instrument Serif\', Georgia, serif; font-size: 32px; line-height: 1; color: ' + lens.ink + '">' + esc(l.name) + '</span>' +
         '</button>';
     }).join('');
 
     contentEl.style.color = lens.ink;
-    contentEl.innerHTML = '<div class="shelf-detail" style="max-width: 520px">' +
+    contentEl.innerHTML = '<div class="lens-detail" style="max-width: 520px">' +
       '<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em">' + esc(lens.tagline) + '</div>' +
       '<h3 class="lens-title" style="margin: 14px 0 0; font-family: \'Instrument Serif\', Georgia, serif; font-weight: 400; font-size: 64px; line-height: 0.95; letter-spacing: -0.03em">' + esc(lens.title) + '</h3>' +
       '<p style="margin: 18px 0 0; font-size: 18px; line-height: 1.55; opacity: 0.88">' + esc(lens.copy) + '</p>' +
@@ -604,11 +605,11 @@
     var cur = state.country ? PLACES.find(function (p) { return p.id === state.country; }) : null;
     var zr = REGION_INFO[cur ? cur.reg : state.region];
     var isMobile = window.innerWidth <= 820;
-    var s = zr ? zr.s : (isMobile ? 0.96 : 0.71);
+    var s = zr ? (isMobile ? Math.min(zr.s, 3.4) : zr.s) : (isMobile ? 0.98 : 0.71);
     var cx = isMobile ? 50 : 33.5;
     var mapT = zr
       ? 'translate(' + (cx - zr.c[0] * s) + '%, ' + (50 - zr.c[1] * s) + '%) scale(' + s + ')'
-      : (isMobile ? 'translate(2%, 8%) scale(0.96)' : 'translate(-1.8%, 13.5%) scale(0.71)');
+      : (isMobile ? 'translate(1%, 2%) scale(0.98)' : 'translate(-1.8%, 13.5%) scale(0.71)');
     var inv = (1 / s).toFixed(3);
 
     mapLayer.style.transform = mapT;
@@ -627,8 +628,18 @@
     }));
     regTabsEl.innerHTML = regList.map(function (r) {
       var on = r.key === state.region;
-      return '<button type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-region-pick="' + esc(r.key) + '" style="height: 36px; padding: 0 15px; border: 0; border-radius: 999px; background: ' + (on ? '#163D30' : 'transparent') + '; color: ' + (on ? '#F4F5EF' : '#3A443E') + '; font: 600 13px Inter, system-ui, sans-serif; cursor: pointer; white-space: nowrap">' + esc(r.label) + '</button>';
+      return '<button type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-region-pick="' + esc(r.key) + '" style="height: 36px; padding: 0 15px; border: 0; border-radius: 999px; background: ' + (on ? '#163D30' : 'transparent') + '; color: ' + (on ? '#F4F5EF' : '#3A443E') + '; font: 600 13px Inter, system-ui, sans-serif; cursor: pointer; white-space: nowrap; flex: none">' + esc(r.label) + '</button>';
     }).join('');
+
+    var mobileCountriesEl = document.getElementById('atlasMobileCountries');
+    if (mobileCountriesEl) {
+      var activeReg = state.region !== 'all' ? state.region : (cur ? cur.reg : 'all');
+      var list = activeReg === 'all' ? PLACES : PLACES.filter(function (p) { return p.reg === activeReg; });
+      mobileCountriesEl.innerHTML = list.map(function (p) {
+        var on = cur && cur.id === p.id;
+        return '<button type="button" data-country-pick="' + esc(p.id) + '" class="atlas-country-pill' + (on ? ' is-active' : '') + '">' + esc(p.n) + '</button>';
+      }).join('');
+    }
 
     if (!cur && state.region === 'all') {
       // Overview

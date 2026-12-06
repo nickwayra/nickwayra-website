@@ -395,6 +395,7 @@
       }).join('');
 
       panel.innerHTML =
+        '<button type="button" data-open-sheet class="mobile-menu-book" style="display: none; width: 100%; height: 42px; margin-bottom: 10px; border: 0; border-radius: 12px; background: #66E3AE; color: #0B1512; font: 700 13.5px Inter, system-ui, sans-serif; align-items: center; justify-content: center; gap: 6px; cursor: pointer">Book a session ↗</button>' +
         '<div style="padding: 4px 12px 6px; font-family: \'JetBrains Mono\', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: rgba(244,245,239,0.45)">ON THIS PAGE</div>' +
         sectionLinks +
         '<div style="margin-top: 8px; padding-top: 10px; border-top: 1px solid rgba(229,255,241,0.12)">' +
@@ -517,24 +518,42 @@
     panel.style.display = open ? 'block' : 'none';
   }
 
-  // 4. Section 03: Intersections Topic Ring & Venn
+  // 4. Section 03: Intersections Topic Ring & Venn (+ Mobile Pill Grid)
   var topicButtons = [];
+  var mobileTopicButtons = [];
   function initTopicNodes() {
     var wrap = document.getElementById('topicNodesWrap');
-    if (!wrap) return;
-    wrap.innerHTML = '';
-    topicButtons = TOPICS.map(function (t, i) {
-      var p = NODE_POS[i];
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'tnode';
-      btn.setAttribute('data-topic-pick', t);
-      btn.style.cssText = '--tf: ' + p.tf + '; position: absolute; left: ' + p.x + 'px; top: ' + p.y + 'px; transform: ' + p.tf + '; display: flex; flex-direction: ' + p.dir + '; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent; cursor: pointer; font: 500 12px \'JetBrains Mono\', monospace; color: #8BA99A; white-space: nowrap';
-      btn.innerHTML = '<span class="tnode-dot" style="width: 22px; height: 22px; flex: none; border-radius: 50%; background: #161A1C; border: 1.5px solid #3A4348; box-shadow: none; display: flex; align-items: center; justify-content: center"><span class="tnode-core" style="width: 6px; height: 6px; border-radius: 50%; background: #4A5459"></span></span>' +
-        '<span class="tnode-lbl" style="padding: 5px 10px; border-radius: 8px; background: rgba(16,19,20,0.6); border: 1px solid rgba(229,255,241,0.06)">' + esc(t) + '</span>';
-      wrap.appendChild(btn);
-      return btn;
-    });
+    if (wrap) {
+      wrap.innerHTML = '';
+      topicButtons = TOPICS.map(function (t, i) {
+        var p = NODE_POS[i];
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tnode';
+        btn.setAttribute('data-topic-pick', t);
+        btn.style.cssText = '--tf: ' + p.tf + '; position: absolute; left: ' + p.x + 'px; top: ' + p.y + 'px; transform: ' + p.tf + '; display: flex; flex-direction: ' + p.dir + '; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent; cursor: pointer; font: 500 12px \'JetBrains Mono\', monospace; color: #8BA99A; white-space: nowrap';
+        btn.innerHTML = '<span class="tnode-dot" style="width: 22px; height: 22px; flex: none; border-radius: 50%; background: #161A1C; border: 1.5px solid #3A4348; box-shadow: none; display: flex; align-items: center; justify-content: center"><span class="tnode-core" style="width: 6px; height: 6px; border-radius: 50%; background: #4A5459"></span></span>' +
+          '<span class="tnode-lbl" style="padding: 5px 10px; border-radius: 8px; background: rgba(16,19,20,0.6); border: 1px solid rgba(229,255,241,0.06)">' + esc(t) + '</span>';
+        wrap.appendChild(btn);
+        return btn;
+      });
+    }
+
+    var mTech = document.getElementById('mTechPills');
+    var mHuman = document.getElementById('mHumanPills');
+    if (mTech && mHuman) {
+      mTech.innerHTML = '';
+      mHuman.innerHTML = '';
+      mobileTopicButtons = TOPICS.map(function (t, i) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'm-topic-pill';
+        btn.setAttribute('data-topic-pick', t);
+        btn.innerHTML = '<span class="m-pill-dot" aria-hidden="true"></span><span>' + esc(t) + '</span>';
+        (i < 8 ? mTech : mHuman).appendChild(btn);
+        return btn;
+      });
+    }
   }
 
   function toggleTopic(t) {
@@ -634,6 +653,49 @@
     if (lensCircle) lensCircle.setAttribute('cx', bx);
     if (lensBorderA) lensBorderA.setAttribute('cx', ax);
     if (lensGroup) lensGroup.style.opacity = String(n === 2 ? 1 : 0);
+
+    // Sync mobile Collision pills + compact glowing Venn header
+    mobileTopicButtons.forEach(function (btn) {
+      var t = btn.getAttribute('data-topic-pick');
+      var k = sel[0] === t ? 0 : sel[1] === t ? 1 : -1;
+      btn.setAttribute('aria-pressed', k >= 0 ? 'true' : 'false');
+      btn.classList.toggle('is-slot-a', k === 0);
+      btn.classList.toggle('is-slot-b', k === 1);
+    });
+    var mAx = n === 2 ? 84 : 68;
+    var mBx = n === 2 ? 128 : 144;
+    var mClipA = document.getElementById('mClipCircleA');
+    var mClipB = document.getElementById('mClipCircleB');
+    var mVA = document.getElementById('mVennA');
+    var mVB = document.getElementById('mVennB');
+    var mLC = document.getElementById('mLensCircle');
+    var mLB = document.getElementById('mLensBorderA');
+    var mLG = document.getElementById('mVennLens');
+    var mSA = document.getElementById('mSlotA');
+    var mSB = document.getElementById('mSlotB');
+    if (mClipA) mClipA.setAttribute('cx', mAx);
+    if (mClipB) mClipB.setAttribute('cx', mBx);
+    if (mVA) {
+      mVA.setAttribute('cx', mAx);
+      mVA.setAttribute('stroke-opacity', hasA ? 1 : 0.4);
+      mVA.setAttribute('stroke-dasharray', hasA ? 'none' : '4 4');
+    }
+    if (mVB) {
+      mVB.setAttribute('cx', mBx);
+      mVB.setAttribute('stroke-opacity', hasB ? 1 : 0.4);
+      mVB.setAttribute('stroke-dasharray', hasB ? 'none' : '4 4');
+    }
+    if (mLC) mLC.setAttribute('cx', mBx);
+    if (mLB) mLB.setAttribute('cx', mAx);
+    if (mLG) mLG.style.opacity = String(n === 2 ? 1 : 0);
+    if (mSA) {
+      mSA.textContent = sel[0] || 'Pick thread 1';
+      mSA.classList.toggle('is-empty', !hasA);
+    }
+    if (mSB) {
+      mSB.textContent = sel[1] || 'Pick thread 2';
+      mSB.classList.toggle('is-empty', !hasB);
+    }
 
     var question, eyebrow, numLabel;
     if (n === 2) {

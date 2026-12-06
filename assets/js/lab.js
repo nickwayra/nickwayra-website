@@ -6,6 +6,9 @@
   var NEWSLETTER_ENDPOINT = '';
   // Paste your Stripe Payment Link here (Stripe Dashboard → Payment Links → "Customers choose what to pay")
   var STRIPE_TIP_URL = '';
+  // Paste your Stripe / Calendly booking links here when ready (falls back to email request until set)
+  var TEARDOWN_BOOKING_URL = '';
+  var BLUEPRINT_BOOKING_URL = '';
 
   var TOPICS = [
     // Tech column (left, 0..7)
@@ -240,16 +243,30 @@
 
   var BOOKING_OPTS = [
     {
-      key: 'pressure',
-      label: 'Idea Pressure Test',
-      meta: '60 min · 1:1 lab session',
-      price: '$49',
+      key: 'teardown',
+      label: 'Product & UX Teardown',
+      meta: 'Async Loom critique · 48h turnaround',
+      price: '$29',
       accent: '#66E3AE',
-      cta: 'Request via email ↗',
-      href: 'mailto:nickwayra@gmail.com?subject=Idea%20Pressure%20Test',
+      cta: 'Book teardown ↗',
+      offerKey: 'teardown',
+      href: TEARDOWN_BOOKING_URL || 'mailto:nickwayra@gmail.com?subject=Product%20%26%20UX%20Teardown',
       more: '#work-together',
-      desc: "Bring the unfinished idea. We'll challenge assumptions, explore possibilities, and turn the strongest thinking into actionable next steps.",
-      line: 'Focused discussion, constructive critique, and a follow-up summary.'
+      desc: "Send a landing page, app, or early concept. I'll record a candid 10–15 min Loom walkthrough pinpointing UX friction, unclear positioning, and the highest-leverage fixes.",
+      line: 'Recorded Loom video critique + prioritized action checklist within 48h.'
+    },
+    {
+      key: 'blueprint',
+      label: 'AI Build & MVP Blueprint',
+      meta: '90 min · live working sprint',
+      price: '$99',
+      accent: '#E8B45B',
+      cta: 'Book blueprint ↗',
+      offerKey: 'blueprint',
+      href: BLUEPRINT_BOOKING_URL || 'mailto:nickwayra@gmail.com?subject=AI%20Build%20%26%20MVP%20Blueprint',
+      more: '#work-together',
+      desc: "Turn an idea into something tangible with AI. We'll cut the scope down to what matters, choose the right tools and workflow, and build a working first prototype live together.",
+      line: 'Hands-on 90-min build session, AI stack setup, and clear next-step roadmap.'
     },
     {
       key: 'yap',
@@ -294,7 +311,7 @@
     active: 0,
     islandOpen: false,
     sheet: false,
-    opt: 'pressure',
+    opt: 'teardown',
     spot: false,
     query: '',
     toast: null,
@@ -415,6 +432,14 @@
         '</button>';
     }).join('');
 
+    var isExternal = /^https?:\/\//i.test(opt.href || '');
+    var isGold = opt.key === 'blueprint';
+    var ctaClass = isGold ? 'gold-btn' : 'mint';
+    var ctaBg = isGold ? '#E8B45B' : '#66E3AE';
+    var ctaInk = isGold ? '#161108' : '#0B1512';
+    var offerAttr = opt.offerKey ? ' data-offer-cta="' + esc(opt.offerKey) + '"' : '';
+    var extAttr = isExternal ? ' target="_blank" rel="noopener"' : '';
+
     modal.style.display = 'flex';
     modal.innerHTML = '<button type="button" aria-label="Close booking" data-close-sheet class="fade-in" style="position: absolute; inset: 0; border: 0; background: rgba(5, 8, 8, 0.62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); cursor: default"></button>' +
       '<div role="dialog" aria-modal="true" aria-label="Book a session" class="sheet-in" style="position: relative; width: min(620px, 100%); max-height: calc(100vh - 48px); overflow: auto; border-radius: 30px; background: #191D1F; border: 1px solid #2B3236; box-shadow: 0 60px 120px -30px rgba(0, 0, 0, 0.85); padding: 30px; color: #E5FFF1">' +
@@ -434,7 +459,7 @@
       '<div><div style="font-size: 12px; color: #8BA99A">' + esc(opt.label) + '</div><div style="font-family: \'JetBrains Mono\', monospace; font-size: 28px; font-weight: 700; line-height: 1.1; color: #E5FFF1">' + esc(opt.price) + '</div></div>' +
       '<div style="display: flex; flex-wrap: wrap; gap: 10px">' +
       '<a href="' + esc(opt.more) + '" data-close-sheet class="ghost" style="height: 46px; padding: 0 16px; border-radius: 999px; border: 1px solid #2B3236; background: rgba(229, 255, 241, 0.04); color: #E5FFF1; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none">Details</a>' +
-      '<a href="' + esc(opt.href) + '" class="mint" style="height: 46px; padding: 0 20px; border-radius: 999px; background: #66E3AE; color: #0B1512; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; text-decoration: none">' + esc(opt.cta) + '</a>' +
+      '<a href="' + esc(opt.href) + '"' + offerAttr + extAttr + ' class="' + ctaClass + '" style="height: 46px; padding: 0 20px; border-radius: 999px; background: ' + ctaBg + '; color: ' + ctaInk + '; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; text-decoration: none">' + esc(opt.cta) + '</a>' +
       '</div>' +
       '</div>' +
       '</div>';
@@ -728,14 +753,33 @@
         group: 'ACTIONS',
         items: [
           {
-            title: 'Request an Idea Pressure Test',
-            sub: '$49 · 60 minutes · Founding rate',
+            title: 'Book a Product & UX Teardown',
+            sub: '$29 · Async Loom critique · 48h turnaround',
             glyph: '$',
             chipBg: 'rgba(102,227,174,0.14)',
             chipInk: '#66E3AE',
             run: function () {
               closeSpot();
-              try { window.location.href = 'mailto:nickwayra@gmail.com?subject=Idea%20Pressure%20Test'; } catch (e) {}
+              if (TEARDOWN_BOOKING_URL) {
+                window.open(TEARDOWN_BOOKING_URL, '_blank', 'noopener');
+              } else {
+                try { window.location.href = 'mailto:nickwayra@gmail.com?subject=Product%20%26%20UX%20Teardown'; } catch (e) {}
+              }
+            }
+          },
+          {
+            title: 'Book an AI Build & MVP Blueprint',
+            sub: '$99 · 90-min live hands-on sprint',
+            glyph: '◆',
+            chipBg: 'rgba(232,180,91,0.14)',
+            chipInk: '#E8B45B',
+            run: function () {
+              closeSpot();
+              if (BLUEPRINT_BOOKING_URL) {
+                window.open(BLUEPRINT_BOOKING_URL, '_blank', 'noopener');
+              } else {
+                try { window.location.href = 'mailto:nickwayra@gmail.com?subject=AI%20Build%20%26%20MVP%20Blueprint'; } catch (e) {}
+              }
             }
           },
           {
@@ -869,25 +913,24 @@
       });
     }
 
-    // Idea Pressure Test card 3D tilt
-    var ptCard = document.getElementById('pressureTestCard');
-    if (ptCard) {
-      ptCard.addEventListener('mousemove', function (ev) {
-        var r = ptCard.getBoundingClientRect();
+    // Lab offer credit cards 3D tilt (Product & UX Teardown + AI Build & MVP Blueprint)
+    document.querySelectorAll('.offer-tilt').forEach(function (card) {
+      card.addEventListener('mousemove', function (ev) {
+        var r = card.getBoundingClientRect();
         var x = (ev.clientX - r.left) / r.width;
         var y = (ev.clientY - r.top) / r.height;
-        ptCard.style.setProperty('--ry', ((x - 0.5) * 18).toFixed(2) + 'deg');
-        ptCard.style.setProperty('--rx', ((0.5 - y) * 16).toFixed(2) + 'deg');
-        ptCard.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
-        ptCard.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
-        ptCard.style.setProperty('--go', '1');
+        card.style.setProperty('--ry', ((x - 0.5) * 18).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', ((0.5 - y) * 16).toFixed(2) + 'deg');
+        card.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+        card.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+        card.style.setProperty('--go', '1');
       });
-      ptCard.addEventListener('mouseleave', function () {
-        ptCard.style.setProperty('--rx', '0deg');
-        ptCard.style.setProperty('--ry', '0deg');
-        ptCard.style.setProperty('--go', '0.35');
+      card.addEventListener('mouseleave', function () {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+        card.style.setProperty('--go', '0.35');
       });
-    }
+    });
 
     // .spot cards cursor glow
     document.querySelectorAll('.spot').forEach(function (el) {
@@ -977,6 +1020,18 @@
     // Delegated click handler
     document.addEventListener('click', function (e) {
       var t = e.target;
+
+      // Lab offer CTA buttons (opens Stripe/Calendly URL when configured; otherwise falls back to mailto)
+      var offerCta = t.closest('[data-offer-cta]');
+      if (offerCta) {
+        var key = offerCta.getAttribute('data-offer-cta');
+        var url = key === 'teardown' ? TEARDOWN_BOOKING_URL : key === 'blueprint' ? BLUEPRINT_BOOKING_URL : '';
+        if (url) {
+          e.preventDefault();
+          window.open(url, '_blank', 'noopener');
+        }
+        return;
+      }
 
       // Stripe tip link + optional short note
       var tipLink = t.closest('[data-stripe-tip]');

@@ -873,10 +873,10 @@ a:focus-visible {
   position: absolute;
   left: 50%;
   top: 0;
-  bottom: 0;
+  bottom: 120px;
   width: 1px;
   transform: translateX(-50%);
-  background: linear-gradient(180deg, rgba(229, 255, 241, 0) 0%, rgba(229, 255, 241, 0.14) 22%, rgba(102, 227, 174, 0.42) 50%, rgba(229, 255, 241, 0.14) 78%, rgba(229, 255, 241, 0) 100%);
+  background: linear-gradient(180deg, rgba(229, 255, 241, 0) 0%, rgba(229, 255, 241, 0.14) 22%, rgba(102, 227, 174, 0.36) 52%, rgba(102, 227, 174, 0.16) 86%, rgba(102, 227, 174, 0) 100%);
   pointer-events: none;
   z-index: 0;
 }
@@ -888,18 +888,39 @@ a:focus-visible {
   height: 560px;
   transform: translateX(-50%);
   border-radius: 50%;
-  border-top: 1px solid rgba(102, 227, 174, 0.22);
-  background: radial-gradient(ellipse at 50% 0%, rgba(102, 227, 174, 0.1), rgba(102, 227, 174, 0) 56%);
-  box-shadow: 0 -18px 46px -22px rgba(102, 227, 174, 0.35);
+  overflow: hidden;
+  border-top: 1px solid rgba(102, 227, 174, 0.28);
+  background: radial-gradient(ellipse at 50% 0%, rgba(22, 74, 56, 0.26) 0%, rgba(10, 22, 19, 0.72) 48%, #070A0C 100%);
+  box-shadow: 0 -22px 54px -22px rgba(102, 227, 174, 0.4), inset 0 18px 40px -22px rgba(102, 227, 174, 0.28);
   pointer-events: none;
   z-index: 0;
 }
-@keyframes eclipseBreathe {
-  0%, 100% { opacity: 0.26; }
-  50% { opacity: 0.92; }
+@keyframes earthRotate {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-1120px, 0, 0); }
 }
-.eclipse-core-pulse {
-  animation: eclipseBreathe 5.2s ease-in-out infinite;
+.eclipse-earth-track {
+  position: absolute;
+  left: 0;
+  top: -54px;
+  width: 2400px;
+  height: 441px;
+  background-image: url('../img/orbital-earth.svg');
+  background-repeat: repeat-x;
+  background-size: 1120px 441px;
+  opacity: 0.72;
+  will-change: transform;
+  animation: earthRotate 115s linear infinite;
+}
+.eclipse-horizon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 58% 34% at 50% 0%, rgba(102, 227, 174, 0.08) 0%, rgba(7, 10, 12, 0) 58%, rgba(7, 10, 12, 0.88) 100%),
+    linear-gradient(90deg, rgba(7, 10, 12, 0.92) 0%, rgba(7, 10, 12, 0.12) 22%, rgba(7, 10, 12, 0) 50%, rgba(7, 10, 12, 0.12) 78%, rgba(7, 10, 12, 0.92) 100%);
+  pointer-events: none;
 }
 .split-headline {
   display: grid;
@@ -1092,11 +1113,19 @@ a:focus-visible {
     text-align: center;
   }
 }
+@media (max-width: 820px) {
+  .lab-glass,
+  .lab-coffee-card,
+  .collision-stage {
+    backdrop-filter: blur(12px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(145%) !important;
+  }
+}
 .ring {
   transition: stroke-dashoffset 0.25s linear;
 }
 @media (prefers-reduced-motion: reduce) {
-  .rv, .island-panel, .sheet-in, .fade-in, .toast-in, .steam-1, .steam-2, .eclipse-core-pulse {
+  .rv, .island-panel, .sheet-in, .fade-in, .toast-in, .steam-1, .steam-2, .eclipse-earth-track {
     animation: none;
   }
   .island, .ring {

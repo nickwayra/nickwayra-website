@@ -27,13 +27,54 @@
     { key: 'creative', num: '04', label: 'Creative work', glyph: '✦', status: '[ Experimental ]', lens: 'Mind × World × Future · Cross-medium', headline: 'Cartography, Visual Storytelling & Interactive Essays', desc: 'When a standard article or video isn’t the right container for an idea, I like building interactive experiences—like the Travel Atlas below or the Interdisciplinary Collision Engine over in X Labs.', tags: ['Interactive cartography', 'Photographic series', 'Speculative essays'], cta: 'Explore the Travel Atlas', href: '#atlas', bg: 'linear-gradient(160deg, #FBE5C8 0%, #EFC797 100%)', ink: '#4A2F0A', orb1: 'rgba(22,116,81,0.12)', orb2: 'rgba(200,50,70,0.26)', rule: 'rgba(74,47,10,0.18)', chip: 'rgba(255,255,255,0.55)', ctaBg: '#4A2F0A', ctaInk: '#FBE5C8' }
   ];
 
-  var PLACES = [{"id":"usa","n":"United States","reg":"northamerica","intro":"A continent-scale patchwork of cities, landscapes, and subcultures—where ambition, reinvention, and vastly different ways of living exist side by side.","x":20.43,"y":29.73,"e":[{"k":"reflection","p":"How scale and mobility shape the American idea of reinvention.","b":"Living and traveling across the US reveals how strongly geography and local culture shape everyday assumptions about work, community, and independence. Personal essays from here will be added as the archive is organized.","t":["Culture & Identity","Urban vs. Open Space","Reinvention"]},{"k":"photo","p":"Cities, highways, and everyday scenes across the States.","b":"Reserved for personal photographs capturing neighborhoods, coastlines, and candid moments from time spent across the US.","t":["Personal Photography","Street & Landscape","Archive Slot"]},{"k":"audio","p":"Spoken reflections on pace of life, conversation culture, and contrast.","b":"Reserved for recorded voice memos and conversational reflections comparing American social rhythms with life abroad.","t":["Voice Memo Slot","Social Rhythms","Perspective"]}]},{"id":"canada","n":"Canada","reg":"northamerica","intro":"Vast natural scale paired with multicultural cities and a distinct civic calm across provinces and languages.","x":18.29,"y":17.4,"e":[{"k":"reflection","p":"Politeness, pluralism, and how cities feel when cultures overlap.","b":"Reflections on how Canadian cities balance international diversity, public order, and relationship with nature. Full written entry incoming.","t":["Civic Culture","Multicultural Cities","North America"]},{"k":"photo","p":"Northern light, urban neighborhoods, and open landscapes.","b":"Reserved for personal photographs from Canada—being curated from my travel archive.","t":["Personal Photography","Architecture & Nature","Archive Slot"]},{"k":"audio","p":"Firsthand impressions recorded while exploring.","b":"Reserved for short audio notes on language, social warmth, and subtle cross-border differences.","t":["Voice Memo Slot","Cross-Border Notes"]}]},{"id":"mexico","n":"Mexico","reg":"latam","intro":"Deep history, extraordinary food, warm social fabric, and cities where street life, art, and family connection are woven into every hour of the day.","x":19.43,"y":40.97,"e":[{"k":"reflection","p":"What happens when public plazas and shared meals anchor daily life.","b":"Exploring how warmth, humor, and presence shape everyday human interactions in Mexico—and how that contrasts with more individualistic societies.","t":["Social Warmth","Public Life","Culture & Food"]},{"k":"photo","p":"Color, architecture, markets, and street scenes from Mexico.","b":"Reserved for personal photographs from time in Mexico—being selected and captioned for the journal.","t":["Personal Photography","Street Life","Archive Slot"]},{"k":"audio","p":"Language, hospitality, and the rhythm of Spanish conversation.","b":"Reserved for voice reflections on language, expression, and memorable encounters.","t":["Voice Memo Slot","Language & Connection"]}]},{"id":"ecuador","n":"Ecuador","reg":"latam","intro":"The Andes, Pacific coast, Amazon, and temperate highland cities in one compact country—a place of deep personal connection and perspective.","x":26.17,"y":59.1,"e":[{"k":"reflection","p":"Four worlds in one country: altitude, geography, and human pace.","b":"How moving between highland Andean cities and the coast changes the rhythm of daily life, community ties, and what people value most.","t":["Andean Perspective","Lived Experience","Community"]},{"k":"photo","p":"Highland valleys, historic streets, and everyday moments in Ecuador.","b":"Reserved for personal photographs and visual stories from Ecuador.","t":["Personal Photography","Andes & Coast","Archive Slot"]},{"k":"audio","p":"Personal stories, roots, and reflections on home and abroad.","b":"Reserved for spoken reflections on identity, family, and seeing the world from two hemispheres.","t":["Voice Memo Slot","Identity & Perspective"]}]},{"id":"spain","n":"Spain","reg":"europe","intro":"Walkable plazas, late dinners, expressive conversation, and a culture designed around actually being outside with other people.","x":47.51,"y":28.86,"e":[{"k":"reflection","p":"Sobremesa and the art of not rushing away from the table.","b":"How Spanish urban design and social customs turn everyday meals and evening walks into genuine community—and what that teaches us about time.","t":["Sobremesa","Walkable Cities","Social Architecture"]},{"k":"photo","p":"Plazas, architecture, and golden-hour streets in Spain.","b":"Reserved for personal photographs from Spain—being organized for the visual archive.","t":["Personal Photography","Iberia","Archive Slot"]},{"k":"audio","p":"Notes on rhythm, directness, and living in the present.","b":"Reserved for audio field notes recorded from time spent in Spain.","t":["Voice Memo Slot","Daily Rhythm"]}]},{"id":"portugal","n":"Portugal","reg":"europe","intro":"Tiled facades, Atlantic light, steep hills, and a reflective, unhurried coastal sensibility.","x":46.2,"y":29.3,"e":[{"k":"reflection","p":"Atlantic stillness and the emotional texture of old neighborhoods.","b":"Exploring why certain coastal places invite slower thinking, long walks, and quiet conversation.","t":["Coastal Pace","Memory & Place","Iberia"]},{"k":"photo","p":"Azulejos, viewpoints, and Atlantic light across Portugal.","b":"Reserved for personal photographs from Portugal.","t":["Personal Photography","Atlantic Coast","Archive Slot"]},{"k":"audio","p":"Spoken impressions on atmosphere and tempo.","b":"Reserved for voice reflections from Portugal.","t":["Voice Memo Slot","Atmosphere"]}]},{"id":"france","n":"France","reg":"europe","intro":"Where café debate, aesthetics, regional pride, and a fierce protection of everyday quality of life shape the public square.","x":49.26,"y":24.08,"e":[{"k":"reflection","p":"Why treating conversation and aesthetics seriously changes daily life.","b":"Observations on how French culture approaches disagreement, ideas, food, and the boundary between work and life.","t":["Intellectual Culture","Aesthetics","Public Space"]},{"k":"photo","p":"Boulevards, cafés, and coastal corners of France.","b":"Reserved for personal travel photography from France.","t":["Personal Photography","Western Europe","Archive Slot"]},{"k":"audio","p":"Notes on conversation as a cultural sport.","b":"Reserved for spoken field notes from France.","t":["Voice Memo Slot","Dialogue"]}]},{"id":"monaco","n":"Monaco","reg":"europe","intro":"A vertical Mediterranean microstate carved into the cliffs of the Riviera—a study in density, spectacle, and contrast.","x":50.69,"y":26.29,"e":[{"k":"reflection","p":"What a two-square-kilometer world on the Mediterranean reveals about status and space.","b":"Observing the surreal architecture, harbor geometry, and human theater of one of the smallest and most concentrated places on Earth.","t":["Microstate","Mediterranean","Observation"]},{"k":"photo","p":"Cliffside roads, harbor views, and Riviera geometry.","b":"Reserved for personal photographs from Monaco.","t":["Personal Photography","Riviera","Archive Slot"]},{"k":"audio","p":"Firsthand impressions from the Côte d’Azur.","b":"Reserved for short audio notes on Monaco.","t":["Voice Memo Slot","Field Impression"]}]},{"id":"italy","n":"Italy","reg":"europe","intro":"Layered history in every stone, expressive human warmth, and an instinctive devotion to beauty, gesture, and the shared table.","x":52.17,"y":27.12,"e":[{"k":"reflection","p":"Living inside history without treating it like a museum.","b":"How Italian towns and cities blend ancient architecture with loud, vibrant, modern human connection—and how beauty shapes mood.","t":["History & Beauty","Human Expression","Piazza Life"]},{"k":"photo","p":"Piazzas, architecture, and everyday moments in Italy.","b":"Reserved for personal photographs from Italy.","t":["Personal Photography","Southern Europe","Archive Slot"]},{"k":"audio","p":"Notes on gesture, voice, and la passeggiata.","b":"Reserved for audio reflections from Italy.","t":["Voice Memo Slot","Culture & Ritual"]}]},{"id":"germany","n":"Germany","reg":"europe","intro":"Precision, deep philosophical and historical consciousness, and cities that balance industrial strength with countercultural creativity.","x":51.54,"y":20.96,"e":[{"k":"reflection","p":"Structure, directness, and the freedom that comes from clear rules.","b":"Exploring how German directness in communication and high-trust public systems create a distinct kind of social trust.","t":["Communication Style","Social Trust","Central Europe"]},{"k":"photo","p":"Architecture, transit, and neighborhood character in Germany.","b":"Reserved for personal photographs from Germany.","t":["Personal Photography","Urban Form","Archive Slot"]},{"k":"audio","p":"Reflections on directness vs. small talk across cultures.","b":"Reserved for spoken observations from Germany.","t":["Voice Memo Slot","Cross-Cultural"]}]},{"id":"netherlands","n":"Netherlands","reg":"europe","intro":"Human-scale canals, bicycles outnumbering cars, pragmatic openness, and some of the most thoughtfully designed urban space in the world.","x":50.09,"y":20.16,"e":[{"k":"reflection","p":"How designing cities for bicycles and pedestrians changes how people interact.","b":"When streets aren’t dominated by heavy traffic, the entire soundscape and psychological feel of a city shifts.","t":["Human-Scale Design","Pragmatism","Urban Psychology"]},{"k":"photo","p":"Canals, brick gables, and cycling streets in the Netherlands.","b":"Reserved for personal photographs from the Netherlands.","t":["Personal Photography","Canals & Streets","Archive Slot"]},{"k":"audio","p":"Spoken notes on Dutch openness and international life.","b":"Reserved for voice memos from the Netherlands.","t":["Voice Memo Slot","Urban Life"]}]},{"id":"uk","n":"United Kingdom","reg":"europe","intro":"Global crossroads, dry wit, literary history, and neighborhoods where centuries of tradition meet every corner of the modern world.","x":48,"y":18.85,"e":[{"k":"reflection","p":"Humor, understatement, and the layered codes of British conversation.","b":"Observing how irony, pub culture, and unspoken social rules operate in one of the world’s most international crossroads.","t":["Language & Wit","Global Crossroads","Tradition & Modernity"]},{"k":"photo","p":"Streets, parks, and historic corners across the UK.","b":"Reserved for personal photographs from the United Kingdom.","t":["Personal Photography","United Kingdom","Archive Slot"]},{"k":"audio","p":"Reflections on English across accents, classes, and cultures.","b":"Reserved for audio notes from the UK.","t":["Voice Memo Slot","Communication"]}]},{"id":"greece","n":"Greece","reg":"europe","intro":"Ancient philosophical roots, sunlit coastlines, and a culture of hospitality where strangers are still welcomed into long conversations.","x":54.86,"y":29.59,"e":[{"k":"reflection","p":"Walking where the oldest questions about human nature were first argued.","b":"Reflections on philoxenia (hospitality), Mediterranean rhythm, and the continuity between ancient inquiry and everyday Greek life.","t":["Philosophy & Roots","Hospitality","Mediterranean"]},{"k":"photo","p":"Aegean light, ancient ruins, and lively evening streets in Greece.","b":"Reserved for personal photographs from Greece.","t":["Personal Photography","Aegean","Archive Slot"]},{"k":"audio","p":"Spoken impressions from Athens and the coast.","b":"Reserved for voice reflections from Greece.","t":["Voice Memo Slot","Perspective"]}]},{"id":"japan","n":"Japan","reg":"asia","intro":"An extraordinary coexistence of hyper-modern precision and quiet centuries-old ritual—where attention to detail and consideration for others are elevated to an art form.","x":88.06,"y":31.76,"e":[{"k":"reflection","p":"What happens when a society treats even the smallest daily task as a craft.","b":"Experiencing Japan challenges almost every Western assumption about how a massive metropolis can feel peaceful, safe, and deeply considerate.","t":["Craft & Attention","Social Harmony","Contrast"]},{"k":"photo","p":"Neon alleys, quiet shrines, transit precision, and street scenes in Japan.","b":"Reserved for personal photographs from Japan.","t":["Personal Photography","East Asia","Archive Slot"]},{"k":"audio","p":"Audio notes on silence, respect, and sensory contrast.","b":"Reserved for voice memos recorded in Japan.","t":["Voice Memo Slot","Cultural Contrast"]}]},{"id":"thailand","n":"Thailand","reg":"asia","intro":"Kinetic night markets, ornate temples, tropical coastlines, and a social philosophy that meets life’s friction with warmth and grace.","x":77.43,"y":46.99,"e":[{"k":"reflection","p":"Sanuk, sabai, and the wisdom of not taking every moment too pesado.","b":"How Thai culture balances bustling street energy with spiritual calm, warmth, and an ability to let minor stresses roll off.","t":["Warmth & Calm","Street Culture","Southeast Asia"]},{"k":"photo","p":"Night markets, temples, and coastal horizons in Thailand.","b":"Reserved for personal photographs from Thailand.","t":["Personal Photography","Southeast Asia","Archive Slot"]},{"k":"audio","p":"Firsthand impressions on hospitality and sensory energy.","b":"Reserved for audio notes from Thailand.","t":["Voice Memo Slot","Travel Journal"]}]},{"id":"vietnam","n":"Vietnam","reg":"asia","intro":"A river of scooters, sidewalk coffee stools, relentless forward momentum, and some of the most vibrant street-level social life anywhere on the planet.","x":79.43,"y":46.41,"e":[{"k":"reflection","p":"How chaos on the surface reveals an intricate, self-organizing rhythm underneath.","b":"Crossing the street or sitting at a tiny plastic sidewalk table in Vietnam teaches you immediately about flow, adaptability, and collective momentum.","t":["Emergent Order","Street Coffee Culture","Momentum"]},{"k":"photo","p":"Sidewalk cafés, lantern streets, and landscapes in Vietnam.","b":"Reserved for personal photographs from Vietnam.","t":["Personal Photography","Vietnam","Archive Slot"]},{"k":"audio","p":"Spoken notes on energy, optimism, and human connection.","b":"Reserved for voice memos from Vietnam.","t":["Voice Memo Slot","Street Soundscape"]}]},{"id":"philippines","n":"Philippines","reg":"asia","intro":"An archipelago of thousands of islands, deep warmth, boundless hospitality, and an innate musicality and resilience woven into daily conversation.","x":83.43,"y":48.59,"e":[{"k":"reflection","p":"Bayanihan, warmth, and what genuine hospitality feels like.","b":"Observing how connection, communal spirit (bayanihan), and warmth define daily interactions across the islands—where strangers are treated like family from the first greeting.","t":["Hospitality & Family","Island Life","Southeast Asia"]},{"k":"photo","p":"Coastal horizons, island transit, and everyday warmth across the Philippines.","b":"Reserved for personal photographs and visual stories from the Philippines.","t":["Personal Photography","Archipelago","Archive Slot"]},{"k":"audio","p":"Spoken impressions on language, humor, and social warmth.","b":"Reserved for audio notes and reflections from time in the Philippines.","t":["Voice Memo Slot","Humor & Warmth"]}]}];
+  var PLACES = [{"id":"usa","n":"United States","reg":"northamerica","intro":"A continent-scale patchwork of cities, landscapes, and subcultures—where ambition, reinvention, and vastly different ways of living exist side by side.","x":20.43,"y":29.73,"e":[{"k":"reflection","p":"How scale and mobility shape the American idea of reinvention.","b":"Living and traveling across the US reveals how strongly geography and local culture shape everyday assumptions about work, community, and independence. Personal essays from here will be added as the archive is organized.","t":["Culture & Identity","Urban vs. Open Space","Reinvention"]},{"k":"photo","p":"Cities, highways, and everyday scenes across the States.","b":"Reserved for personal photographs capturing neighborhoods, coastlines, and candid moments from time spent across the US.","t":["Personal Photography","Street & Landscape","Archive Slot"]},{"k":"audio","p":"Spoken reflections on pace of life, conversation culture, and contrast.","b":"Reserved for recorded voice memos and conversational reflections comparing American social rhythms with life abroad.","t":["Voice Memo Slot","Social Rhythms","Perspective"]}]},{"id":"canada","n":"Canada","reg":"northamerica","intro":"Vast natural scale paired with multicultural cities and a distinct civic calm across provinces and languages.","x":18.29,"y":17.4,"e":[{"k":"reflection","p":"Politeness, pluralism, and how cities feel when cultures overlap.","b":"Reflections on how Canadian cities balance international diversity, public order, and relationship with nature. Full written entry incoming.","t":["Civic Culture","Multicultural Cities","North America"]},{"k":"photo","p":"Northern light, urban neighborhoods, and open landscapes.","b":"Reserved for personal photographs from Canada—being curated from my travel archive.","t":["Personal Photography","Architecture & Nature","Archive Slot"]},{"k":"audio","p":"Firsthand impressions recorded while exploring.","b":"Reserved for short audio notes on language, social warmth, and subtle cross-border differences.","t":["Voice Memo Slot","Cross-Border Notes"]}]},{"id":"mexico","n":"Mexico","reg":"northamerica","intro":"Deep history, extraordinary food, warm social fabric, and cities where street life, art, and family connection are woven into every hour of the day.","x":19.43,"y":40.97,"e":[{"k":"reflection","p":"What happens when public plazas and shared meals anchor daily life.","b":"Exploring how warmth, humor, and presence shape everyday human interactions in Mexico—and how that contrasts with more individualistic societies.","t":["Social Warmth","Public Life","Culture & Food"]},{"k":"photo","p":"Color, architecture, markets, and street scenes from Mexico.","b":"Reserved for personal photographs from time in Mexico—being selected and captioned for the journal.","t":["Personal Photography","Street Life","Archive Slot"]},{"k":"audio","p":"Language, hospitality, and the rhythm of Spanish conversation.","b":"Reserved for voice reflections on language, expression, and memorable encounters.","t":["Voice Memo Slot","Language & Connection"]}]},{"id":"ecuador","n":"Ecuador","reg":"southamerica","intro":"The Andes, Pacific coast, Amazon, and temperate highland cities in one compact country—a place of deep personal connection and perspective.","x":26.17,"y":59.1,"e":[{"k":"reflection","p":"Four worlds in one country: altitude, geography, and human pace.","b":"How moving between highland Andean cities and the coast changes the rhythm of daily life, community ties, and what people value most.","t":["Andean Perspective","Lived Experience","Community"]},{"k":"photo","p":"Highland valleys, historic streets, and everyday moments in Ecuador.","b":"Reserved for personal photographs and visual stories from Ecuador.","t":["Personal Photography","Andes & Coast","Archive Slot"]},{"k":"audio","p":"Personal stories, roots, and reflections on home and abroad.","b":"Reserved for spoken reflections on identity, family, and seeing the world from two hemispheres.","t":["Voice Memo Slot","Identity & Perspective"]}]},{"id":"spain","n":"Spain","reg":"europe","intro":"Walkable plazas, late dinners, expressive conversation, and a culture designed around actually being outside with other people.","x":47.51,"y":28.86,"e":[{"k":"reflection","p":"Sobremesa and the art of not rushing away from the table.","b":"How Spanish urban design and social customs turn everyday meals and evening walks into genuine community—and what that teaches us about time.","t":["Sobremesa","Walkable Cities","Social Architecture"]},{"k":"photo","p":"Plazas, architecture, and golden-hour streets in Spain.","b":"Reserved for personal photographs from Spain—being organized for the visual archive.","t":["Personal Photography","Iberia","Archive Slot"]},{"k":"audio","p":"Notes on rhythm, directness, and living in the present.","b":"Reserved for audio field notes recorded from time spent in Spain.","t":["Voice Memo Slot","Daily Rhythm"]}]},{"id":"portugal","n":"Portugal","reg":"europe","intro":"Tiled facades, Atlantic light, steep hills, and a reflective, unhurried coastal sensibility.","x":46.2,"y":29.3,"e":[{"k":"reflection","p":"Atlantic stillness and the emotional texture of old neighborhoods.","b":"Exploring why certain coastal places invite slower thinking, long walks, and quiet conversation.","t":["Coastal Pace","Memory & Place","Iberia"]},{"k":"photo","p":"Azulejos, viewpoints, and Atlantic light across Portugal.","b":"Reserved for personal photographs from Portugal.","t":["Personal Photography","Atlantic Coast","Archive Slot"]},{"k":"audio","p":"Spoken impressions on atmosphere and tempo.","b":"Reserved for voice reflections from Portugal.","t":["Voice Memo Slot","Atmosphere"]}]},{"id":"france","n":"France","reg":"europe","intro":"Where café debate, aesthetics, regional pride, and a fierce protection of everyday quality of life shape the public square.","x":49.26,"y":24.08,"e":[{"k":"reflection","p":"Why treating conversation and aesthetics seriously changes daily life.","b":"Observations on how French culture approaches disagreement, ideas, food, and the boundary between work and life.","t":["Intellectual Culture","Aesthetics","Public Space"]},{"k":"photo","p":"Boulevards, cafés, and coastal corners of France.","b":"Reserved for personal travel photography from France.","t":["Personal Photography","Western Europe","Archive Slot"]},{"k":"audio","p":"Notes on conversation as a cultural sport.","b":"Reserved for spoken field notes from France.","t":["Voice Memo Slot","Dialogue"]}]},{"id":"monaco","n":"Monaco","reg":"europe","intro":"A vertical Mediterranean microstate carved into the cliffs of the Riviera—a study in density, spectacle, and contrast.","x":50.69,"y":26.29,"e":[{"k":"reflection","p":"What a two-square-kilometer world on the Mediterranean reveals about status and space.","b":"Observing the surreal architecture, harbor geometry, and human theater of one of the smallest and most concentrated places on Earth.","t":["Microstate","Mediterranean","Observation"]},{"k":"photo","p":"Cliffside roads, harbor views, and Riviera geometry.","b":"Reserved for personal photographs from Monaco.","t":["Personal Photography","Riviera","Archive Slot"]},{"k":"audio","p":"Firsthand impressions from the Côte d’Azur.","b":"Reserved for short audio notes on Monaco.","t":["Voice Memo Slot","Field Impression"]}]},{"id":"italy","n":"Italy","reg":"europe","intro":"Layered history in every stone, expressive human warmth, and an instinctive devotion to beauty, gesture, and the shared table.","x":52.17,"y":27.12,"e":[{"k":"reflection","p":"Living inside history without treating it like a museum.","b":"How Italian towns and cities blend ancient architecture with loud, vibrant, modern human connection—and how beauty shapes mood.","t":["History & Beauty","Human Expression","Piazza Life"]},{"k":"photo","p":"Piazzas, architecture, and everyday moments in Italy.","b":"Reserved for personal photographs from Italy.","t":["Personal Photography","Southern Europe","Archive Slot"]},{"k":"audio","p":"Notes on gesture, voice, and la passeggiata.","b":"Reserved for audio reflections from Italy.","t":["Voice Memo Slot","Culture & Ritual"]}]},{"id":"germany","n":"Germany","reg":"europe","intro":"Precision, deep philosophical and historical consciousness, and cities that balance industrial strength with countercultural creativity.","x":51.54,"y":20.96,"e":[{"k":"reflection","p":"Structure, directness, and the freedom that comes from clear rules.","b":"Exploring how German directness in communication and high-trust public systems create a distinct kind of social trust.","t":["Communication Style","Social Trust","Central Europe"]},{"k":"photo","p":"Architecture, transit, and neighborhood character in Germany.","b":"Reserved for personal photographs from Germany.","t":["Personal Photography","Urban Form","Archive Slot"]},{"k":"audio","p":"Reflections on directness vs. small talk across cultures.","b":"Reserved for spoken observations from Germany.","t":["Voice Memo Slot","Cross-Cultural"]}]},{"id":"netherlands","n":"Netherlands","reg":"europe","intro":"Human-scale canals, bicycles outnumbering cars, pragmatic openness, and some of the most thoughtfully designed urban space in the world.","x":50.09,"y":20.16,"e":[{"k":"reflection","p":"How designing cities for bicycles and pedestrians changes how people interact.","b":"When streets aren’t dominated by heavy traffic, the entire soundscape and psychological feel of a city shifts.","t":["Human-Scale Design","Pragmatism","Urban Psychology"]},{"k":"photo","p":"Canals, brick gables, and cycling streets in the Netherlands.","b":"Reserved for personal photographs from the Netherlands.","t":["Personal Photography","Canals & Streets","Archive Slot"]},{"k":"audio","p":"Spoken notes on Dutch openness and international life.","b":"Reserved for voice memos from the Netherlands.","t":["Voice Memo Slot","Urban Life"]}]},{"id":"uk","n":"United Kingdom","reg":"europe","intro":"Global crossroads, dry wit, literary history, and neighborhoods where centuries of tradition meet every corner of the modern world.","x":48,"y":18.85,"e":[{"k":"reflection","p":"Humor, understatement, and the layered codes of British conversation.","b":"Observing how irony, pub culture, and unspoken social rules operate in one of the world’s most international crossroads.","t":["Language & Wit","Global Crossroads","Tradition & Modernity"]},{"k":"photo","p":"Streets, parks, and historic corners across the UK.","b":"Reserved for personal photographs from the United Kingdom.","t":["Personal Photography","United Kingdom","Archive Slot"]},{"k":"audio","p":"Reflections on English across accents, classes, and cultures.","b":"Reserved for audio notes from the UK.","t":["Voice Memo Slot","Communication"]}]},{"id":"greece","n":"Greece","reg":"europe","intro":"Ancient philosophical roots, sunlit coastlines, and a culture of hospitality where strangers are still welcomed into long conversations.","x":54.86,"y":29.59,"e":[{"k":"reflection","p":"Walking where the oldest questions about human nature were first argued.","b":"Reflections on philoxenia (hospitality), Mediterranean rhythm, and the continuity between ancient inquiry and everyday Greek life.","t":["Philosophy & Roots","Hospitality","Mediterranean"]},{"k":"photo","p":"Aegean light, ancient ruins, and lively evening streets in Greece.","b":"Reserved for personal photographs from Greece.","t":["Personal Photography","Aegean","Archive Slot"]},{"k":"audio","p":"Spoken impressions from Athens and the coast.","b":"Reserved for voice reflections from Greece.","t":["Voice Memo Slot","Perspective"]}]},{"id":"japan","n":"Japan","reg":"eastasia","intro":"An extraordinary coexistence of hyper-modern precision and quiet centuries-old ritual—where attention to detail and consideration for others are elevated to an art form.","x":88.06,"y":31.76,"e":[{"k":"reflection","p":"What happens when a society treats even the smallest daily task as a craft.","b":"Experiencing Japan challenges almost every Western assumption about how a massive metropolis can feel peaceful, safe, and deeply considerate.","t":["Craft & Attention","Social Harmony","Contrast"]},{"k":"photo","p":"Neon alleys, quiet shrines, transit precision, and street scenes in Japan.","b":"Reserved for personal photographs from Japan.","t":["Personal Photography","East Asia","Archive Slot"]},{"k":"audio","p":"Audio notes on silence, respect, and sensory contrast.","b":"Reserved for voice memos recorded in Japan.","t":["Voice Memo Slot","Cultural Contrast"]}]},{"id":"thailand","n":"Thailand","reg":"southeastasia","intro":"Kinetic night markets, ornate temples, tropical coastlines, and a social philosophy that meets life’s friction with warmth and grace.","x":77.43,"y":46.99,"e":[{"k":"reflection","p":"Sanuk, sabai, and the wisdom of not taking every moment too pesado.","b":"How Thai culture balances bustling street energy with spiritual calm, warmth, and an ability to let minor stresses roll off.","t":["Warmth & Calm","Street Culture","Southeast Asia"]},{"k":"photo","p":"Night markets, temples, and coastal horizons in Thailand.","b":"Reserved for personal photographs from Thailand.","t":["Personal Photography","Southeast Asia","Archive Slot"]},{"k":"audio","p":"Firsthand impressions on hospitality and sensory energy.","b":"Reserved for audio notes from Thailand.","t":["Voice Memo Slot","Travel Journal"]}]},{"id":"vietnam","n":"Vietnam","reg":"southeastasia","intro":"A river of scooters, sidewalk coffee stools, relentless forward momentum, and some of the most vibrant street-level social life anywhere on the planet.","x":79.43,"y":46.41,"e":[{"k":"reflection","p":"How chaos on the surface reveals an intricate, self-organizing rhythm underneath.","b":"Crossing the street or sitting at a tiny plastic sidewalk table in Vietnam teaches you immediately about flow, adaptability, and collective momentum.","t":["Emergent Order","Street Coffee Culture","Momentum"]},{"k":"photo","p":"Sidewalk cafés, lantern streets, and landscapes in Vietnam.","b":"Reserved for personal photographs from Vietnam.","t":["Personal Photography","Vietnam","Archive Slot"]},{"k":"audio","p":"Spoken notes on energy, optimism, and human connection.","b":"Reserved for voice memos from Vietnam.","t":["Voice Memo Slot","Street Soundscape"]}]},{"id":"philippines","n":"Philippines","reg":"southeastasia","intro":"An archipelago of thousands of islands, deep warmth, boundless hospitality, and an innate musicality and resilience woven into daily conversation.","x":83.43,"y":48.59,"e":[{"k":"reflection","p":"Bayanihan, warmth, and what genuine hospitality feels like.","b":"Observing how connection, communal spirit (bayanihan), and warmth define daily interactions across the islands—where strangers are treated like family from the first greeting.","t":["Hospitality & Family","Island Life","Southeast Asia"]},{"k":"photo","p":"Coastal horizons, island transit, and everyday warmth across the Philippines.","b":"Reserved for personal photographs and visual stories from the Philippines.","t":["Personal Photography","Archipelago","Archive Slot"]},{"k":"audio","p":"Spoken impressions on language, humor, and social warmth.","b":"Reserved for audio notes and reflections from time in the Philippines.","t":["Voice Memo Slot","Humor & Warmth"]}]}].map(function (p) { p.status = 'explored'; return p; }).concat([
+    // Central America & Caribbean (6)
+    { id: 'costarica', n: 'Costa Rica', reg: 'centralamerica', status: 'horizon', intro: 'Cloud forests, volcanic ridges, biodiversity at full volume, and pura vida lived as a daily cultural philosophy.', why: 'Drawn to how ecological stewardship, slower daily rhythms, and close proximity to wild nature reshape how people measure a good life.', tags: ['Pura Vida', 'Cloud Forests', 'Ecology & Pace'] },
+    { id: 'guatemala', n: 'Guatemala', reg: 'centralamerica', status: 'horizon', intro: 'Volcanic highlands, Lake Atitlán, Antigua’s cobblestone courtyards, and living Maya heritage woven into modern daily life.', why: 'Curious to experience ancient Mesoamerican continuity alongside highland artistry, textiles, and dramatic volcanic geography.', tags: ['Highland Culture', 'History', 'Lake Atitlán'] },
+    { id: 'panama', n: 'Panama', reg: 'centralamerica', status: 'horizon', intro: 'The narrow land bridge linking two oceans and two continents—an engineering marvel surrounded by tropical archipelagos.', why: 'Fascinated by crossroads cities where global maritime trade, tropical wilderness, and layered Latin American history collide.', tags: ['Crossroads', 'Maritime History', 'San Blas'] },
+    { id: 'cuba', n: 'Cuba', reg: 'centralamerica', status: 'horizon', intro: 'Sun-faded colonial architecture, street-corner jazz and son, literary history, and a culture shaped by resilience and improvisation.', why: 'Want to walk Old Havana’s plazas, listen to live music spilling onto the street, and understand a society shaped by extraordinary historical contrast.', tags: ['Music & Literature', 'Architecture', 'History'] },
+    { id: 'dominicanrepublic', n: 'Dominican Republic', reg: 'centralamerica', status: 'horizon', intro: 'Caribbean warmth, merengue and bachata rhythms, the oldest European streets in the Americas, and lush mountain-to-coast landscapes.', why: 'Drawn to the energy of Santo Domingo’s Zona Colonial, Caribbean storytelling, and genuine communal hospitality.', tags: ['Caribbean Culture', 'History', 'Rhythm & Warmth'] },
+    { id: 'puertorico', n: 'Puerto Rico', reg: 'centralamerica', status: 'horizon', intro: 'Pastel fortifications in Old San Juan, rainforest trails in El Yunque, and a vibrant cultural identity bridging Latin America and the US.', why: 'Interested in how island identity, Spanish-Caribbean heritage, art, and music thrive at a unique cultural intersection.', tags: ['Old San Juan', 'Island Identity', 'Arts & Music'] },
+    // South America (6 horizon + Ecuador explored)
+    { id: 'peru', n: 'Peru', reg: 'southamerica', status: 'horizon', intro: 'Andean cosmology, Inca stonework in the Sacred Valley, Pacific coastal gastronomy, and Amazonian depth.', why: 'High on my list for the philosophy of ancient Andean civilizations, world-class culinary craft in Lima, and walking high-altitude history in Cusco.', tags: ['Andean History', 'Architecture', 'Gastronomy'] },
+    { id: 'colombia', n: 'Colombia', reg: 'southamerica', status: 'horizon', intro: 'Coffee-axis mountains, literary magic realism, vibrant creative cities, and some of the warmest social energy in the hemisphere.', why: 'Want to explore Medellín’s urban reinvention, Bogotá’s intellectual café culture, and Cartagena’s coastal history.', tags: ['Literature', 'Urban Reinvention', 'Coffee & Culture'] },
+    { id: 'brazil', n: 'Brazil', reg: 'southamerica', status: 'horizon', intro: 'Continental scale, modernist architecture, bossa nova, joyful street culture, and a deep philosophical embrace of beauty and movement.', why: 'Drawn to Rio’s dramatic landscape, São Paulo’s creative pulse, and how Brazilian culture blends music, warmth, and aesthetic boldness.', tags: ['Music & Joy', 'Architecture', 'Scale & Nature'] },
+    { id: 'argentina', n: 'Argentina', reg: 'southamerica', status: 'horizon', intro: 'Late-night bookstore cafés in Buenos Aires, Borges’ literary ghost, European-South American fusion, and Patagonian wilderness.', why: 'A dream destination for philosophical café conversations, historic libraries, tango culture, and the vast silence of Patagonia.', tags: ['Bookshops & Cafés', 'Literature', 'Patagonia'] },
+    { id: 'chile', n: 'Chile', reg: 'southamerica', status: 'horizon', intro: 'From the clearest stargazing skies on Earth in the Atacama Desert to Valparaíso’s hillside art and southern fjords.', why: 'Pulled by the astronomical observatories of the Atacama, Neruda’s coastal poetry, and extreme geographic contrast along a single coastline.', tags: ['Astronomy & Skies', 'Poetry', 'Extreme Landscapes'] },
+    { id: 'uruguay', n: 'Uruguay', reg: 'southamerica', status: 'horizon', intro: 'Unhurried coastal promenades, mate shared at sunset along the Rambla, quiet intellectual calm, and human-scale living.', why: 'Intrigued by Uruguay’s understated civic trust, slow coastal pace, and reputation as one of the most reflective corners of South America.', tags: ['Slow Living', 'Coastal Culture', 'Civic Calm'] },
+    // Europe (6 horizon + 9 explored)
+    { id: 'hungary', n: 'Hungary', reg: 'europe', status: 'horizon', intro: 'Danube bridges, thermal bathhouses, grand fin-de-siècle coffeehouses, and a rich Central European intellectual lineage.', why: 'Want to experience Budapest’s historic café culture, architectural grandeur, and Central European history where East meets West.', tags: ['Café Culture', 'Thermal Baths', 'Central Europe'] },
+    { id: 'poland', n: 'Poland', reg: 'europe', status: 'horizon', intro: 'Rebuilt historic squares, deep literary and scientific history, resilient cities, and a rapidly evolving modern cultural energy.', why: 'Curious to walk Kraków’s medieval heart, Warsaw’s stories of reinvention, and Poland’s contributions to philosophy, music, and science.', tags: ['History & Resilience', 'Kraków & Warsaw', 'Literature'] },
+    { id: 'ireland', n: 'Ireland', reg: 'europe', status: 'horizon', intro: 'Atlantic cliffs, literary pubs, oral storytelling traditions, and a culture where wit, warmth, and poetry live in everyday speech.', why: 'Drawn to Dublin’s literary heritage, coastal drives along the Wild Atlantic Way, and the art of unhurried pub conversation.', tags: ['Storytelling', 'Literature', 'Atlantic Coast'] },
+    { id: 'sweden', n: 'Sweden', reg: 'europe', status: 'horizon', intro: 'Archipelago cities, Nordic design restraint, fika rituals, and a society shaped by long winters and luminous summers.', why: 'Interested in Scandinavian aesthetics, social trust, fika as daily mindfulness, and Stockholm’s island urbanism.', tags: ['Nordic Design', 'Fika Ritual', 'Social Trust'] },
+    { id: 'croatia', n: 'Croatia', reg: 'europe', status: 'horizon', intro: 'Limestone walled towns, Adriatic islands, Roman palaces woven into daily life, and crystal Mediterranean horizons.', why: 'Excited to trace ancient maritime history along the Dalmatian coast and experience Adriatic village life.', tags: ['Adriatic Coast', 'Ancient Stone', 'Maritime History'] },
+    { id: 'turkey', n: 'Turkey', reg: 'europe', status: 'horizon', intro: 'Where Europe and Asia meet across the Bosphorus—layered empires, domes, bazaars, Anatolian landscapes, and millennia of philosophical exchange.', why: 'Istanbul is one of humanity’s ultimate crossroads—want to study its living architectural layers, tea culture, and bridge between civilizations.', tags: ['Crossroads of Empires', 'Istanbul', 'Architecture & History'] },
+    // Africa (5 horizon)
+    { id: 'morocco', n: 'Morocco', reg: 'africa', status: 'horizon', intro: 'Intricate geometric zellige tilework, labyrinthine medinas, Atlas mountain passes, and the quiet vastness of the Sahara.', why: 'Drawn to Islamic geometric art, ancient libraries in Fes, Moroccan hospitality, and the sensory richness of North African craft.', tags: ['Sacred Geometry', 'Craft & Architecture', 'Sahara'] },
+    { id: 'algeria', n: 'Algeria', reg: 'africa', status: 'horizon', intro: 'Mediterranean whitewashed cliffs in Algiers, Roman ruins at Timgad, and monumental Saharan rock art in Tassili n’Ajjer.', why: 'Deeply curious about one of the Mediterranean’s most storied yet less-traveled landscapes—bridging Roman antiquity, Berber roots, and desert stillness.', tags: ['Antiquity', 'Mediterranean & Sahara', 'Discovery'] },
+    { id: 'egypt', n: 'Egypt', reg: 'africa', status: 'horizon', intro: 'Five thousand years of monumental stonework, the Nile’s enduring artery, and the cradle of ancient astronomy, writing, and philosophy.', why: 'Standing beside Giza, Karnak, and Alexandria’s legacy is a pilgrimage for anyone fascinated by human civilization and deep time.', tags: ['Deep Time', 'Ancient History', 'The Nile'] },
+    { id: 'namibia', n: 'Namibia', reg: 'africa', status: 'horizon', intro: 'Towering terracotta dunes meeting the Atlantic Ocean, stark desert silence, and some of the darkest star-filled skies on the planet.', why: 'Pulled by the surreal geometry of Sossusvlei, solitude at continental scale, and pure astronomical night skies.', tags: ['Desert Geometry', 'Dark Skies', 'Solitude'] },
+    { id: 'southafrica', n: 'South Africa', reg: 'africa', status: 'horizon', intro: 'Dramatic Cape peninsulas, botanical kingdoms, complex modern history, wildlife ecosystems, and vibrant contemporary art and food.', why: 'Want to experience Cape Town’s coastal mountains, learn firsthand from South Africa’s history, and explore its extraordinary biodiversity.', tags: ['Cape Peninsula', 'History & Culture', 'Biodiversity'] },
+    // East Asia (3 horizon + Japan explored)
+    { id: 'china', n: 'China', reg: 'eastasia', status: 'horizon', intro: 'Millennia of philosophy, classical gardens, monumental geography, and futuristic megacities reshaping the 21st century.', why: 'Eager to experience both ancient Daoist and Confucian heritage and the sheer velocity of modern Chinese urban and technological life.', tags: ['Philosophy & History', 'Scale', 'Future Cities'] },
+    { id: 'southkorea', n: 'South Korea', reg: 'eastasia', status: 'horizon', intro: 'Centuries-old hanok courtyards tucked beside hyper-modern design districts, late-night café culture, and relentless creative energy.', why: 'Fascinated by Seoul’s blend of craft, typography, café culture, cinema, and cutting-edge digital life.', tags: ['Design & Cinema', 'Café Culture', 'Tradition & Future'] },
+    { id: 'taiwan', n: 'Taiwan', reg: 'eastasia', status: 'horizon', intro: 'Misty mountain tea villages, vibrant night markets, warm civic kindness, and a dense island where nature meets high-tech precision.', why: 'Drawn to Taipei’s bookstores and tea houses, coastal mountain railways, and Taiwan’s remarkable human warmth.', tags: ['Tea & Bookshops', 'Night Markets', 'Island Warmth'] },
+    // Southeast Asia (5 horizon + Thailand, Vietnam, Philippines explored)
+    { id: 'cambodia', n: 'Cambodia', reg: 'southeastasia', status: 'horizon', intro: 'Angkor’s jungle-embraced stone temples, Mekong river life, and a deeply moving cultural resilience.', why: 'Watching sunrise over Angkor Wat and studying Khmer cosmological architecture is a lifelong exploration goal.', tags: ['Angkor Architecture', 'History', 'Mekong'] },
+    { id: 'laos', n: 'Laos', reg: 'southeastasia', status: 'horizon', intro: 'Misty karst mountains, golden temple roofs in Luang Prabang, quiet river journeys, and an unhurried contemplative rhythm.', why: 'Looking for the slower, quieter pulse of Southeast Asia—river mornings, monastic stillness, and mountain landscapes.', tags: ['Stillness', 'Luang Prabang', 'River Pace'] },
+    { id: 'malaysia', n: 'Malaysia', reg: 'southeastasia', status: 'horizon', intro: 'A rich tapestry of Malay, Chinese, and Indian cultures—heritage shophouses in Penang, ancient rainforests, and legendary street food.', why: 'Fascinated by how multi-cultural coexistence shapes language, architecture, and cuisine across Penang, Malacca, and Kuala Lumpur.', tags: ['Cultural Crossroads', 'Heritage Towns', 'Cuisine'] },
+    { id: 'singapore', n: 'Singapore', reg: 'southeastasia', status: 'horizon', intro: 'A futuristic garden city-state where biophilic architecture, hawker traditions, and global ambition coexist in miniature perfection.', why: 'Want to study Singapore as a living experiment in urban design, greenery integrated into skylines, and multicultural civic life.', tags: ['Biophilic Urbanism', 'City-State', 'Future Design'] },
+    { id: 'indonesia', n: 'Indonesia', reg: 'southeastasia', status: 'horizon', intro: 'Over seventeen thousand islands of volcanic peaks, ancient temples like Borobudur, artisanal craft, and rich spiritual traditions.', why: 'Drawn to Java’s ancient monuments, Bali’s living artistic rituals, and the sheer cultural diversity of the archipelago.', tags: ['Archipelago', 'Art & Ritual', 'Temples & Volcanoes'] }
+  ]);
 
   var REGION_INFO = {
-    northamerica: { label: 'North America', eyebrow: 'North America · 2 countries', name: 'Scale, reinvention, and continental horizons.', note: 'Across the United States and Canada, vast geography meets hyper-diverse cities—offering a lens into how mobility, ambition, and pluralism shape modern life.', themes: 'Urban identity vs. open space · Work and ambition · Multicultural cities · Cross-border perspectives', c: [22, 28], s: 2.4, bg: '#E1F5EA', border: '#BFE3CF', dot: '#167451' },
-    latam: { label: 'Latin America', eyebrow: 'Latin America · 2 countries', name: 'Warmth, presence, and life lived in community.', note: 'From Mexico to the Andes and coast of Ecuador, daily life is anchored by family, plazas, shared meals, and an unmistakable human warmth.', themes: 'Public plazas & community · Language & humor · Andean & coastal rhythms · Two-hemisphere identity', c: [23, 50], s: 2.2, bg: '#FBE7CC', border: '#EFCB97', dot: '#E8B45B' },
-    europe: { label: 'Europe', eyebrow: 'Europe · 9 countries', name: 'Layered history, walkable cities, and distinct ways of living.', note: 'Crossing borders in Europe reveals how differently neighboring societies organize work, leisure, conversation, architecture, and the public square.', themes: 'Walkable urban design · Sobremesa & café debate · Historical continuity · Communication codes', c: [50.5, 24.5], s: 4.0, bg: '#E1F5EA', border: '#BFE3CF', dot: '#167451' },
-    asia: { label: 'Asia', eyebrow: 'East & Southeast Asia · 4 countries', name: 'Precision, momentum, and philosophies that reframe the everyday.', note: 'Exploring Japan, Thailand, Vietnam, and the Philippines challenges familiar Western assumptions—from quiet craft and consideration to kinetic street life, island warmth, and emergent order.', themes: 'Craft & mindfulness · Street-level vibrancy · Island hospitality & warmth · Sensory contrast', c: [82.5, 40], s: 3.0, bg: '#F1DDE1', border: '#DDBAC1', dot: '#773B42' }
+    northamerica: { label: 'North America', eyebrow: 'North America · 3 explored', name: 'Scale, reinvention, and shared continental roots.', note: 'Across the United States, Canada, and Mexico—vast geography meets warm plazas, pluralism, and vastly different rhythms of modern life.', themes: 'Mobility & reinvention · Public plazas & warmth · Multicultural cities · Cross-border perspectives', c: [20, 32], s: 2.15, bg: '#E1F5EA', border: '#BFE3CF', dot: '#167451' },
+    centralamerica: { label: 'Central America & Caribbean', eyebrow: 'Central America & Caribbean · 6 on the horizon', name: 'Volcanic highlands, island rhythms, and crossroads of the Americas.', note: 'From Costa Rica’s cloud forests and Guatemala’s living heritage to Old Havana, Panama, and Caribbean shores—six places high on my upcoming map.', themes: 'Cloud forests & pura vida · Colonial plazas · Maritime crossroads · Music & storytelling', c: [24, 46], s: 3.5, bg: '#F7EFE0', border: '#DFC99B', dot: '#B59252' },
+    southamerica: { label: 'South America', eyebrow: 'South America · 1 explored · 6 on the horizon', name: 'Andean heights, literary cafés, and deep southern horizons.', note: 'Rooted in personal ties to Ecuador, with Peru, Colombia, Brazil, Argentina, Chile, and Uruguay calling next—from Inca stonework to Patagonian skies.', themes: 'Andean cosmology · Literary cafés · Architecture & music · Star-filled southern skies', c: [31, 69], s: 2.1, bg: '#F7EFE0', border: '#DFC99B', dot: '#B59252' },
+    europe: { label: 'Europe', eyebrow: 'Europe · 9 explored · 6 on the horizon', name: 'Layered history, walkable plazas, and crossroads of empires.', note: 'Nine countries explored across Western and Southern Europe—now expanding north and east toward Ireland, Sweden, Poland, Hungary, Croatia, and Istanbul’s bridge.', themes: 'Walkable design & sobremesa · Café debate · Literary heritage · Where East meets West', c: [52, 24], s: 3.35, bg: '#E1F5EA', border: '#BFE3CF', dot: '#167451' },
+    africa: { label: 'Africa', eyebrow: 'Africa · 5 on the horizon', name: 'Sacred geometry, ancient antiquity, and monumental landscapes.', note: 'Morocco, Algeria, Egypt, Namibia, and South Africa—tracing five millennia of human civilization, desert silence, and coastal biodiversity.', themes: 'Deep time & antiquity · Geometric craft · Desert dark skies · Coastal ecosystems', c: [54, 52], s: 2.05, bg: '#F7EFE0', border: '#DFC99B', dot: '#B59252' },
+    eastasia: { label: 'East Asia', eyebrow: 'East Asia · 1 explored · 3 on the horizon', name: 'Centuries of philosophy meeting the velocity of the future.', note: 'Inspired by Japan’s craft and quiet precision—with China, South Korea, and Taiwan next to explore ancient philosophy, design, tea houses, and future cities.', themes: 'Craft & contemplation · Classical philosophy · Design & cinema · Hyper-modern cities', c: [82, 32], s: 2.85, bg: '#F1DDE1', border: '#DDBAC1', dot: '#773B42' },
+    southeastasia: { label: 'Southeast Asia', eyebrow: 'Southeast Asia · 3 explored · 5 on the horizon', name: 'Archipelagos, river stillness, and emergent street-level life.', note: 'Building on firsthand time in Thailand, Vietnam, and the Philippines—with Angkor, Laos, Penang, Singapore, and Indonesia on the horizon.', themes: 'Emergent street rhythm · Island hospitality · Ancient temples · Biophilic urbanism', c: [81, 51], s: 3.05, bg: '#E1F5EA', border: '#BFE3CF', dot: '#167451' }
   };
 
   var KIND = {
@@ -77,6 +118,7 @@
     lens: 'mind',
     media: 'writing',
     region: 'all',
+    regionMenuOpen: false,
     country: null,
     entry: 0,
     postcard: null
@@ -265,37 +307,34 @@
 
   // 4. Section 03: Travel Atlas (Natural Earth 1 · 1:50m Realistic Geography + Rounded Globe)
   var monacoBtn = null;
+  var singaporeBtn = null;
   var hoveredRegion = null;
   var hoveredCountry = null;
 
   var ATLAS_NAME_MAP = {
-    'United States of America': 'usa',
-    'United States': 'usa',
-    'Canada': 'canada',
-    'Mexico': 'mexico',
-    'Ecuador': 'ecuador',
-    'Spain': 'spain',
-    'Portugal': 'portugal',
-    'France': 'france',
-    'Monaco': 'monaco',
-    'Italy': 'italy',
-    'Germany': 'germany',
-    'Netherlands': 'netherlands',
-    'United Kingdom': 'uk',
-    'Greece': 'greece',
-    'Japan': 'japan',
-    'Thailand': 'thailand',
-    'Vietnam': 'vietnam',
-    'Viet Nam': 'vietnam',
-    'Philippines': 'philippines'
+    'United States of America': 'usa', 'United States': 'usa', 'Canada': 'canada', 'Mexico': 'mexico',
+    'Costa Rica': 'costarica', 'Guatemala': 'guatemala', 'Panama': 'panama', 'Cuba': 'cuba',
+    'Dominican Rep.': 'dominicanrepublic', 'Dominican Republic': 'dominicanrepublic', 'Puerto Rico': 'puertorico',
+    'Ecuador': 'ecuador', 'Peru': 'peru', 'Colombia': 'colombia', 'Brazil': 'brazil',
+    'Argentina': 'argentina', 'Chile': 'chile', 'Uruguay': 'uruguay',
+    'Spain': 'spain', 'Portugal': 'portugal', 'France': 'france', 'Monaco': 'monaco',
+    'Italy': 'italy', 'Germany': 'germany', 'Netherlands': 'netherlands', 'United Kingdom': 'uk', 'Greece': 'greece',
+    'Hungary': 'hungary', 'Poland': 'poland', 'Ireland': 'ireland', 'Sweden': 'sweden', 'Croatia': 'croatia', 'Turkey': 'turkey', 'Türkiye': 'turkey',
+    'Morocco': 'morocco', 'Algeria': 'algeria', 'Egypt': 'egypt', 'Namibia': 'namibia', 'South Africa': 'southafrica',
+    'Japan': 'japan', 'China': 'china', 'South Korea': 'southkorea', 'Taiwan': 'taiwan',
+    'Thailand': 'thailand', 'Vietnam': 'vietnam', 'Viet Nam': 'vietnam', 'Philippines': 'philippines',
+    'Cambodia': 'cambodia', 'Laos': 'laos', 'Malaysia': 'malaysia', 'Singapore': 'singapore', 'Indonesia': 'indonesia'
   };
 
   var ATLAS_ISO_MAP = {
-    '840': 'usa', '124': 'canada', '484': 'mexico', '218': 'ecuador',
-    '724': 'spain', '620': 'portugal', '250': 'france', '492': 'monaco',
-    '380': 'italy', '276': 'germany', '528': 'netherlands', '826': 'uk',
-    '300': 'greece', '392': 'japan', '764': 'thailand', '704': 'vietnam',
-    '608': 'philippines'
+    '840': 'usa', '124': 'canada', '484': 'mexico',
+    '188': 'costarica', '320': 'guatemala', '591': 'panama', '192': 'cuba', '214': 'dominicanrepublic', '630': 'puertorico',
+    '218': 'ecuador', '604': 'peru', '170': 'colombia', '076': 'brazil', '76': 'brazil', '032': 'argentina', '32': 'argentina', '152': 'chile', '858': 'uruguay',
+    '724': 'spain', '620': 'portugal', '250': 'france', '492': 'monaco', '380': 'italy', '276': 'germany', '528': 'netherlands', '826': 'uk', '300': 'greece',
+    '348': 'hungary', '616': 'poland', '372': 'ireland', '752': 'sweden', '191': 'croatia', '792': 'turkey',
+    '504': 'morocco', '012': 'algeria', '12': 'algeria', '818': 'egypt', '516': 'namibia', '710': 'southafrica',
+    '392': 'japan', '156': 'china', '410': 'southkorea', '158': 'taiwan',
+    '764': 'thailand', '704': 'vietnam', '608': 'philippines', '116': 'cambodia', '418': 'laos', '458': 'malaysia', '702': 'singapore', '360': 'indonesia'
   };
 
   function filterTerritoryGeometry(key, f) {
@@ -342,9 +381,27 @@
       btn.setAttribute('data-country-id', 'monaco');
       btn.setAttribute('data-region', 'europe');
       btn.style.cssText = 'position: absolute; left: 52.1%; top: 24.4%; width: 22px; height: 22px; margin: -11px 0 0 -11px; padding: 0; border: 0; background: transparent; cursor: pointer; transform: scale(1.5); z-index: 3';
-      btn.innerHTML = '<span class="pin-dot" style="position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; transform: translate(-50%, -50%); border-radius: 50%; background: #3FAE80; border: 1.5px solid #163D30; box-shadow: 0 2px 6px rgba(16, 40, 32, 0.35)"></span>';
+      btn.innerHTML = '<span class="pin-dot" style="position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; transform: translate(-50%, -50%); border-radius: 50%; background: #2E9C6F; border: 1.5px solid #143D2E; box-shadow: 0 2px 6px rgba(16, 40, 32, 0.35)"></span>';
       monacoBtn = btn;
       pinsWrap.appendChild(btn);
+    }
+
+    // Add a muted antique-gold dot for Singapore (tiny island city-state)
+    var sg = PLACES.find(function (p) { return p.id === 'singapore'; });
+    if (sg) {
+      var sbtn = document.createElement('button');
+      sbtn.type = 'button';
+      sbtn.id = 'singaporePin';
+      sbtn.className = 'monaco-pin';
+      sbtn.setAttribute('aria-label', 'Singapore (On the Horizon)');
+      sbtn.setAttribute('title', 'Singapore · On the Horizon');
+      sbtn.setAttribute('data-country-id', 'singapore');
+      sbtn.setAttribute('data-region', 'southeastasia');
+      sbtn.setAttribute('data-status', 'horizon');
+      sbtn.style.cssText = 'position: absolute; left: 79%; top: 53%; width: 22px; height: 22px; margin: -11px 0 0 -11px; padding: 0; border: 0; background: transparent; cursor: pointer; transform: scale(1.5); z-index: 3';
+      sbtn.innerHTML = '<span class="pin-dot" style="position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; transform: translate(-50%, -50%); border-radius: 50%; background: #DFC898; border: 1.5px solid #8E7442; box-shadow: 0 2px 6px rgba(110, 74, 11, 0.3)"></span>';
+      singaporeBtn = sbtn;
+      pinsWrap.appendChild(sbtn);
     }
 
     // Build Natural Earth 1 globe + 1:50m realistic country geometry
@@ -362,12 +419,15 @@
       var projection = window.d3.geoNaturalEarth1().fitExtent([[12, 10], [988, 510]], { type: 'Sphere' });
       var pathGen = window.d3.geoPath(projection);
 
-      // Compute exact Natural Earth projected centers (%) for region zoom cameras
+      // Compute exact Natural Earth projected centers (%) for all 7 region zoom cameras
       var regLonLat = {
-        northamerica: { ll: [-100, 50], s: 2.35 },
-        latam: { ll: [-90, 12], s: 2.25 },
-        europe: { ll: [8, 47.5], s: 4.1 },
-        asia: { ll: [119, 22], s: 2.95 }
+        northamerica: { ll: [-102, 42], s: 2.15 },
+        centralamerica: { ll: [-79, 16], s: 3.55 },
+        southamerica: { ll: [-61, -22], s: 2.1 },
+        europe: { ll: [14, 49.5], s: 3.35 },
+        africa: { ll: [17, 2], s: 2.05 },
+        eastasia: { ll: [113, 35], s: 2.85 },
+        southeastasia: { ll: [113, 5], s: 3.05 }
       };
       Object.keys(regLonLat).forEach(function (rk) {
         if (!REGION_INFO[rk]) return;
@@ -378,12 +438,19 @@
         }
       });
 
-      // Position Monaco pin at its exact projected Riviera coordinates
+      // Position Monaco & Singapore pins at exact projected coordinates
       if (monacoBtn) {
         var mp = projection([7.42, 43.74]);
         if (mp) {
           monacoBtn.style.left = (mp[0] / VW * 100).toFixed(3) + '%';
           monacoBtn.style.top = (mp[1] / VH * 100).toFixed(3) + '%';
+        }
+      }
+      if (singaporeBtn) {
+        var sp = projection([103.82, 1.35]);
+        if (sp) {
+          singaporeBtn.style.left = (sp[0] / VW * 100).toFixed(3) + '%';
+          singaporeBtn.style.top = (sp[1] / VH * 100).toFixed(3) + '%';
         }
       }
 
@@ -418,7 +485,7 @@
             var name = f.properties && f.properties.name ? f.properties.name : '';
             var fid = String(f.id || '');
             var key = ATLAS_NAME_MAP[name] || ATLAS_ISO_MAP[fid] || ATLAS_ISO_MAP[String(Number(fid))];
-            if (!key || key === 'monaco' || renderedKeys[key]) return;
+            if (!key || key === 'monaco' || key === 'singapore' || renderedKeys[key]) return;
             renderedKeys[key] = true;
 
             var place = PLACES.find(function (p) { return p.id === key; });
@@ -431,13 +498,36 @@
               'class': 'atlas-ctry',
               'data-country-id': key,
               'data-region': place.reg,
+              'data-status': place.status || 'explored',
               d: dStr
             });
             var titleEl = svgEl('title', {});
-            titleEl.textContent = place.n;
+            titleEl.textContent = place.n + (place.status === 'horizon' ? ' · On the Horizon' : '');
             pEl.appendChild(titleEl);
             gCountries.appendChild(pEl);
           });
+
+          // Subtle dashed cartographer trade/exploration arcs across the globe
+          var svgNode = document.getElementById('atlasSvg');
+          if (svgNode && !document.getElementById('atlasFlightArcs')) {
+            var arcG = svgEl('g', { id: 'atlasFlightArcs' });
+            [
+              { from: [-117.16, 32.72], to: [2.17, 41.39], lift: -56 },
+              { from: [2.17, 41.39], to: [28.97, 41.01], lift: -18 },
+              { from: [28.97, 41.01], to: [139.69, 35.68], lift: -52 },
+              { from: [-117.16, 32.72], to: [-77.04, -12.04], lift: -24 },
+              { from: [-7.6, 33.6], to: [18.42, -33.92], lift: -20 }
+            ].forEach(function (rt) {
+              var a = projection(rt.from), b = projection(rt.to);
+              if (!a || !b) return;
+              var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 + rt.lift;
+              arcG.appendChild(svgEl('path', {
+                'class': 'atlas-flight-arc',
+                d: 'M' + a[0].toFixed(1) + ',' + a[1].toFixed(1) + ' Q' + mx.toFixed(1) + ',' + my.toFixed(1) + ' ' + b[0].toFixed(1) + ',' + b[1].toFixed(1)
+              }));
+            });
+            svgNode.appendChild(arcG);
+          }
 
           updateAtlasVisualState();
         })
@@ -489,82 +579,83 @@
     paths.forEach(function (pathEl) {
       var cid = pathEl.getAttribute('data-country-id');
       var reg = pathEl.getAttribute('data-region');
-      var fill = '#3FAE80';
+      var isHorizon = pathEl.getAttribute('data-status') === 'horizon';
+      var baseFill = isHorizon ? '#DFC898' : '#2E9C6F';
+      var hoverFill = isHorizon ? '#C6A462' : '#156E4C';
+      var fill = baseFill;
       var op = 1;
 
       if (cur) {
-        // A country is selected: selected country is normal green, others turn faded green
         if (cid === cur.id) {
-          fill = '#3FAE80';
+          fill = hoverFill;
           op = 1;
         } else if (hoveredCountry === cid) {
-          fill = '#3FAE80';
-          op = 0.62;
+          fill = baseFill;
+          op = 0.68;
         } else {
-          fill = '#3FAE80';
-          op = 0.3;
+          fill = baseFill;
+          op = 0.28;
         }
       } else if (state.region !== 'all') {
-        // Region view: countries in region are normal green (deep green on hover), outside region are faded
         if (reg === state.region) {
-          fill = hoveredCountry === cid ? '#167451' : '#3FAE80';
+          fill = hoveredCountry === cid ? hoverFill : baseFill;
           op = 1;
         } else {
-          fill = '#3FAE80';
-          op = hoveredCountry === cid ? 0.5 : 0.24;
+          fill = baseFill;
+          op = hoveredCountry === cid ? 0.48 : 0.22;
         }
       } else {
-        // Global view: hovering a country highlights its whole region
         if (hoveredRegion) {
           if (reg === hoveredRegion) {
-            fill = '#167451';
+            fill = hoverFill;
             op = 1;
           } else {
-            fill = '#3FAE80';
-            op = 0.36;
+            fill = baseFill;
+            op = 0.34;
           }
         } else {
-          fill = '#3FAE80';
+          fill = baseFill;
           op = 1;
         }
       }
 
       pathEl.style.fill = fill;
       pathEl.style.opacity = String(op);
+      pathEl.style.stroke = isHorizon ? '#A38A58' : '#143D2E';
     });
 
     if (monacoBtn) {
       var mDot = monacoBtn.querySelector('.pin-dot');
-      var mFill = '#3FAE80';
+      var mFill = '#2E9C6F';
       var mOp = 1;
       var mSize = 9;
 
       if (cur) {
         if (cur.id === 'monaco') {
-          mFill = '#3FAE80';
+          mFill = '#156E4C';
           mOp = 1;
           mSize = 12;
         } else {
-          mFill = '#3FAE80';
-          mOp = hoveredCountry === 'monaco' ? 0.65 : 0.3;
+          mFill = '#2E9C6F';
+          mOp = hoveredCountry === 'monaco' ? 0.65 : 0.28;
         }
       } else if (state.region !== 'all') {
         if (state.region === 'europe') {
-          mFill = hoveredCountry === 'monaco' ? '#167451' : '#3FAE80';
+          mFill = hoveredCountry === 'monaco' ? '#156E4C' : '#2E9C6F';
           mOp = 1;
           mSize = hoveredCountry === 'monaco' ? 11 : 9;
         } else {
-          mFill = '#3FAE80';
-          mOp = 0.24;
+          mFill = '#2E9C6F';
+          mOp = 0.22;
         }
       } else {
         if (hoveredRegion) {
           if (hoveredRegion === 'europe') {
-            mFill = '#167451';
+            mFill = '#156E4C';
             mOp = 1;
           } else {
-            mFill = '#3FAE80';
-            mOp = 0.36;
+            mFill = '#2E9C6F';
+            mOp = 0.34;
           }
         }
       }
@@ -574,6 +665,45 @@
         mDot.style.background = mFill;
         mDot.style.width = mSize + 'px';
         mDot.style.height = mSize + 'px';
+      }
+    }
+
+    if (singaporeBtn) {
+      var sDot = singaporeBtn.querySelector('.pin-dot');
+      var sFill = '#DFC898';
+      var sOp = 1;
+      var sSize = 9;
+
+      if (cur) {
+        if (cur.id === 'singapore') {
+          sFill = '#C6A462';
+          sOp = 1;
+          sSize = 12;
+        } else {
+          sOp = hoveredCountry === 'singapore' ? 0.65 : 0.28;
+        }
+      } else if (state.region !== 'all') {
+        if (state.region === 'southeastasia') {
+          sFill = hoveredCountry === 'singapore' ? '#C6A462' : '#DFC898';
+          sOp = 1;
+          sSize = hoveredCountry === 'singapore' ? 11 : 9;
+        } else {
+          sOp = 0.22;
+        }
+      } else if (hoveredRegion) {
+        if (hoveredRegion === 'southeastasia') {
+          sFill = '#C6A462';
+          sOp = 1;
+        } else {
+          sOp = 0.34;
+        }
+      }
+
+      singaporeBtn.style.opacity = String(sOp);
+      if (sDot) {
+        sDot.style.background = sFill;
+        sDot.style.width = sSize + 'px';
+        sDot.style.height = sSize + 'px';
       }
     }
 
@@ -620,16 +750,39 @@
     if (monacoBtn) {
       monacoBtn.style.transform = 'scale(' + inv + ')';
     }
+    if (singaporeBtn) {
+      singaporeBtn.style.transform = 'scale(' + inv + ')';
+    }
 
     updateAtlasVisualState();
 
-    var regList = [{ key: 'all', label: 'All 17' }].concat(Object.keys(REGION_INFO).map(function (k) {
-      return { key: k, label: REGION_INFO[k].label };
-    }));
-    regTabsEl.innerHTML = regList.map(function (r) {
-      var on = r.key === state.region;
-      return '<button type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-region-pick="' + esc(r.key) + '" style="height: 36px; padding: 0 15px; border: 0; border-radius: 999px; background: ' + (on ? '#163D30' : 'transparent') + '; color: ' + (on ? '#F4F5EF' : '#3A443E') + '; font: 600 13px Inter, system-ui, sans-serif; cursor: pointer; white-space: nowrap; flex: none">' + esc(r.label) + '</button>';
-    }).join('');
+    var isAll = state.region === 'all';
+    var activeRegInfo = !isAll && REGION_INFO[state.region] ? REGION_INFO[state.region] : null;
+    var triggerLabel = activeRegInfo ? activeRegInfo.label : 'Regions';
+    var triggerDot = activeRegInfo
+      ? '<span style="width: 7px; height: 7px; border-radius: 50%; background: ' + activeRegInfo.dot + '; flex: none"></span>'
+      : '';
+    var menuHtml = state.regionMenuOpen
+      ? '<div class="atlas-region-menu" role="menu" aria-label="Select region">' +
+        Object.keys(REGION_INFO).map(function (k) {
+          var r = REGION_INFO[k];
+          var cnt = PLACES.filter(function (p) { return p.reg === k; }).length;
+          var on = k === state.region;
+          return '<button type="button" role="menuitem" data-region-pick="' + esc(k) + '" class="atlas-region-item' + (on ? ' is-active' : '') + '">' +
+            '<span style="display: inline-flex; align-items: center; gap: 9px"><span style="width: 8px; height: 8px; border-radius: 50%; background: ' + r.dot + '; flex: none"></span>' + esc(r.label) + '</span>' +
+            '<span class="atlas-region-cnt">' + cnt + '</span>' +
+            '</button>';
+        }).join('') +
+        '</div>'
+      : '';
+
+    regTabsEl.innerHTML =
+      '<button type="button" data-region-pick="all" class="atlas-region-pill' + (isAll ? ' is-active' : '') + '">All 48</button>' +
+      '<button type="button" data-region-menu-toggle aria-haspopup="menu" aria-expanded="' + (state.regionMenuOpen ? 'true' : 'false') + '" class="atlas-region-pill' + (!isAll ? ' is-active' : '') + '">' +
+      triggerDot + '<span>' + esc(triggerLabel) + '</span>' +
+      '<svg class="atlas-region-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>' +
+      '</button>' +
+      menuHtml;
 
     var mobileCountriesEl = document.getElementById('atlasMobileCountries');
     if (mobileCountriesEl) {
@@ -674,12 +827,34 @@
         '<div style="padding: 14px 16px; border-radius: 16px; background: #163D30; color: #F4F5EF; font-size: 13px; line-height: 1.55"><div style="font-family: \'JetBrains Mono\', monospace; font-size: 10px; color: #66E3AE; margin-bottom: 4px">Recurring themes</div>' + esc(ri.themes) + '</div>' +
         '<div style="display: flex; flex-direction: column; gap: 6px">' +
         regCountries.map(function (c) {
-          return '<button type="button" data-country-pick="' + esc(c.id) + '" class="chip" style="height: 46px; padding: 0 14px; border-radius: 14px; border: 1px solid #DCE3DC; background: #FFFFFF; display: flex; align-items: center; justify-content: space-between; font: 600 14px Inter, system-ui, sans-serif; color: #163D30; cursor: pointer">' + esc(c.n) + '<span style="color: #55625A">›</span></button>';
+          var dotC = c.status === 'horizon' ? '#DFC898' : '#2E9C6F';
+          var tagT = c.status === 'horizon' ? 'NEXT' : 'EXPLORED';
+          return '<button type="button" data-country-pick="' + esc(c.id) + '" class="chip" style="height: 46px; padding: 0 14px; border-radius: 14px; border: 1px solid #D8CEBA; background: #FFFFFF; display: flex; align-items: center; justify-content: space-between; font: 600 14px Inter, system-ui, sans-serif; color: #163D30; cursor: pointer"><span style="display: inline-flex; align-items: center; gap: 9px"><span style="width: 8px; height: 8px; border-radius: 50%; background: ' + dotC + '"></span>' + esc(c.n) + '</span><span style="font-family: \'JetBrains Mono\', monospace; font-size: 10px; color: #697B70">' + tagT + ' ›</span></button>';
         }).join('') +
         '</div>' +
         '</div>';
+    } else if (cur && cur.status === 'horizon') {
+      // On the Horizon (Muted Gold) future destination card
+      var backLabelH = REGION_INFO[cur.reg] ? REGION_INFO[cur.reg].label : 'Region';
+      cardEl.innerHTML = '<div style="display: flex; flex-direction: column; gap: 14px; height: 100%">' +
+        '<button type="button" data-atlas-back-region style="align-self: flex-start; padding: 0; border: 0; background: transparent; font: 600 13px Inter, system-ui, sans-serif; color: #9E7428; cursor: pointer">‹ ' + esc(backLabelH) + '</button>' +
+        '<div style="display: inline-flex; align-items: center; gap: 7px; align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #F7EFE0; border: 1px solid #DFC99B; font-family: \'JetBrains Mono\', monospace; font-size: 10px; font-weight: 700; color: #8A621B"><span style="width: 7px; height: 7px; border-radius: 50%; background: #DFC898; border: 1px solid #9A8050"></span>ON THE HORIZON · FUTURE TRIP</div>' +
+        '<h3 style="margin: 0; font-family: \'Instrument Serif\', Georgia, serif; font-weight: 400; font-size: 42px; line-height: 1; letter-spacing: -0.02em; color: #163D30">' + esc(cur.n) + '</h3>' +
+        '<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3A443E">' + esc(cur.intro) + '</p>' +
+        '<div style="border-radius: 18px; background: #F7EFE0; border: 1px solid #E5D3AF; padding: 18px">' +
+        '<div style="font-family: \'JetBrains Mono\', monospace; font-size: 10px; font-weight: 700; color: #8A621B">WHY IT’S ON MY MAP</div>' +
+        '<p style="margin: 10px 0 0; font-family: \'Instrument Serif\', Georgia, serif; font-style: italic; font-size: 23px; line-height: 1.22; color: #4A2F0A">' + esc(cur.why) + '</p>' +
+        '</div>' +
+        '<div style="display: flex; flex-wrap: wrap; gap: 6px">' +
+        cur.tags.map(function (tg) {
+          return '<span style="padding: 4px 10px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E6DCCB; font-size: 11px; font-weight: 600; color: #55625A">' + esc(tg) + '</span>';
+        }).join('') +
+        '</div>' +
+        '<div style="flex: 1"></div>' +
+        '<button type="button" data-atlas-random style="align-self: flex-start; padding: 0; border: 0; background: transparent; font: 600 13px Inter, system-ui, sans-serif; color: #167451; cursor: pointer">Explore a random country ↻</button>' +
+        '</div>';
     } else if (cur) {
-      // Country view
+      // Country view (Explored Green)
       var e = cur.e[state.entry] || cur.e[0];
       var kindInfo = KIND[e.k];
       var backLabel = REGION_INFO[cur.reg] ? REGION_INFO[cur.reg].label : 'Region';
@@ -953,6 +1128,19 @@
         renderIsland();
       }
 
+      // Close atlas region dropdown when clicking outside
+      if (state.regionMenuOpen && !t.closest('#atlasRegionTabs')) {
+        state.regionMenuOpen = false;
+        renderAtlas();
+      }
+
+      // Toggle atlas region dropdown
+      if (t.closest('[data-region-menu-toggle]')) {
+        state.regionMenuOpen = !state.regionMenuOpen;
+        renderAtlas();
+        return;
+      }
+
       // Open postcard modal
       var pcBtn = t.closest('[data-postcard-idx]');
       if (pcBtn) {
@@ -1002,6 +1190,7 @@
       var regBtn = t.closest('[data-region-pick]');
       if (regBtn) {
         state.region = regBtn.getAttribute('data-region-pick');
+        state.regionMenuOpen = false;
         state.country = null;
         state.entry = 0;
         hoveredRegion = null;
@@ -1084,6 +1273,9 @@
         } else if (state.islandOpen) {
           state.islandOpen = false;
           renderIsland();
+        } else if (state.regionMenuOpen) {
+          state.regionMenuOpen = false;
+          renderAtlas();
         }
       } else if (state.postcard != null) {
         if (e.key === 'ArrowLeft') {
@@ -1102,4 +1294,337 @@
   } else {
     init();
   }
+
+  // Age of Exploration / Da Vinci Field Codex background canvas & hero postcard scroll parallax
+  (function initCodexField() {
+    var canvas = document.getElementById('codexCanvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    var MULT = 1.4;
+    var FRAME_MS = 1000 / 30;
+    var scrollY = window.scrollY || 0;
+    var routes = [];
+    var nextRouteAt = performance.now() + 1800;
+    var codexRaf = null;
+
+    function rand(a, b) { return a + Math.random() * (b - a); }
+    function qBez(p0, p1, p2, t) { var u = 1 - t; return u * u * p0 + 2 * u * t * p1 + t * t * p2; }
+
+    function spawnRoute() {
+      var ltr = Math.random() > 0.38;
+      var x0 = ltr ? rand(-30, W * 0.25) : rand(W * 0.75, W + 30);
+      var y0 = rand(H * 0.14, H * 0.76);
+      var x2 = ltr ? rand(W * 0.68, W + 30) : rand(-30, W * 0.32);
+      var y2 = rand(H * 0.1, H * 0.68);
+      routes.push({
+        x0: x0, y0: y0,
+        cx: (x0 + x2) / 2 + rand(-110, 110),
+        cy: Math.min(y0, y2) - rand(65, 175),
+        x2: x2, y2: y2,
+        t: 0, dur: rand(5.5, 8.2),
+        sepia: Math.random() > 0.4
+      });
+    }
+
+    function drawCompassRose(cx, cy, radius, rot, mult) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      // Outer graduated chart rings
+      ctx.strokeStyle = 'rgba(116, 90, 48, ' + (0.2 * mult).toFixed(3) + ')';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(0, 0, radius, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, radius * 0.88, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([2, 5]);
+      ctx.beginPath(); ctx.arc(0, 0, radius * 1.18, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Degree tick marks around compass ring (every 10 deg)
+      ctx.strokeStyle = 'rgba(116, 90, 48, ' + (0.22 * mult).toFixed(3) + ')';
+      for (var d = 0; d < 36; d++) {
+        var a = (d * 10 * Math.PI) / 180;
+        var inner = d % 3 === 0 ? radius * 0.88 : radius * 0.93;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * inner, Math.sin(a) * inner);
+        ctx.lineTo(Math.cos(a) * radius, Math.sin(a) * radius);
+        ctx.stroke();
+      }
+
+      // Radiating Portolan rhumb lines (16 directions extending out across the chart)
+      ctx.strokeStyle = 'rgba(116, 90, 48, ' + (0.075 * mult).toFixed(3) + ')';
+      ctx.lineWidth = 0.85;
+      for (var r = 0; r < 16; r++) {
+        var ra = (r * Math.PI) / 8 + rot;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(ra) * (radius * 0.16), Math.sin(ra) * (radius * 0.16));
+        ctx.lineTo(Math.cos(ra) * (radius * 4.4), Math.sin(ra) * (radius * 4.4));
+        ctx.stroke();
+      }
+
+      // 8-point classic split compass star (half-shaded sepia pointers)
+      ctx.rotate(rot);
+      for (var p = 0; p < 8; p++) {
+        var pa = (p * Math.PI) / 4;
+        var tip = p % 2 === 0 ? radius * 0.78 : radius * 0.5;
+        var side = radius * 0.11;
+        ctx.save();
+        ctx.rotate(pa);
+        ctx.fillStyle = p % 2 === 0
+          ? 'rgba(116, 90, 48, ' + (0.22 * mult).toFixed(3) + ')'
+          : 'rgba(22, 116, 81, ' + (0.16 * mult).toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.moveTo(0, -tip); ctx.lineTo(side, 0); ctx.lineTo(0, 0); ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(116, 90, 48, ' + (0.26 * mult).toFixed(3) + ')';
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(0, -tip); ctx.lineTo(-side, 0); ctx.lineTo(0, 0); ctx.closePath();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Cardinal letters N / E / S / W
+      ctx.rotate(-rot);
+      ctx.fillStyle = 'rgba(100, 76, 38, ' + (0.34 * mult).toFixed(3) + ')';
+      ctx.font = '600 10px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('N', 0, -radius * 1.06);
+      ctx.fillText('S', 0, radius * 1.06);
+      ctx.fillText('E', radius * 1.06, 0);
+      ctx.fillText('W', -radius * 1.06, 0);
+      ctx.restore();
+    }
+
+    function drawDaVinciSchematic(cx, cy, size, sec, mult) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = 'rgba(22, 116, 81, ' + (0.15 * mult).toFixed(3) + ')';
+      ctx.lineWidth = 1;
+
+      // Armillary / celestial nested spheres + tilted ecliptic ellipse
+      ctx.beginPath(); ctx.arc(0, 0, size, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, size * 0.72, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([3, 6]);
+      ctx.beginPath(); ctx.arc(0, 0, size * 1.22, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Tilted ecliptic & meridian ellipses
+      ctx.strokeStyle = 'rgba(116, 90, 48, ' + (0.16 * mult).toFixed(3) + ')';
+      ctx.save();
+      ctx.rotate(-0.42 + (reduce ? 0 : Math.sin(sec * 0.08) * 0.03));
+      ctx.beginPath(); ctx.ellipse(0, 0, size, size * 0.34, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+      ctx.save();
+      ctx.rotate(0.55);
+      ctx.beginPath(); ctx.ellipse(0, 0, size * 0.88, size * 0.28, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+
+      // Vitruvian proportion square + inscribed diagonal construction lines
+      var sq = size * 0.62;
+      ctx.strokeStyle = 'rgba(116, 90, 48, ' + (0.14 * mult).toFixed(3) + ')';
+      ctx.strokeRect(-sq, -sq, sq * 2, sq * 2);
+      ctx.setLineDash([2, 4]);
+      ctx.beginPath();
+      ctx.moveTo(-sq, -sq); ctx.lineTo(sq, sq);
+      ctx.moveTo(sq, -sq); ctx.lineTo(-sq, sq);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Small scholarly geometric vertex labels
+      ctx.fillStyle = 'rgba(106, 82, 42, ' + (0.3 * mult).toFixed(3) + ')';
+      ctx.font = 'italic 11px "Instrument Serif", Georgia, serif';
+      ctx.fillText('\u03B1', -sq - 10, -sq - 4);
+      ctx.fillText('\u03A6', sq + 6, -sq - 4);
+      ctx.fillText('\u03A9', sq + 6, sq + 10);
+      ctx.restore();
+    }
+
+    function resize() {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function updatePostcardParallax() {
+      scrollY = window.scrollY || 0;
+      if (reduce) return;
+      var cards = document.querySelectorAll('#heroFloatCards .pc');
+      var depths = [-0.08, -0.14, -0.11, -0.06];
+      cards.forEach(function (c, i) {
+        var dy = Math.max(-65, Math.min(65, scrollY * (depths[i] || -0.09)));
+        c.style.setProperty('--scroll-y', dy.toFixed(1) + 'px');
+      });
+    }
+
+    window.addEventListener('resize', resize);
+    window.addEventListener('scroll', updatePostcardParallax, { passive: true });
+    resize();
+    updatePostcardParallax();
+
+    var last = performance.now();
+    var lastPaint = 0;
+    function draw(now) {
+      if (!reduce && now - lastPaint < FRAME_MS) {
+        codexRaf = requestAnimationFrame(draw);
+        return;
+      }
+      lastPaint = now;
+      var dt = Math.min(0.08, (now - last) / 1000);
+      last = now;
+      var sec = now / 1000;
+      ctx.clearRect(0, 0, W, H);
+
+      // 1. Nautical chart graticule (latitude/longitude grid + edge degree ticks)
+      ctx.save();
+      var step = W < 640 ? 96 : 140;
+      var gridOffY = (scrollY * 0.08) % step;
+      ctx.strokeStyle = 'rgba(116, 90, 48, ' + (0.058 * MULT).toFixed(3) + ')';
+      ctx.lineWidth = 0.8;
+      for (var gx = step * 0.6; gx < W; gx += step) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(116, 90, 48, ' + (0.24 * MULT).toFixed(3) + ')';
+      ctx.font = '500 9px "JetBrains Mono", monospace';
+      var degIdx = 0;
+      for (var gy = -gridOffY; gy < H + step; gy += step) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+        if (W > 760 && gy > 70 && gy < H - 40) {
+          ctx.fillText((45 - degIdx * 15) + '\u00B0N', 10, gy - 4);
+        }
+        degIdx++;
+      }
+      ctx.restore();
+
+      // 2. Multi-layer topographic contour elevation lines (sepia & sage ink)
+      ctx.save();
+      for (var ring = 0; ring < 7; ring++) {
+        var drift = (scrollY * (0.04 + ring * 0.014)) % 260;
+        var baseY = H * (0.08 + ring * 0.155) - drift * 0.45;
+        ctx.strokeStyle = ring % 2 === 0
+          ? 'rgba(122, 94, 48, ' + (0.125 * MULT).toFixed(3) + ')'
+          : 'rgba(22, 116, 81, ' + (0.095 * MULT).toFixed(3) + ')';
+        ctx.lineWidth = ring % 3 === 0 ? 1.2 : 0.9;
+        ctx.beginPath();
+        for (var x = -20; x <= W + 20; x += 22) {
+          var wave = Math.sin(x * 0.004 + ring * 1.35 + (reduce ? 0 : sec * 0.08)) * (30 + ring * 5)
+                   + Math.cos(x * 0.0085 - ring * 0.9) * 15;
+          var y = baseY + wave;
+          if (x === -20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // 3. Portolan Compass Rose (upper-right parallax hub)
+      var roseY1 = ((H * 0.24 - scrollY * 0.07) % (H + 340) + (H + 340)) % (H + 340) - 170;
+      drawCompassRose(W * 0.89, roseY1, W < 640 ? 64 : 112, reduce ? 0 : sec * 0.012, MULT);
+
+      // 4. Da Vinci Armillary Sphere & Vitruvian Geometry Plate (left margin parallax)
+      var dvY = ((H * 0.74 - scrollY * 0.1) % (H + 420) + (H + 420)) % (H + 420) - 210;
+      drawDaVinciSchematic(W * 0.09, dvY, W < 640 ? 78 : 138, sec, MULT);
+
+      // 5. Lower-right celestial arc cluster
+      var arcY = ((H * 1.15 - scrollY * 0.085) % (H + 380) + (H + 380)) % (H + 380) - 190;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(122, 94, 48, ' + (0.14 * MULT).toFixed(3) + ')';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(W * 0.94, arcY, 175, Math.PI * 0.55, Math.PI * 1.45); ctx.stroke();
+      ctx.setLineDash([3, 6]);
+      ctx.beginPath(); ctx.arc(W * 0.94, arcY, 140, Math.PI * 0.5, Math.PI * 1.5); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      // 6. Occasional delicate explorer route arc in sepia/emerald ink (Vivid cadence)
+      if (!reduce) {
+        if (now >= nextRouteAt) {
+          spawnRoute();
+          nextRouteAt = now + rand(3600, 6000);
+        }
+        for (var r = routes.length - 1; r >= 0; r--) {
+          var rt = routes[r];
+          rt.t += dt / rt.dur;
+          if (rt.t >= 1) { routes.splice(r, 1); continue; }
+          var p = rt.t;
+          var alpha = (p < 0.15 ? p / 0.15 : p > 0.8 ? (1 - p) / 0.2 : 1) * Math.min(1, 0.8 * MULT);
+          var head = Math.min(1, p * 1.04);
+          var tail = Math.max(0, head - 0.44);
+          var ink = rt.sepia ? '136, 96, 34' : '22, 116, 81';
+          ctx.save();
+          ctx.strokeStyle = 'rgba(' + ink + ', ' + (alpha * 0.56).toFixed(3) + ')';
+          ctx.lineWidth = 1.35;
+          ctx.setLineDash([4, 6]);
+          ctx.beginPath();
+          for (var s = 0; s <= 28; s++) {
+            var st = tail + (head - tail) * (s / 28);
+            var px = qBez(rt.x0, rt.cx, rt.x2, st);
+            var py = qBez(rt.y0, rt.cy, rt.y2, st);
+            if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+          ctx.setLineDash([]);
+          var hx = qBez(rt.x0, rt.cx, rt.x2, head);
+          var hy = qBez(rt.y0, rt.cy, rt.y2, head);
+          var hx0 = qBez(rt.x0, rt.cx, rt.x2, Math.max(0, head - 0.02));
+          var hy0 = qBez(rt.y0, rt.cy, rt.y2, Math.max(0, head - 0.02));
+          ctx.translate(hx, hy);
+          ctx.rotate(Math.atan2(hy - hy0, hx - hx0));
+          ctx.fillStyle = 'rgba(' + ink + ', ' + alpha.toFixed(3) + ')';
+          // Sleek minimalist top-down airplane silhouette
+          ctx.beginPath();
+          ctx.moveTo(7.5, 0);
+          ctx.lineTo(2.2, 0.95);
+          ctx.lineTo(-1.6, 6.8);
+          ctx.lineTo(-2.9, 6.5);
+          ctx.lineTo(-0.8, 0.9);
+          ctx.lineTo(-4.6, 0.75);
+          ctx.lineTo(-6.5, 2.75);
+          ctx.lineTo(-7.3, 2.55);
+          ctx.lineTo(-6.1, 0);
+          ctx.lineTo(-7.3, -2.55);
+          ctx.lineTo(-6.5, -2.75);
+          ctx.lineTo(-4.6, -0.75);
+          ctx.lineTo(-0.8, -0.9);
+          ctx.lineTo(-2.9, -6.5);
+          ctx.lineTo(-1.6, -6.8);
+          ctx.lineTo(2.2, -0.95);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      if (!reduce) {
+        codexRaf = requestAnimationFrame(draw);
+      }
+    }
+
+    if (reduce) {
+      draw(performance.now());
+      window.addEventListener('scroll', function () {
+        scrollY = window.scrollY || 0;
+        draw(performance.now());
+      }, { passive: true });
+    } else {
+      codexRaf = requestAnimationFrame(draw);
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          if (codexRaf) { cancelAnimationFrame(codexRaf); codexRaf = null; }
+        } else if (!codexRaf) {
+          last = performance.now();
+          lastPaint = 0;
+          codexRaf = requestAnimationFrame(draw);
+        }
+      });
+    }
+
+    window.addEventListener('pagehide', function () {
+      if (codexRaf) cancelAnimationFrame(codexRaf);
+    });
+  })();
 })();

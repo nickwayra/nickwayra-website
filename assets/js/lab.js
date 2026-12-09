@@ -980,7 +980,7 @@
     var spaceCanvas = document.getElementById('spaceCanvas');
     if (spaceCanvas) {
       var sCtx = spaceCanvas.getContext('2d');
-      var sW = 0, sH = 0, sDpr = Math.min(window.devicePixelRatio || 1, 2);
+      var sW = 0, sH = 0, sDpr = Math.min(window.devicePixelRatio || 1, 1.5);
       var sStars = [], sMeteors = [], sSat = null;
       var sScrollY = window.scrollY || 0;
       var sNextMeteor = 2200;
@@ -1093,7 +1093,7 @@
           sCtx.beginPath();
           sCtx.arc(st.x, sy, st.r, 0, Math.PI * 2);
           sCtx.fill();
-          if (st.cross && a > 0.45) {
+          if (sW >= 640 && st.cross && a > 0.45) {
             sCtx.strokeStyle = st.color;
             sCtx.lineWidth = 0.7;
             sCtx.globalAlpha = a * 0.48;
@@ -1187,9 +1187,27 @@
           }
         }
 
-        spaceRaf = requestAnimationFrame(drawSpace);
+        if (!reduce) {
+          spaceRaf = requestAnimationFrame(drawSpace);
+        }
       }
-      spaceRaf = requestAnimationFrame(drawSpace);
+      if (reduce) {
+        drawSpace(performance.now());
+        window.addEventListener('scroll', function () {
+          sScrollY = window.scrollY || 0;
+          drawSpace(performance.now());
+        }, { passive: true });
+      } else {
+        spaceRaf = requestAnimationFrame(drawSpace);
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) {
+            if (spaceRaf) { cancelAnimationFrame(spaceRaf); spaceRaf = null; }
+          } else if (!spaceRaf) {
+            lastT = performance.now();
+            spaceRaf = requestAnimationFrame(drawSpace);
+          }
+        });
+      }
     }
 
     // Lab offer credit cards 3D tilt (Product & UX Teardown + AI Build & MVP Blueprint)

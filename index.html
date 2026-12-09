@@ -28,12 +28,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/human.css?v=20261208c">
+<link rel="stylesheet" href="assets/css/human.css?v=20261209b">
 <script src="https://unpkg.com/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous" defer></script>
 <script src="https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67" crossorigin="anonymous" defer></script>
 </head>
 <body>
 <div class="fj" style="width: 100%; min-height: 100vh; background: #F4F5EF; color: #191B1E; font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif">
+<canvas id="codexCanvas" aria-hidden="true"></canvas>
+<div class="paper-grain" aria-hidden="true"></div>
 
 <header style="position: sticky; top: 0; z-index: 40; background: rgba(244, 245, 239, 0.78); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(22, 61, 48, 0.07)">
 <div class="nav-bar">
@@ -61,24 +63,30 @@
 </header>
 
 <section id="top" style="position: relative; overflow: hidden">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(900px 520px at 50% 38%, rgba(232, 180, 91, 0.16), rgba(244, 245, 239, 0) 70%), radial-gradient(700px 400px at 12% 90%, rgba(102, 227, 174, 0.14), rgba(244, 245, 239, 0) 70%)"></div>
+<svg class="hero-codex-ring" viewBox="0 0 680 680" fill="none" aria-hidden="true">
+<circle cx="340" cy="340" r="310" stroke="rgba(130, 106, 66, 0.22)" stroke-dasharray="2 8"/>
+<circle cx="340" cy="340" r="245" stroke="rgba(22, 116, 81, 0.16)" stroke-width="1"/>
+<circle cx="340" cy="340" r="180" stroke="rgba(130, 106, 66, 0.15)" stroke-dasharray="4 6"/>
+<line x1="340" y1="16" x2="340" y2="664" stroke="rgba(130, 106, 66, 0.11)" stroke-width="1"/>
+<line x1="16" y1="340" x2="664" y2="340" stroke="rgba(130, 106, 66, 0.11)" stroke-width="1"/>
+</svg>
 <div class="hero-inner" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 0 28px; min-height: 780px">
 
 <div id="heroFloatCards" class="float-only" style="position: absolute; inset: 0">
 <button type="button" data-postcard-idx="0" aria-label="Open postcard: Barcelona" class="pc" style="--r: -6deg; --rh: -2deg; position: absolute; left: 16px; right: auto; top: 96px; width: 196px; padding: 10px 10px 0; border: 0; border-radius: 18px; background: #FFFEFA; box-shadow: 0 24px 50px -30px rgba(16, 40, 32, 0.5); cursor: pointer; text-align: left">
-<img src="assets/img/barcelona.jpg" alt="" style="display: block; width: 100%; height: 234px; object-fit: cover; border-radius: 10px">
+<img src="assets/img/barcelona.jpg" alt="" decoding="async" fetchpriority="high" style="display: block; width: 100%; height: 234px; object-fit: cover; border-radius: 10px">
 <span style="display: flex; justify-content: space-between; align-items: center; padding: 9px 2px 10px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #163D30"><span style="font-weight: 600">Barcelona</span><span style="color: #55625A">41.39°N 2.17°E</span></span>
 </button>
 <button type="button" data-postcard-idx="1" aria-label="Open postcard: San Diego" class="pc" style="--r: 4deg; --rh: 1.5deg; position: absolute; left: 56px; right: auto; top: 430px; width: 190px; padding: 10px 10px 0; border: 0; border-radius: 18px; background: #FFFEFA; box-shadow: 0 24px 50px -30px rgba(16, 40, 32, 0.5); cursor: pointer; text-align: left">
-<img src="assets/img/san-diego-dusk.jpg" alt="" style="display: block; width: 100%; height: 224px; object-fit: cover; border-radius: 10px">
+<img src="assets/img/san-diego-dusk.jpg" alt="" decoding="async" fetchpriority="high" style="display: block; width: 100%; height: 224px; object-fit: cover; border-radius: 10px">
 <span style="display: flex; justify-content: space-between; align-items: center; padding: 9px 2px 10px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #163D30"><span style="font-weight: 600">San Diego</span><span style="color: #55625A">32.72°N 117.16°W</span></span>
 </button>
 <button type="button" data-postcard-idx="2" aria-label="Open postcard: Big Bear" class="pc" style="--r: 5deg; --rh: 1.5deg; position: absolute; left: auto; right: 18px; top: 88px; width: 204px; padding: 10px 10px 0; border: 0; border-radius: 18px; background: #FFFEFA; box-shadow: 0 24px 50px -30px rgba(16, 40, 32, 0.5); cursor: pointer; text-align: left">
-<img src="assets/img/big-bear.jpg" alt="" style="display: block; width: 100%; height: 242px; object-fit: cover; border-radius: 10px">
+<img src="assets/img/big-bear.jpg" alt="" decoding="async" fetchpriority="high" style="display: block; width: 100%; height: 242px; object-fit: cover; border-radius: 10px">
 <span style="display: flex; justify-content: space-between; align-items: center; padding: 9px 2px 10px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #163D30"><span style="font-weight: 600">Big Bear</span><span style="color: #55625A">34.24°N 116.91°W</span></span>
 </button>
 <button type="button" data-postcard-idx="3" aria-label="Open postcard: UCSD" class="pc" style="--r: -4deg; --rh: -1.5deg; position: absolute; left: auto; right: 52px; top: 434px; width: 190px; padding: 10px 10px 0; border: 0; border-radius: 18px; background: #FFFEFA; box-shadow: 0 24px 50px -30px rgba(16, 40, 32, 0.5); cursor: pointer; text-align: left">
-<img src="assets/img/ucsd-night.jpg" alt="" style="display: block; width: 100%; height: 220px; object-fit: cover; border-radius: 10px">
+<img src="assets/img/ucsd-night.jpg" alt="" decoding="async" fetchpriority="high" style="display: block; width: 100%; height: 220px; object-fit: cover; border-radius: 10px">
 <span style="display: flex; justify-content: space-between; align-items: center; padding: 9px 2px 10px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #163D30"><span style="font-weight: 600">UCSD</span><span style="color: #55625A">32.88°N 117.23°W</span></span>
 </button>
 </div>
@@ -98,10 +106,10 @@
 </div>
 
 <div id="heroStripCards" class="strip-only hero-strip" style="display: none; gap: 14px; overflow-x: auto; padding: 0 0 48px">
-<button type="button" data-postcard-idx="0" aria-label="Open postcard: Barcelona" class="hero-strip-card" style="--mr: -1.4deg; flex: none; width: 162px; padding: 8px 8px 0; border: 0; border-radius: 15px; background: #FFFEFA; cursor: pointer; text-align: left"><img src="assets/img/barcelona.jpg" alt="" style="display: block; width: 100%; height: 186px; object-fit: cover; border-radius: 9px"><span style="display: flex; justify-content: space-between; align-items: center; padding: 7px 2px 9px; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #163D30"><span style="font-weight: 700">Barcelona</span><span style="color: #55625A">41°N</span></span></button>
-<button type="button" data-postcard-idx="1" aria-label="Open postcard: San Diego" class="hero-strip-card" style="--mr: 1.3deg; flex: none; width: 162px; padding: 8px 8px 0; border: 0; border-radius: 15px; background: #FFFEFA; cursor: pointer; text-align: left"><img src="assets/img/san-diego-dusk.jpg" alt="" style="display: block; width: 100%; height: 186px; object-fit: cover; border-radius: 9px"><span style="display: flex; justify-content: space-between; align-items: center; padding: 7px 2px 9px; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #163D30"><span style="font-weight: 700">San Diego</span><span style="color: #55625A">32°N</span></span></button>
-<button type="button" data-postcard-idx="2" aria-label="Open postcard: Big Bear" class="hero-strip-card" style="--mr: -1.1deg; flex: none; width: 162px; padding: 8px 8px 0; border: 0; border-radius: 15px; background: #FFFEFA; cursor: pointer; text-align: left"><img src="assets/img/big-bear.jpg" alt="" style="display: block; width: 100%; height: 186px; object-fit: cover; border-radius: 9px"><span style="display: flex; justify-content: space-between; align-items: center; padding: 7px 2px 9px; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #163D30"><span style="font-weight: 700">Big Bear</span><span style="color: #55625A">34°N</span></span></button>
-<button type="button" data-postcard-idx="3" aria-label="Open postcard: UCSD" class="hero-strip-card" style="--mr: 1.4deg; flex: none; width: 162px; padding: 8px 8px 0; border: 0; border-radius: 15px; background: #FFFEFA; cursor: pointer; text-align: left"><img src="assets/img/ucsd-night.jpg" alt="" style="display: block; width: 100%; height: 186px; object-fit: cover; border-radius: 9px"><span style="display: flex; justify-content: space-between; align-items: center; padding: 7px 2px 9px; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #163D30"><span style="font-weight: 700">UCSD</span><span style="color: #55625A">32°N</span></span></button>
+<button type="button" data-postcard-idx="0" aria-label="Open postcard: Barcelona" class="hero-strip-card" style="--mr: -1.4deg; flex: none; width: 162px; padding: 8px 8px 0; border: 0; border-radius: 15px; background: #FFFEFA; cursor: pointer; text-align: left"><img src="assets/img/barcelona.jpg" alt="" loading="lazy" decoding="async" style="display: block; width: 100%; height: 186px; object-fit: cover; border-radius: 9px"><span style="display: flex; justify-content: space-between; align-items: center; padding: 7px 2px 9px; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #163D30"><span style="font-weight: 700">Barcelona</span><span style="color: #55625A">41°N</span></span></button>
+<button type="button" data-postcard-idx="1" aria-label="Open postcard: San Diego" class="hero-strip-card" style="--mr: 1.3deg; flex: none; width: 162px; padding: 8px 8px 0; border: 0; border-radius: 15px; background: #FFFEFA; cursor: pointer; text-align: left"><img src="assets/img/san-diego-dusk.jpg" alt="" loading="lazy" decoding="async" style="display: block; width: 100%; height: 186px; object-fit: cover; border-radius: 9px"><span style="display: flex; justify-content: space-between; align-items: center; padding: 7px 2px 9px; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #163D30"><span style="font-weight: 700">San Diego</span><span style="color: #55625A">32°N</span></span></button>
+<button type="button" data-postcard-idx="2" aria-label="Open postcard: Big Bear" class="hero-strip-card" style="--mr: -1.1deg; flex: none; width: 162px; padding: 8px 8px 0; border: 0; border-radius: 15px; background: #FFFEFA; cursor: pointer; text-align: left"><img src="assets/img/big-bear.jpg" alt="" loading="lazy" decoding="async" style="display: block; width: 100%; height: 186px; object-fit: cover; border-radius: 9px"><span style="display: flex; justify-content: space-between; align-items: center; padding: 7px 2px 9px; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #163D30"><span style="font-weight: 700">Big Bear</span><span style="color: #55625A">34°N</span></span></button>
+<button type="button" data-postcard-idx="3" aria-label="Open postcard: UCSD" class="hero-strip-card" style="--mr: 1.4deg; flex: none; width: 162px; padding: 8px 8px 0; border: 0; border-radius: 15px; background: #FFFEFA; cursor: pointer; text-align: left"><img src="assets/img/ucsd-night.jpg" alt="" loading="lazy" decoding="async" style="display: block; width: 100%; height: 186px; object-fit: cover; border-radius: 9px"><span style="display: flex; justify-content: space-between; align-items: center; padding: 7px 2px 9px; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #163D30"><span style="font-weight: 700">UCSD</span><span style="color: #55625A">32°N</span></span></button>
 </div>
 </div>
 </section>
@@ -154,7 +162,7 @@
 </div>
 
 <div class="rv atlas-stage" style="margin-top: 36px; position: relative; overflow: hidden; border-radius: 40px; background: linear-gradient(180deg, #FBFAF4 0%, #F1EEE2 100%); border: 1px solid #DCD5C6; box-shadow: 0 60px 120px -70px rgba(16, 40, 32, 0.6); min-height: 620px">
-<div id="atlasRegionTabs" class="atlas-region-tabs" style="position: absolute; left: 24px; top: 24px; z-index: 3; display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255, 254, 250, 0.78); backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%); border: 1px solid rgba(22, 61, 48, 0.1); box-shadow: 0 14px 30px -20px rgba(16, 40, 32, 0.5)" role="tablist" aria-label="Filter places by region"></div>
+<div id="atlasRegionTabs" class="atlas-region-tabs" style="position: absolute; left: 24px; top: 24px; z-index: 6; display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px" role="group" aria-label="Filter places by region"></div>
 
 <div class="atlas-map-viewport" style="position: absolute; inset: 0; overflow: hidden">
 <div style="position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); aspect-ratio: 1000 / 520">
@@ -171,10 +179,13 @@
 
 <div id="atlasMobileCountries" class="atlas-mobile-countries" aria-label="Browse explored countries"></div>
 
-<div class="atlas-stats" style="position: absolute; left: 28px; bottom: 26px; z-index: 3; display: flex; gap: 28px; font-family: 'JetBrains Mono', monospace; color: #163D30">
-<div class="atlas-stat-num"><div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 52px; line-height: 1">17</div><div style="font-size: 10px; color: #55625A">COUNTRIES</div></div>
-<div class="atlas-stat-num"><div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 52px; line-height: 1">4</div><div style="font-size: 10px; color: #55625A">REGIONS</div></div>
-<div id="atlasCameraStatus" style="align-self: flex-end; padding-bottom: 4px; font-size: 11px; color: #55625A">Hover a region · click to zoom in</div>
+<div class="atlas-stats" style="position: absolute; left: 24px; bottom: 22px; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-family: 'JetBrains Mono', monospace; color: #163D30">
+<div class="atlas-legend">
+<span class="atlas-legend-item"><span style="width: 9px; height: 9px; border-radius: 50%; background: #2E9C6F; border: 1px solid #143D2E"></span>17 EXPLORED</span>
+<span class="atlas-legend-item"><span style="width: 9px; height: 9px; border-radius: 50%; background: #DFC898; border: 1px solid #9A8050"></span>31 ON THE HORIZON</span>
+<span class="atlas-legend-item" style="color: #697B70">· 7 REGIONS</span>
+</div>
+<div id="atlasCameraStatus" style="font-size: 11px; color: #55625A">Hover a region · click to zoom in</div>
 </div>
 
 <aside id="atlasCard" class="atlas-aside" aria-live="polite" style="position: absolute; right: 24px; top: 24px; bottom: 24px; z-index: 4; width: 380px; max-width: calc(100% - 48px); overflow: auto; border-radius: 28px; background: rgba(255, 254, 250, 0.84); backdrop-filter: blur(24px) saturate(170%); -webkit-backdrop-filter: blur(24px) saturate(170%); border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 30px 60px -30px rgba(16, 40, 32, 0.5); padding: 26px; display: flex; flex-direction: column"></aside>
@@ -286,8 +297,14 @@
 <section id="about" class="sec-pad" style="background: linear-gradient(160deg, #E5FFF1 0%, #DDF3E7 60%, #EEF6EF 100%); padding: 84px 28px">
 <div class="about-flex" style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 64px">
 <div class="rv about-photo-wrap" style="flex: 1 1 380px; position: relative; max-width: 460px">
+<svg class="about-codex-etching" viewBox="0 0 210 210" fill="none" aria-hidden="true">
+<circle cx="105" cy="105" r="98" stroke="rgba(130, 106, 66, 0.34)" stroke-dasharray="2 7"/>
+<circle cx="105" cy="105" r="76" stroke="rgba(22, 116, 81, 0.28)" stroke-width="1"/>
+<path d="M105 4v14M105 192v14M4 105h14M192 105h14" stroke="#8C6D32" stroke-width="1.3"/>
+<path d="M36 36l10 10M164 164l10 10M174 36l-10 10M46 164l-10 10" stroke="rgba(22,116,81,0.4)" stroke-width="1"/>
+</svg>
 <div aria-hidden="true" class="about-photo-bg" style="position: absolute; inset: 24px -24px -24px 24px; border-radius: 40px; background: #167451"></div>
-<img src="assets/img/cambridge-lawn.jpg" alt="Nick in Cambridge" class="about-photo-img" style="position: relative; display: block; width: 100%; height: 520px; object-fit: cover; border-radius: 40px; box-shadow: 0 40px 80px -40px rgba(16, 40, 32, 0.6)">
+<img src="assets/img/cambridge-lawn.jpg" alt="Nick in Cambridge" loading="lazy" decoding="async" class="about-photo-img" style="position: relative; display: block; width: 100%; height: 520px; object-fit: cover; border-radius: 40px; box-shadow: 0 40px 80px -40px rgba(16, 40, 32, 0.6)">
 <div style="position: absolute; left: 22px; bottom: 22px; padding: 10px 14px; border-radius: 14px; background: rgba(255, 254, 250, 0.82); backdrop-filter: blur(14px); font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #163D30">Cambridge · 52.21°N 0.12°E</div>
 </div>
 <div class="about-copy" style="flex: 1 1 460px; min-width: 0">
@@ -433,6 +450,6 @@
 <div id="toastRoot" role="status" class="toast-in" style="display: none; position: fixed; left: 50%; bottom: 28px; z-index: 70; padding: 12px 18px 12px 14px; border-radius: 999px; background: rgba(16, 40, 32, 0.92); color: #F4F5EF; backdrop-filter: blur(20px); box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.5); align-items: center; gap: 10px; font: 600 14px Inter, system-ui, sans-serif; white-space: nowrap"><span style="width: 22px; height: 22px; border-radius: 50%; background: #66E3AE; color: #102820; display: inline-flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span id="toastText"></span></div>
 
 </div>
-<script src="assets/js/human.js?v=20261208b" defer></script>
+<script src="assets/js/human.js?v=20261209c" defer></script>
 </body>
 </html>

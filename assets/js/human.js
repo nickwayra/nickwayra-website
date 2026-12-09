@@ -4,8 +4,8 @@
   // Optional form backend endpoint (e.g. Formspree / Kit / custom webhook).
   // When empty, the form runs in front-end confirmation mode matching the v4 mockup.
   var NEWSLETTER_ENDPOINT = '';
-  // Paste your Stripe Payment Link here (Stripe Dashboard → Payment Links → "Customers choose what to pay")
-  var STRIPE_TIP_URL = '';
+  // Public Stripe Payment Link URL for "Buy me a black coffee"
+  var STRIPE_TIP_URL = 'https://buy.stripe.com/7sYdR85Sm9XxgNdfAxfQI00';
 
   var SLIDES = [
     { src: 'assets/img/barcelona.jpg', place: 'Barcelona', country: 'Spain', coord: '41.39°N 2.17°E', left: '16px', right: 'auto', top: '96px', w: 196, h: 234, r: -6, d: 22 },
@@ -887,26 +887,31 @@
       });
     }
 
+    // Check if returning from a completed Stripe coffee tip (?coffee=thanks)
+    try {
+      var qp = new URLSearchParams(window.location.search);
+      if (qp.get('coffee') === 'thanks') {
+        flash('Thank you for the black coffee! ☕');
+        qp.delete('coffee');
+        var nextQs = qp.toString();
+        history.replaceState(null, '', window.location.pathname + (nextQs ? '?' + nextQs : '') + window.location.hash);
+      }
+    } catch (e) {}
+
     // Delegated click handler
     document.addEventListener('click', function (e) {
       var t = e.target;
 
-      // Stripe tip link + optional short note
+      // Stripe tip Payment Link
       var tipLink = t.closest('[data-stripe-tip]');
       if (tipLink) {
         var href = tipLink.getAttribute('href') || '';
-        var noteEl = document.getElementById('tipNoteInput');
-        var note = noteEl ? noteEl.value.trim() : '';
-        if (note) {
-          try { navigator.clipboard.writeText(note).catch(function () {}); } catch (err) {}
-        }
         if (STRIPE_TIP_URL) {
           e.preventDefault();
-          if (note) flash('Note copied — paste it at Stripe checkout!');
           window.open(STRIPE_TIP_URL, '_blank', 'noopener');
         } else if (href === '#support-stripe' || !href) {
           e.preventDefault();
-          flash(note ? 'Note copied! Add STRIPE_TIP_URL in human.js to go live' : 'Add your Stripe Payment Link in human.js');
+          flash('Add your Stripe Payment Link to go live');
         }
         return;
       }

@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/lab.css?v=20261206m">
+<link rel="stylesheet" href="../assets/css/lab.css?v=20261208c">
 </head>
 <body>
 <div class="in" style="width: 100%; min-height: 100vh; background: #101314; color: #E5FFF1; font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif">
@@ -489,12 +489,12 @@
 
 <footer class="site-footer" style="position: relative; overflow: hidden; padding: 16px 28px 0">
 <div style="max-width: 1240px; margin: 0 auto">
-<div class="coffee-card" style="margin-bottom: 24px; border-radius: 24px; background: #191D1F; border: 1px solid #2B3236; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px">
+<div class="coffee-card" style="position: relative; overflow: hidden; margin-bottom: 24px; border-radius: 24px; background: #191D1F; border: 1px solid #2B3236; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px">
 <div style="display: flex; align-items: center; gap: 16px; flex: 1 1 280px">
 <span aria-hidden="true" style="width: 54px; height: 54px; flex: none; border-radius: 16px; background: #101314; border: 1px solid #2B3236; display: flex; align-items: center; justify-content: center">
 <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M18 11C18 8.5 20.2 8 20.2 5.5" stroke="#E8B45B" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
-<path d="M24.5 10C24.5 7.5 26.7 7 26.7 4.5" stroke="#66E3AE" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+<path class="steam-1" d="M18 11C18 8.5 20.2 8 20.2 5.5" stroke="#E8B45B" stroke-width="1.8" stroke-linecap="round"/>
+<path class="steam-2" d="M24.5 10C24.5 7.5 26.7 7 26.7 4.5" stroke="#66E3AE" stroke-width="1.8" stroke-linecap="round"/>
 <ellipse cx="22.5" cy="40" rx="16.5" ry="3.2" fill="#23292C"/>
 <path d="M10 18.5H35V28.5C35 34.8 30 39 22.5 39C15 39 10 34.8 10 28.5V18.5Z" fill="#252B2E" stroke="#8BA99A" stroke-width="1.6" stroke-linejoin="round"/>
 <path d="M35 21.5H37.8C40.1 21.5 41.8 23.2 41.8 25.5C41.8 27.8 40.1 29.5 37.8 29.5H34.7" stroke="#8BA99A" stroke-width="1.6" stroke-linecap="round"/>
@@ -504,14 +504,12 @@
 </svg>
 </span>
 <div>
-<div style="font-size: 15px; font-weight: 700; color: #E5FFF1">Buy me a black coffee</div>
-<div style="margin-top: 2px; font-size: 13px; color: #8BA99A">Enjoying the experiments, research, or builds? Leave a note and fuel the next one.</div>
+<div style="font-size: 15px; font-weight: 700; color: #E5FFF1">Buy me a coffee :)</div>
+<div style="margin-top: 2px; font-size: 13px; color: #8BA99A">Enjoying the experiments, research, or builds? Leave a note at checkout and fuel the next one.</div>
 </div>
 </div>
-<div class="coffee-controls" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex: 1 1 360px; justify-content: flex-end">
-<label for="tipNoteInput" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Leave a short note with your coffee</label>
-<input id="tipNoteInput" type="text" maxlength="160" placeholder="Add a short note (optional)…" class="mobile-input" style="flex: 1 1 200px; min-width: 180px; max-width: 290px; height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid #2B3236; background: #101314; font: 400 13px Inter, system-ui, sans-serif; color: #E5FFF1">
-<a href="#support-stripe" data-stripe-tip class="tip-btn mobile-full-btn" style="height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid #2B3236; background: #101314; color: #E5FFF1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap">Buy me a coffee <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; opacity: 0.72">via Stripe ↗</span></a>
+<div class="coffee-controls" style="display: flex; align-items: center; justify-content: flex-end">
+<a href="https://buy.stripe.com/7sYdR85Sm9XxgNdfAxfQI00" target="_blank" rel="noopener" data-stripe-tip class="tip-btn mobile-full-btn" style="height: 44px; padding: 0 20px; border-radius: 999px; color: #E5FFF1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 13.5px; font-weight: 700; text-decoration: none; white-space: nowrap">Leave a tip <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; opacity: 0.72">· Stripe ↗</span></a>
 </div>
 </div>
 
@@ -541,6 +539,6 @@
 <div id="toastRoot" role="status" class="toast-in" style="display: none; position: fixed; left: 50%; bottom: 28px; z-index: 70; padding: 12px 18px 12px 14px; border-radius: 999px; background: rgba(30, 35, 38, 0.92); color: #E5FFF1; backdrop-filter: blur(20px); box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.5); align-items: center; gap: 10px; font: 600 14px Inter, system-ui, sans-serif; white-space: nowrap"><span style="width: 22px; height: 22px; border-radius: 50%; background: #66E3AE; color: #102820; display: inline-flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span id="toastText"></span></div>
 
 </div>
-<script src="../assets/js/lab.js?v=20261206m" defer></script>
+<script src="../assets/js/lab.js?v=20261208b" defer></script>
 </body>
 </html>

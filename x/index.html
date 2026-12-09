@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nick Wayra X — Independent experimental lab</title>
 <meta name="description" content="An independent experimental lab exploring artificial intelligence, human behavior, and the future of software.">
-<meta name="theme-color" content="#101314">
+<meta name="theme-color" content="#070A0C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23163D30%27/%3E%3Cpath d=%27M16 6v20M6 16h20M9 9l14 14M9 23 23 9%27 stroke=%27%2366E3AE%27 stroke-width=%272.6%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/avatar.png">
 <meta property="og:title" content="Nick Wayra X — Independent Experimental Division">
@@ -19,10 +19,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/lab.css?v=20261208c">
+<link rel="stylesheet" href="../assets/css/lab.css?v=20261208g">
 </head>
 <body>
-<div class="in" style="width: 100%; min-height: 100vh; background: #101314; color: #E5FFF1; font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif">
+<div class="in" style="width: 100%; min-height: 100vh; background: #070A0C; color: #E5FFF1; font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif">
+<canvas id="spaceCanvas" aria-hidden="true"></canvas>
+<div class="space-nebula" aria-hidden="true"></div>
 
 <header style="position: sticky; top: 0; z-index: 40; background: rgba(16, 19, 20, 0.78); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(229, 255, 241, 0.07)">
 <div class="nav-bar">
@@ -49,12 +51,11 @@
 <div aria-hidden="true" class="scroll-meter"><div id="scrollMeterFill" class="scroll-meter-fill"></div></div>
 </header>
 
-<section id="top" style="position: relative; overflow: hidden; background-image: radial-gradient(520px circle at var(--mx, 72%) var(--my, 38%), rgba(102, 227, 174, 0.14), rgba(16, 19, 20, 0) 70%), radial-gradient(rgba(229, 255, 241, 0.07) 1px, transparent 1.4px); background-size: 100% 100%, 26px 26px">
+<section id="top" style="position: relative; overflow: hidden">
 <div class="lab-hero-wrap" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 110px 28px 110px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
 <div style="flex: 999 1 560px; min-width: 0">
-<div style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 8px; border-radius: 999px; background: rgba(229, 255, 241, 0.05); border: 1px solid rgba(229, 255, 241, 0.1)"><span style="width: 8px; height: 8px; border-radius: 50%; background: #66E3AE; box-shadow: 0 0 10px #66E3AE"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: #C9D5CF">INDEPENDENT EXPERIMENTAL DIVISION</span></div>
-<div style="margin-top: 26px; font-size: 22px; font-weight: 700; letter-spacing: 0.24em; color: #8BA99A">NICK WAYRA</div>
-<h1 aria-label="X perience, X perimentation, X ploration" style="margin: 4px 0 0; display: flex; align-items: baseline; white-space: nowrap; line-height: 1">
+<div style="font-size: clamp(28px, 3.4vw, 46px); font-weight: 800; letter-spacing: 0.2em; line-height: 1.05; color: #E5FFF1; text-shadow: 0 0 28px rgba(102, 227, 174, 0.2)">NICK WAYRA</div>
+<h1 aria-label="X perience, X perimentation, X ploration" style="margin: 8px 0 0; display: flex; align-items: baseline; white-space: nowrap; line-height: 1">
 <span class="wave lab-hero-x" aria-hidden="true" style="font-size: clamp(110px, 12vw, 176px); font-weight: 800; letter-spacing: -0.05em">X</span><span id="xTypewriterText" class="wave lab-hero-word" aria-hidden="true" style="font-family: 'JetBrains Mono', monospace; font-size: clamp(44px, 4.8vw, 70px); font-weight: 500; letter-spacing: -0.03em">perience</span><span class="cursor lab-hero-word" aria-hidden="true" style="font-family: 'JetBrains Mono', monospace; font-size: clamp(44px, 4.8vw, 70px); font-weight: 300; color: #66E3AE">▍</span>
 </h1>
 <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px">
@@ -70,20 +71,26 @@
 </div>
 
 <div class="lab-hero-visual" style="flex: 1 1 380px; min-width: 0; position: relative; height: 480px; display: flex; align-items: center; justify-content: center">
+<svg class="orbit-ticks" viewBox="0 0 520 520" fill="none" aria-hidden="true">
+<circle cx="260" cy="260" r="248" stroke="rgba(102,227,174,0.18)" stroke-dasharray="1 9"/>
+<path d="M260 4v12M260 504v12M4 260h12M504 260h12" stroke="#66E3AE" stroke-opacity="0.6" stroke-width="1.4"/>
+<path d="M84 84l8 8M428 428l8 8M436 84l-8 8M92 428l-8 8" stroke="#E8B45B" stroke-opacity="0.5" stroke-width="1.2"/>
+</svg>
+<div class="orbit-elliptic" aria-hidden="true"></div>
 <div class="orbit lab-orbit-1" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 470px; height: 470px; margin: -235px 0 0 -235px; border-radius: 50%; border: 1px dashed rgba(102, 227, 174, 0.2)"><span style="position: absolute; left: 50%; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #66E3AE; box-shadow: 0 0 16px #66E3AE"></span></div>
 <div class="orbit2 lab-orbit-2" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 400px; height: 400px; margin: -200px 0 0 -200px; border-radius: 50%; border: 1px solid rgba(232, 180, 91, 0.16)"><span style="position: absolute; right: -5px; top: 50%; width: 9px; height: 9px; border-radius: 50%; background: #E8B45B; box-shadow: 0 0 14px #E8B45B"></span><span style="position: absolute; left: 30px; bottom: 50px; width: 7px; height: 7px; border-radius: 50%; background: #D94F5C; box-shadow: 0 0 12px #D94F5C"></span></div>
-<div class="tilt lab-glass-x" aria-hidden="true" style="position: relative; width: 320px; height: 320px; border-radius: 64px; background: linear-gradient(145deg, rgba(229, 255, 241, 0.12), rgba(229, 255, 241, 0.02) 55%, rgba(102, 227, 174, 0.06)); border: 1px solid rgba(229, 255, 241, 0.18); backdrop-filter: blur(20px) saturate(160%); box-shadow: 0 60px 120px -40px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -40px 80px -40px rgba(102, 227, 174, 0.25); display: flex; align-items: center; justify-content: center; overflow: hidden">
+<div id="heroGlassX" class="tilt lab-glass-x" aria-hidden="true" style="position: relative; width: 320px; height: 320px; border-radius: 64px; background: linear-gradient(145deg, rgba(229, 255, 241, 0.14), rgba(14, 22, 26, 0.32) 55%, rgba(102, 227, 174, 0.08)); border: 1px solid rgba(229, 255, 241, 0.22); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); box-shadow: 0 60px 120px -40px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 -40px 80px -40px rgba(102, 227, 174, 0.28); display: flex; align-items: center; justify-content: center; overflow: hidden">
 <span class="lab-glass-glow" style="position: absolute; font-size: 270px; font-weight: 800; line-height: 1; letter-spacing: -0.05em; color: #66E3AE; filter: blur(42px); opacity: 0.45">X</span>
 <span class="wave lab-glass-glyph" style="position: relative; font-size: 250px; font-weight: 800; line-height: 1; letter-spacing: -0.05em">X</span>
 <span class="sheen" style="position: absolute; inset: 0; border-radius: 64px; pointer-events: none"></span>
 </div>
-<div class="lab-badge-tl" aria-hidden="true" style="position: absolute; left: 4%; top: 18%; padding: 8px 12px; border-radius: 12px; background: rgba(30, 35, 38, 0.85); border: 1px solid rgba(229, 255, 241, 0.12); backdrop-filter: blur(12px); font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #66E3AE">SYS // ACTIVE</div>
-<div class="lab-badge-br" aria-hidden="true" style="position: absolute; right: 2%; bottom: 16%; padding: 10px 14px; border-radius: 14px; background: rgba(30, 35, 38, 0.85); border: 1px solid rgba(229, 255, 241, 0.12); backdrop-filter: blur(12px); font-family: 'Instrument Serif', Georgia, serif; font-size: 20px; line-height: 1.1; color: #E5FFF1">Think beyond.<br><span style="color: #8BA99A">Build what's next.</span></div>
+<div class="lab-badge-tl hud-reticle" aria-hidden="true" style="position: absolute; left: 4%; top: 18%; padding: 8px 12px; border-radius: 12px; background: rgba(12, 18, 21, 0.62); border: 1px solid rgba(229, 255, 241, 0.16); backdrop-filter: blur(18px) saturate(170%); -webkit-backdrop-filter: blur(18px) saturate(170%); font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #66E3AE">LEO 408 KM // <span id="missionClock" style="color: #E8B45B">MET 00:00:00</span></div>
+<div class="lab-badge-br hud-reticle" aria-hidden="true" style="position: absolute; right: 2%; bottom: 16%; padding: 10px 14px; border-radius: 14px; background: rgba(12, 18, 21, 0.62); border: 1px solid rgba(229, 255, 241, 0.16); backdrop-filter: blur(18px) saturate(170%); -webkit-backdrop-filter: blur(18px) saturate(170%); font-family: 'Instrument Serif', Georgia, serif; font-size: 20px; line-height: 1.1; color: #E5FFF1">Think beyond.<br><span style="color: #8BA99A">Build what's next.</span></div>
 </div>
 </div>
 </section>
 
-<div aria-hidden="true" style="overflow: hidden; border-top: 1px solid rgba(229, 255, 241, 0.08); border-bottom: 1px solid rgba(229, 255, 241, 0.08); background: #0B0E0F">
+<div aria-hidden="true" class="space-ticker" style="overflow: hidden; border-top: 1px solid rgba(229, 255, 241, 0.08); border-bottom: 1px solid rgba(229, 255, 241, 0.08); background: rgba(7, 10, 12, 0.72)">
 <div class="marquee" style="padding: 16px 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; white-space: nowrap; color: #8BA99A">
 <span style="display: inline-flex; gap: 36px; padding-right: 36px"><span><span style="color: #E8B45B">●</span> AERIAD — IN DEVELOPMENT</span><span><span style="color: #66E3AE">●</span> IRIS — CONCEPT</span><span>120 COLLISIONS MAPPED</span><span>16 THREADS</span><span style="color: #E5FFF1">[ OBSERVE → PROTOTYPE → LEARN ]</span><span>IDEAS IN MOTION</span><span><span style="color: #D94F5C">●</span> OUTCOMES TO BE EARNED</span></span>
 <span style="display: inline-flex; gap: 36px; padding-right: 36px"><span><span style="color: #E8B45B">●</span> AERIAD — IN DEVELOPMENT</span><span><span style="color: #66E3AE">●</span> IRIS — CONCEPT</span><span>120 COLLISIONS MAPPED</span><span>16 THREADS</span><span style="color: #E5FFF1">[ OBSERVE → PROTOTYPE → LEARN ]</span><span>IDEAS IN MOTION</span><span><span style="color: #D94F5C">●</span> OUTCOMES TO BE EARNED</span></span>
@@ -233,8 +240,8 @@
 </div>
 </div>
 
-<div class="rv collision-desktop-stage" style="margin-top: 32px; border-radius: 40px; background: radial-gradient(560px circle at 50% 52%, rgba(102, 227, 174, 0.12), rgba(16, 19, 20, 0) 70%), radial-gradient(rgba(229, 255, 241, 0.06) 1px, transparent 1.4px), #141819; background-size: 100% 100%, 24px 24px, auto; border: 1px solid #2B3236; overflow-x: auto">
-<div role="group" aria-label="Choose two topics" style="position: relative; width: 1080px; height: 536px; margin: 0 auto">
+<div class="rv spot collision-desktop-stage" style="margin-top: 32px; border-radius: 40px; background: radial-gradient(560px circle at 50% 52%, rgba(102, 227, 174, 0.11), rgba(12, 18, 21, 0) 70%), rgba(12, 18, 21, 0.44); border: 1px solid rgba(229, 255, 241, 0.14); overflow: hidden">
+<div class="collision-desktop-inner" role="group" aria-label="Choose two topics" style="position: relative; width: 1080px; height: 536px; margin: 0 auto">
 <div aria-hidden="true" style="position: absolute; left: 268px; top: 24px; transform: translateX(-100%); font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; color: #66E3AE">TECH</div>
 <div aria-hidden="true" style="position: absolute; left: 812px; top: 24px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; color: #66E3AE">HUMANITY</div>
 <svg aria-hidden="true" width="1080" height="536" viewBox="0 0 1080 536" style="position: absolute; inset: 0">
@@ -262,7 +269,7 @@
 </div>
 </div>
 
-<div id="collisionMobileStage" class="rv collision-mobile-stage" aria-label="Choose two topics">
+<div id="collisionMobileStage" class="rv spot collision-mobile-stage" aria-label="Choose two topics">
 <div class="m-venn-header">
 <svg aria-hidden="true" width="212" height="106" viewBox="0 0 212 106" fill="none">
 <defs>
@@ -294,7 +301,7 @@
 </div>
 </div>
 
-<div aria-live="polite" class="rv lab-card-pad" style="margin-top: 20px; border-radius: 32px; padding: 36px 40px; background: radial-gradient(600px circle at 100% 0%, rgba(35, 155, 114, 0.16), rgba(35, 155, 114, 0) 65%), #191D1F; border: 1px solid rgba(35, 155, 114, 0.45); display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end; justify-content: space-between">
+<div aria-live="polite" class="rv spot lab-card-pad" style="margin-top: 20px; border-radius: 32px; padding: 36px 40px; background: radial-gradient(600px circle at 100% 0%, rgba(35, 155, 114, 0.15), rgba(35, 155, 114, 0) 65%), rgba(12, 18, 21, 0.46); border: 1px solid rgba(102, 227, 174, 0.28); display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end; justify-content: space-between">
 <div style="flex: 999 1 560px; min-width: 0">
 <div style="display: flex; flex-wrap: wrap; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700"><span id="collisionEyebrow" style="color: #66E3AE">AGI / SUPERINTELLIGENCE × PHILOSOPHY</span><span id="collisionNumLabel" style="color: #E8B45B">INTERSECTION 008 / 120</span></div>
 <p id="collisionQuestion" class="fade lab-q-text" style="margin: 18px 0 0; font-size: 32px; font-weight: 700; line-height: 1.2; letter-spacing: -0.025em; color: #E5FFF1"></p>
@@ -359,38 +366,49 @@
 </div>
 </section>
 
-<section id="lab-about" class="split-section" style="position: relative; background: linear-gradient(90deg, #F4F5EF 50%, #101314 50%); padding: 84px 28px; border-top: 1px solid rgba(229, 255, 241, 0.08)">
-<div class="split-inner" style="max-width: 1160px; margin: 0 auto; text-align: center">
+<section id="lab-about" class="split-section eclipse-split" style="position: relative; overflow: hidden; padding: 96px 28px 92px; border-top: 1px solid rgba(229, 255, 241, 0.1); border-bottom: 1px solid rgba(229, 255, 241, 0.08)">
+<div aria-hidden="true" class="eclipse-meridian"></div>
+<div aria-hidden="true" class="eclipse-horizon"></div>
+<div class="split-inner" style="position: relative; z-index: 1; max-width: 1160px; margin: 0 auto; text-align: center">
 <div class="split-top-band">
-<div class="sec-num sec-num-center split-sec-num" style="color: #FFFFFF; mix-blend-mode: difference">05</div>
+<div class="sec-num sec-num-center split-sec-num" style="color: #66E3AE">05</div>
 <h2 class="split-headline"><span class="split-headline-left">One mind.</span><span class="split-headline-right">Two mediums.</span></h2>
 </div>
 
 <div class="split-story">
 <div class="split-col-left">
 <span class="split-arc split-arc-left" aria-hidden="true"></span>
-<h3 style="margin: 0; padding-top: 14px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 48px; line-height: 1; letter-spacing: -0.02em; color: #101314">Humanity</h3>
-<p style="margin: 12px 0 0; font-size: 16.5px; line-height: 1.65; color: #2A332E">My foundation is in philosophy, communication, and social science. Before writing a single line of code, I start here—asking how people think, how culture shifts, and what actually matters.</p>
+<h3 style="margin: 0; padding-top: 14px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 48px; line-height: 1; letter-spacing: -0.02em; color: #F2C77A">Humanity</h3>
+<p style="margin: 12px 0 0; font-size: 16.5px; line-height: 1.65; color: #D8D1C2">My foundation is in philosophy, communication, and social science. Before writing a single line of code, I start here—asking how people think, how culture shifts, and what actually matters.</p>
 </div>
 
 <div class="split-venn-overlay" aria-hidden="true">
 <svg width="332" height="224" viewBox="0 0 332 224" fill="none" style="display: block">
-<polygon points="116,16 212,112 116,208 20,112" stroke="#167451" stroke-opacity="0.78" stroke-width="1.6"/>
-<polygon points="216,16 312,112 216,208 120,112" stroke="#66E3AE" stroke-opacity="0.82" stroke-width="1.6"/>
-<polygon points="166,66 212,112 166,158 120,112" fill="#3FAE80" fill-opacity="0.36"/>
+<defs>
+<filter id="eclipseCenterGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<radialGradient id="eclipseEmeraldCore" cx="50%" cy="50%" r="65%">
+<stop offset="0%" stop-color="#7CF0BE" stop-opacity="0.72"/>
+<stop offset="60%" stop-color="#66E3AE" stop-opacity="0.48"/>
+<stop offset="100%" stop-color="#1E8E63" stop-opacity="0.32"/>
+</radialGradient>
+</defs>
+<polygon points="116,16 212,112 116,208 20,112" fill="rgba(232, 180, 91, 0.065)" stroke="#E8B45B" stroke-opacity="0.86" stroke-width="1.6"/>
+<polygon points="216,16 312,112 216,208 120,112" fill="rgba(217, 79, 92, 0.07)" stroke="#D94F5C" stroke-opacity="0.88" stroke-width="1.6"/>
+<polygon class="eclipse-core-pulse" points="166,66 212,112 166,158 120,112" fill="url(#eclipseEmeraldCore)" filter="url(#eclipseCenterGlow)"/>
+<polygon points="166,66 212,112 166,158 120,112" fill="none" stroke="#66E3AE" stroke-opacity="0.9" stroke-width="1.5"/>
 </svg>
 </div>
 
 <div class="split-col-right">
 <span class="split-arc split-arc-right" aria-hidden="true"></span>
-<h3 style="margin: 0; padding-top: 14px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 48px; line-height: 1; letter-spacing: -0.02em; color: #F4F5EF">Technology</h3>
-<p style="margin: 12px 0 0; font-size: 16.5px; line-height: 1.65; color: #A9BDB3">X Lab is where those human questions get stress-tested in the real world. Using AI, software, and emerging systems, I build tools that prove the humanities make tech meaningful.</p>
+<h3 style="margin: 0; padding-top: 14px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 48px; line-height: 1; letter-spacing: -0.02em; color: #F08A94">Technology</h3>
+<p style="margin: 12px 0 0; font-size: 16.5px; line-height: 1.65; color: #C9BFC2">X Lab is where those human questions get stress-tested in the real world. Using AI, software, and emerging systems, I build tools that prove the humanities make tech meaningful.</p>
 </div>
 </div>
 
 <div class="split-bottom-band" style="margin-top: 44px; display: flex; flex-direction: column; align-items: center">
 <p class="split-subline"><span class="split-subline-left">The intersection</span><span class="split-subline-right">is where I work.</span></p>
-<a href="mailto:nickwayra@gmail.com?subject=Hello%20Nick" class="mint" style="margin-top: 22px; height: 50px; padding: 0 24px; border-radius: 999px; background: #66E3AE; color: #0B1512; display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 700; text-decoration: none; box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.6)">Send a message ↗</a>
+<a href="mailto:nickwayra@gmail.com?subject=Hello%20Nick" class="mint" style="margin-top: 22px; height: 50px; padding: 0 24px; border-radius: 999px; background: #66E3AE; color: #0B1512; display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 700; text-decoration: none; box-shadow: 0 0 38px -8px rgba(102, 227, 174, 0.65)">Send a message ↗</a>
 </div>
 </div>
 </section>
@@ -489,7 +507,8 @@
 
 <footer class="site-footer" style="position: relative; overflow: hidden; padding: 16px 28px 0">
 <div style="max-width: 1240px; margin: 0 auto">
-<div class="coffee-card" style="position: relative; overflow: hidden; margin-bottom: 24px; border-radius: 24px; background: #191D1F; border: 1px solid #2B3236; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px">
+<div class="spot coffee-card" style="position: relative; overflow: hidden; margin-bottom: 24px; border-radius: 24px; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px">
+<span aria-hidden="true" class="coffee-rim"></span>
 <div style="display: flex; align-items: center; gap: 16px; flex: 1 1 280px">
 <span aria-hidden="true" style="width: 54px; height: 54px; flex: none; border-radius: 16px; background: #101314; border: 1px solid #2B3236; display: flex; align-items: center; justify-content: center">
 <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -539,6 +558,6 @@
 <div id="toastRoot" role="status" class="toast-in" style="display: none; position: fixed; left: 50%; bottom: 28px; z-index: 70; padding: 12px 18px 12px 14px; border-radius: 999px; background: rgba(30, 35, 38, 0.92); color: #E5FFF1; backdrop-filter: blur(20px); box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.5); align-items: center; gap: 10px; font: 600 14px Inter, system-ui, sans-serif; white-space: nowrap"><span style="width: 22px; height: 22px; border-radius: 50%; background: #66E3AE; color: #102820; display: inline-flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span id="toastText"></span></div>
 
 </div>
-<script src="../assets/js/lab.js?v=20261208b" defer></script>
+<script src="../assets/js/lab.js?v=20261208d" defer></script>
 </body>
 </html>

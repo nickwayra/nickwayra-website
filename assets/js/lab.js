@@ -953,26 +953,243 @@
       tt = setTimeout(tick, 2600);
     }
 
-    // Hero 3D tilt + spotlight
-    var topSec = document.getElementById('top');
-    if (topSec) {
-      topSec.addEventListener('mousemove', function (ev) {
-        var r = topSec.getBoundingClientRect();
-        var x = (ev.clientX - r.left) / r.width;
-        var y = (ev.clientY - r.top) / r.height;
-        topSec.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
-        topSec.style.setProperty('--my', (y * 100).toFixed(1) + '%');
-        topSec.style.setProperty('--ry', ((x - 0.5) * 16).toFixed(2) + 'deg');
-        topSec.style.setProperty('--rx', ((0.5 - y) * 14).toFixed(2) + 'deg');
-        topSec.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
-        topSec.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
-        topSec.style.setProperty('--go', '1');
+    // Hero glass X cube 3D tilt + specular sheen (no open-space background flashlight)
+    var heroGlass = document.getElementById('heroGlassX');
+    if (heroGlass) {
+      var heroVisual = heroGlass.closest('.lab-hero-visual') || heroGlass;
+      heroVisual.addEventListener('mousemove', function (ev) {
+        var r = heroGlass.getBoundingClientRect();
+        var x = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
+        var y = Math.min(1, Math.max(0, (ev.clientY - r.top) / r.height));
+        heroGlass.style.setProperty('--ry', ((x - 0.5) * 16).toFixed(2) + 'deg');
+        heroGlass.style.setProperty('--rx', ((0.5 - y) * 14).toFixed(2) + 'deg');
+        heroGlass.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+        heroGlass.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+        heroGlass.style.setProperty('--go', '1');
       });
-      topSec.addEventListener('mouseleave', function () {
-        topSec.style.setProperty('--rx', '0deg');
-        topSec.style.setProperty('--ry', '0deg');
-        topSec.style.setProperty('--go', '0.35');
+      heroVisual.addEventListener('mouseleave', function () {
+        heroGlass.style.setProperty('--rx', '0deg');
+        heroGlass.style.setProperty('--ry', '0deg');
+        heroGlass.style.setProperty('--go', '0.35');
       });
+    }
+
+    // Vivid Deep-Space Canvas (parallax stars, drifting orbital satellite, shooting stars, mission clock)
+    var spaceRaf = null;
+    var clockTimer = null;
+    var spaceCanvas = document.getElementById('spaceCanvas');
+    if (spaceCanvas) {
+      var sCtx = spaceCanvas.getContext('2d');
+      var sW = 0, sH = 0, sDpr = Math.min(window.devicePixelRatio || 1, 2);
+      var sStars = [], sMeteors = [], sSat = null;
+      var sScrollY = window.scrollY || 0;
+      var sNextMeteor = 2200;
+      var VIVID_MULT = 1.35;
+
+      function sRand(a, b) { return a + Math.random() * (b - a); }
+
+      function seedStars() {
+        sStars = [];
+        var count = sW < 640 ? 115 : 215;
+        for (var i = 0; i < count; i++) {
+          var depth = Math.random();
+          var roll = Math.random();
+          var color = roll > 0.96 ? '#F08A94' : roll > 0.87 ? '#E8B45B' : roll > 0.74 ? '#66E3AE' : '#E8F5EE';
+          sStars.push({
+            x: Math.random() * sW,
+            y: Math.random() * sH,
+            r: depth < 0.7 ? sRand(0.45, 1.05) : sRand(1.1, 1.9),
+            baseA: depth < 0.7 ? sRand(0.2, 0.58) : sRand(0.48, 0.92),
+            twSpeed: sRand(0.4, 1.85),
+            twPhase: sRand(0, Math.PI * 2),
+            parallax: 0.03 + depth * 0.14,
+            color: color,
+            cross: depth > 0.93
+          });
+        }
+      }
+
+      function resetSat(fromEdge) {
+        var ltr = Math.random() > 0.35;
+        sSat = {
+          x: fromEdge ? (ltr ? -40 : sW + 40) : sRand(sW * 0.14, sW * 0.82),
+          y: sRand(sH * 0.1, sH * 0.42),
+          vx: (ltr ? 1 : -1) * sRand(14, 22),
+          vy: sRand(-3.5, 4.5),
+          angle: ltr ? sRand(-0.22, 0.22) : Math.PI + sRand(-0.22, 0.22),
+          ping: 0
+        };
+      }
+
+      function spawnMeteor() {
+        var fromRight = Math.random() > 0.3;
+        var speed = sRand(680, 980);
+        var angle = fromRight ? sRand(2.35, 2.75) : sRand(0.4, 0.78);
+        var tint = Math.random() > 0.62 ? '#66E3AE' : Math.random() > 0.48 ? '#F2C77A' : '#FFFFFF';
+        sMeteors.push({
+          x: fromRight ? sRand(sW * 0.35, sW * 1.05) : sRand(-sW * 0.05, sW * 0.55),
+          y: sRand(sH * 0.03, sH * 0.42),
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          len: sRand(95, 175),
+          life: 0,
+          maxLife: sRand(0.65, 1.1),
+          color: tint
+        });
+      }
+
+      function resizeSpace() {
+        sW = window.innerWidth;
+        sH = window.innerHeight;
+        spaceCanvas.width = Math.floor(sW * sDpr);
+        spaceCanvas.height = Math.floor(sH * sDpr);
+        sCtx.setTransform(sDpr, 0, 0, sDpr, 0, 0);
+        seedStars();
+        if (!sSat) resetSat(false);
+      }
+
+      window.addEventListener('resize', resizeSpace);
+      window.addEventListener('scroll', function () { sScrollY = window.scrollY || 0; }, { passive: true });
+      resizeSpace();
+
+      var missionStart = Date.now();
+      var missionClockEl = document.getElementById('missionClock');
+      if (missionClockEl) {
+        clockTimer = setInterval(function () {
+          var sec = Math.floor((Date.now() - missionStart) / 1000);
+          var hh = String(Math.floor(sec / 3600)).padStart(2, '0');
+          var mm = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+          var ss = String(sec % 60).padStart(2, '0');
+          missionClockEl.textContent = 'MET ' + hh + ':' + mm + ':' + ss;
+        }, 1000);
+      }
+
+      var lastT = performance.now();
+      function drawSpace(now) {
+        var dt = Math.min(0.05, (now - lastT) / 1000);
+        lastT = now;
+        sCtx.clearRect(0, 0, sW, sH);
+
+        // Subtle curved celestial meridian arc
+        sCtx.save();
+        sCtx.strokeStyle = 'rgba(102, 227, 174, 0.06)';
+        sCtx.lineWidth = 1;
+        sCtx.setLineDash([3, 10]);
+        sCtx.beginPath();
+        sCtx.arc(sW * 0.78, sH * 0.42 - sScrollY * 0.04, Math.min(sW, sH) * 0.62, 0, Math.PI * 2);
+        sCtx.stroke();
+        sCtx.setLineDash([]);
+        sCtx.restore();
+
+        // Multi-depth twinkling parallax stars
+        var secT = now / 1000;
+        for (var i = 0; i < sStars.length; i++) {
+          var st = sStars[i];
+          var sy = ((st.y - sScrollY * st.parallax) % sH + sH) % sH;
+          var tw = reduce ? 1 : 0.6 + 0.4 * Math.sin(secT * st.twSpeed + st.twPhase);
+          var a = Math.min(1, st.baseA * tw * VIVID_MULT);
+          sCtx.globalAlpha = a;
+          sCtx.fillStyle = st.color;
+          sCtx.beginPath();
+          sCtx.arc(st.x, sy, st.r, 0, Math.PI * 2);
+          sCtx.fill();
+          if (st.cross && a > 0.45) {
+            sCtx.strokeStyle = st.color;
+            sCtx.lineWidth = 0.7;
+            sCtx.globalAlpha = a * 0.48;
+            sCtx.beginPath();
+            sCtx.moveTo(st.x - 5, sy); sCtx.lineTo(st.x + 5, sy);
+            sCtx.moveTo(st.x, sy - 5); sCtx.lineTo(st.x, sy + 5);
+            sCtx.stroke();
+          }
+        }
+        sCtx.globalAlpha = 1;
+
+        // Minimalist drifting orbital satellite with pulsing mint beacon
+        if (sSat && !reduce) {
+          sSat.x += sSat.vx * dt;
+          sSat.y += sSat.vy * dt;
+          sSat.ping += dt * 2.4;
+          if (sSat.x < -70 || sSat.x > sW + 70 || sSat.y < -40 || sSat.y > sH + 40) resetSat(true);
+          var satY = sSat.y - (sScrollY * 0.06 % sH);
+          if (satY < -20) satY += sH;
+
+          sCtx.save();
+          var trX = sSat.x - sSat.vx * 3.8;
+          var trY = satY - sSat.vy * 3.8;
+          var tg = sCtx.createLinearGradient(trX, trY, sSat.x, satY);
+          tg.addColorStop(0, 'rgba(102, 227, 174, 0)');
+          tg.addColorStop(1, 'rgba(102, 227, 174, 0.34)');
+          sCtx.strokeStyle = tg;
+          sCtx.lineWidth = 1;
+          sCtx.setLineDash([2, 4]);
+          sCtx.beginPath();
+          sCtx.moveTo(trX, trY);
+          sCtx.lineTo(sSat.x, satY);
+          sCtx.stroke();
+          sCtx.setLineDash([]);
+
+          sCtx.translate(sSat.x, satY);
+          sCtx.rotate(sSat.angle * 0.25);
+          sCtx.fillStyle = 'rgba(102, 227, 174, 0.46)';
+          sCtx.fillRect(-13, -1.6, 8, 3.2);
+          sCtx.fillRect(5, -1.6, 8, 3.2);
+          sCtx.fillStyle = '#E5FFF1';
+          sCtx.fillRect(-3, -2.5, 6, 5);
+          var pulse = 0.5 + 0.5 * Math.sin(sSat.ping);
+          if (pulse > 0.6) {
+            sCtx.fillStyle = '#66E3AE';
+            sCtx.beginPath();
+            sCtx.arc(0, 0, 2.2, 0, Math.PI * 2);
+            sCtx.fill();
+            sCtx.strokeStyle = 'rgba(102, 227, 174, ' + ((1 - pulse) * 0.9).toFixed(2) + ')';
+            sCtx.lineWidth = 1;
+            sCtx.beginPath();
+            sCtx.arc(0, 0, 4 + pulse * 10, 0, Math.PI * 2);
+            sCtx.stroke();
+          }
+          sCtx.restore();
+        }
+
+        // Occasional shooting stars (Vivid cadence)
+        if (!reduce) {
+          if (now >= sNextMeteor) {
+            spawnMeteor();
+            sNextMeteor = now + sRand(2800, 5400);
+          }
+          for (var m = sMeteors.length - 1; m >= 0; m--) {
+            var met = sMeteors[m];
+            met.life += dt;
+            met.x += met.vx * dt;
+            met.y += met.vy * dt;
+            var p = met.life / met.maxLife;
+            if (p >= 1) { sMeteors.splice(m, 1); continue; }
+            var alpha = (p < 0.2 ? p / 0.2 : 1 - (p - 0.2) / 0.8);
+            var mag = Math.hypot(met.vx, met.vy);
+            var tx = met.x - (met.vx / mag) * met.len;
+            var ty = met.y - (met.vy / mag) * met.len;
+            var mg = sCtx.createLinearGradient(tx, ty, met.x, met.y);
+            mg.addColorStop(0, 'rgba(255,255,255,0)');
+            mg.addColorStop(0.75, met.color === '#66E3AE' ? 'rgba(102,227,174,' + (alpha * 0.6).toFixed(3) + ')' : met.color === '#F2C77A' ? 'rgba(242,199,122,' + (alpha * 0.6).toFixed(3) + ')' : 'rgba(229,255,241,' + (alpha * 0.6).toFixed(3) + ')');
+            mg.addColorStop(1, 'rgba(255,255,255,' + alpha.toFixed(3) + ')');
+            sCtx.strokeStyle = mg;
+            sCtx.lineWidth = 1.65;
+            sCtx.lineCap = 'round';
+            sCtx.beginPath();
+            sCtx.moveTo(tx, ty);
+            sCtx.lineTo(met.x, met.y);
+            sCtx.stroke();
+
+            sCtx.fillStyle = 'rgba(255,255,255,' + alpha.toFixed(3) + ')';
+            sCtx.beginPath();
+            sCtx.arc(met.x, met.y, 1.85, 0, Math.PI * 2);
+            sCtx.fill();
+          }
+        }
+
+        spaceRaf = requestAnimationFrame(drawSpace);
+      }
+      spaceRaf = requestAnimationFrame(drawSpace);
     }
 
     // Lab offer credit cards 3D tilt (Product & UX Teardown + AI Build & MVP Blueprint)
@@ -1238,7 +1455,9 @@
     window.addEventListener('pagehide', function () {
       clearTimeout(tt);
       clearTimeout(toastT);
+      if (clockTimer) clearInterval(clockTimer);
       if (raf) cancelAnimationFrame(raf);
+      if (spaceRaf) cancelAnimationFrame(spaceRaf);
     });
   }
 
